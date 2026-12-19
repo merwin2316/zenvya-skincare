@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "purpose": "Local admin update on top of the existing ZENVYA frontend API update and backend starter.",
+  "preserves": [
+    "Existing EF migrations and model snapshot",
+    "Local environment/configuration files",
+    "Database and existing product IDs"
+  ],
+  "validation": {
+    "frontendTestsPassed": 23,
+    "typescript": "passed",
+    "nextProductionBuild": "passed",
+    "dotnetBuild": "not run; SDK unavailable",
+    "databaseAndRealAuthentication": "not run; verify locally"
+  },
+  "files": [
+    {
+      "path": "ADMIN-SETUP.md",
+      "action": "add",
+      "sha256": "b049ef2a7e1de01c0d5c8803d501ca5226e22455840a42c6648d5d3b1da91092",
+      "baselineSha256": null
+    },
+    {
+      "path": "CONNECT-API.md",
+      "action": "replace",
+      "sha256": "3d931dc494d3aa229c2467e7dc93a7a3e84a6b164518ce918d6ec75d97b4a0a7",
+      "baselineSha256": "d2701f2b8388d13888f5f7bbfa3c35655ced982545e95e86b5247ea541b44bb3"
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "action": "replace",
+      "sha256": "7c1680890b6b3ce260c9fd9c3ef2cae79c731b01835f5fd6687a2c2814a2c8d7",
+      "baselineSha256": "ff9b0add111668e276880466bf2a2ccc8c6238847c5eca0b072ff6244ac36f11"
+    },
+    {
+      "path": "next.config.ts",
+      "action": "replace",
+      "sha256": "f111b6fdc2877d691a72770fe090eefb4c15bff2147746c443b420d395a8b5eb",
+      "baselineSha256": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc"
+    },
+    {
+      "path": "package.json",
+      "action": "replace",
+      "sha256": "b2d16d47f31cdee18a6fd7dd82c3f4569fb0194f29082980b4ab67a31037aa4f",
+      "baselineSha256": "6ee39ea123cf2b36506a2e3858c56059372f73104baa7ac447eac32a2a7dcccf"
+    },
+    {
+      "path": "app/admin/admin.css",
+      "action": "add",
+      "sha256": "5d54539168d905c2e200fd3b42daad841ea7ea16c311b594d423bbe4ffeddd5f",
+      "baselineSha256": null
+    },
+    {
+      "path": "app/admin/page.tsx",
+      "action": "add",
+      "sha256": "5f84485a1b152755c9ef9ca956854e626b6b757a0a7075e5153e6dffb0277d4f",
+      "baselineSha256": null
+    },
+    {
+      "path": "app/api/admin/[...path]/route.ts",
+      "action": "add",
+      "sha256": "93cbe36f8340cc15a76c55b5d8389f497928ddbd68d986d8624c3e1525a19ebc",
+      "baselineSha256": null
+    },
+    {
+      "path": "components/zenvya/admin-catalog.tsx",
+      "action": "add",
+      "sha256": "b4e8ebf67cdb2d97e1d0859a7bcb8548d0b441c5b4231904cefa757192575a73",
+      "baselineSha256": null
+    },
+    {
+      "path": "lib/zenvya/admin-model.ts",
+      "action": "add",
+      "sha256": "fd961c224f20dad49525bcb9ee1a182c03961ff0f7644e0236507bfe5e719004",
+      "baselineSha256": null
+    },
+    {
+      "path": "lib/zenvya/admin-proxy.ts",
+      "action": "add",
+      "sha256": "47bbd469b22de794aa4b7e9d21e3c50fc09c867adaab20eb372e6ac99988c230",
+      "baselineSha256": null
+    },
+    {
+      "path": "tests/admin.test.ts",
+      "action": "add",
+      "sha256": "884800e04ddd504d039773c038bb81102c90e316d46462806ee7f10ae76f3013",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/START-HERE.md",
+      "action": "replace",
+      "sha256": "1e6f8b214ed0e7321eb9acae07ea03f8c4ee3345e8bf7c4ff481cd4295a94f15",
+      "baselineSha256": "5d6c16b04c0928f9061daa9479f3518c207b45f3f3c1ed02be34c81faac4c76a"
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Program.cs",
+      "action": "replace",
+      "sha256": "16648995d43b63dc2ae615c28aa14854401064d3bf38bbaab779b91cf4ba8e71",
+      "baselineSha256": "c2b7ba7b8a7852e8894074dc6add23c1eb5d8ea78d0af5ccffd9deff0af3b676"
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Admin/AdminBootstrap.cs",
+      "action": "add",
+      "sha256": "b7a456209a24c081eb400cf3b94937d4a67717248fe38efbe205ff7069692537",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Admin/AdminCsrfFilter.cs",
+      "action": "add",
+      "sha256": "64ff12ea20ad0db8c1a85f6df8173d924c4e5a214ffa755cde44cf11bdc1df6a",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Controllers/AdminAuthController.cs",
+      "action": "add",
+      "sha256": "f50975ca9c16c3442f917138c0b6118cfe6423e0f4e236325158810349cb7c80",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Controllers/AdminCatalogController.cs",
+      "action": "add",
+      "sha256": "bc118ebe68cc9bfbea13e9da5666c23a68c35bc6a1e9b5ca32ffe6a305fb650a",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Application/Catalog/AdminCatalog.cs",
+      "action": "add",
+      "sha256": "d8200655c03af14cb2df13a03b325ab2d4a9bf6943bc507759608cae24012f27",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Domain/Entities/Product.cs",
+      "action": "replace",
+      "sha256": "73bb415a813c0f60b47794d0ed6ee15747d6b18665da253606a9ca0e4dd5e839",
+      "baselineSha256": "f5d02418b91ea62d01102decdf847bc7172e1043e5304173886e6635d48551e4"
+    },
+    {
+      "path": "backend/src/Zenvya.Infrastructure/Zenvya.Infrastructure.csproj",
+      "action": "replace",
+      "sha256": "20309a29fca286277a2e273264a8391560ed9b3fe3e0f429aa7031053256898c",
+      "baselineSha256": "0cd2d03a10e52805d034ef68c3e29f3808e074d11f44e1fef2d612a0b7ca100f"
+    },
+    {
+      "path": "backend/src/Zenvya.Infrastructure/Catalog/SqlAdminCatalog.cs",
+      "action": "add",
+      "sha256": "334ec6d8130fa9a9e1fec33c6f708f11a04a2fbb708a5fabdad71e335f511dc2",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Infrastructure/Catalog/SqlCatalogReader.cs",
+      "action": "replace",
+      "sha256": "ffe5d2e497186beadb36c3940028bee3fde7b627ffc034caabccb1a7b7f2aec5",
+      "baselineSha256": "fb1cbe76bb2bd8d1e54b7307f6c0091d5485473d77421815eef8ae817e8455ca"
+    },
+    {
+      "path": "backend/src/Zenvya.Infrastructure/Data/ZenvyaDbContext.cs",
+      "action": "replace",
+      "sha256": "bff910564eea99dda59e81922747c201c3282d31c61623e662a06e35170d7fa2",
+      "baselineSha256": "58b0769c00376332ff32a748115ab6c6cb50cec9065b9fda0a5519bf96ed2294"
+    }
+  ]
+}

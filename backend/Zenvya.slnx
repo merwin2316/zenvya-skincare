@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Zenvya.Domain/Zenvya.Domain.csproj" />
+  <Project Path="src/Zenvya.Application/Zenvya.Application.csproj" />
+  <Project Path="src/Zenvya.Infrastructure/Zenvya.Infrastructure.csproj" />
+  <Project Path="src/Zenvya.Api/Zenvya.Api.csproj" />
+</Solution>

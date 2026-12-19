@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5080
+
+### The server is running.
+GET {{baseUrl}}/health
+
+### Five sample products from SQL Server.
+GET {{baseUrl}}/api/v1/products
+
+### A product by its URL slug.
+GET {{baseUrl}}/api/v1/products/hair-serum
+
+### Category filter.
+GET {{baseUrl}}/api/v1/products?category=Hair%20Oil
+
+### Search.
+GET {{baseUrl}}/api/v1/products?q=lip
+
+### Category list.
+GET {{baseUrl}}/api/v1/categories
+
+### An unknown product should return 404.
+GET {{baseUrl}}/api/v1/products/does-not-exist

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "serum",
+    "slug": "hair-serum",
+    "name": "The Hair Serum",
+    "category": "Hair Serum",
+    "family": "Haircare",
+    "image": "/images/hair-serum.webp",
+    "description": "A considered addition to your haircare shelf. Explore the first ZENVYA hair serum concept, part of our everyday care collection.",
+    "variants": [
+      {
+        "id": "serum-30",
+        "label": "30 ml",
+        "pricePaise": 64900,
+        "demoLimit": 10
+      },
+      {
+        "id": "serum-50",
+        "label": "50 ml",
+        "pricePaise": 94900,
+        "demoLimit": 10
+      }
+    ],
+    "isSample": true,
+    "ingredients": null,
+    "benefits": null,
+    "directions": null,
+    "precautions": null,
+    "reviews": []
+  },
+  {
+    "id": "shampoo",
+    "slug": "shampoo",
+    "name": "The Shampoo",
+    "category": "Shampoo",
+    "family": "Haircare",
+    "image": "/images/shampoo.webp",
+    "description": "Make space for your wash-day ritual. Meet the ZENVYA shampoo concept, designed as part of a thoughtful haircare collection.",
+    "variants": [
+      {
+        "id": "shampoo-200",
+        "label": "200 ml",
+        "pricePaise": 49900,
+        "demoLimit": 10
+      },
+      {
+        "id": "shampoo-400",
+        "label": "400 ml",
+        "pricePaise": 84900,
+        "demoLimit": 10
+      }
+    ],
+    "isSample": true,
+    "ingredients": null,
+    "benefits": null,
+    "directions": null,
+    "precautions": null,
+    "reviews": []
+  },
+  {
+    "id": "oil",
+    "slug": "hair-oil",
+    "name": "The Hair Oil",
+    "category": "Hair Oil",
+    "family": "Haircare",
+    "image": "/images/hair-oil.webp",
+    "description": "A moment to slow down. Discover the ZENVYA hair oil concept and imagine a little more time for your personal care ritual.",
+    "variants": [
+      {
+        "id": "oil-100",
+        "label": "100 ml",
+        "pricePaise": 59900,
+        "demoLimit": 10
+      }
+    ],
+    "isSample": true,
+    "ingredients": null,
+    "benefits": null,
+    "directions": null,
+    "precautions": null,
+    "reviews": []
+  },
+  {
+    "id": "balm",
+    "slug": "lip-balm",
+    "name": "The Lip Balm",
+    "category": "Lip Balm",
+    "family": "Skincare",
+    "image": "/images/lip-balm.webp",
+    "description": "A small place in your everyday essentials. Discover the ZENVYA lip balm concept, a compact companion for your personal care shelf.",
+    "variants": [
+      {
+        "id": "balm-10",
+        "label": "10 g",
+        "pricePaise": 24900,
+        "demoLimit": 10
+      }
+    ],
+    "isSample": true,
+    "ingredients": null,
+    "benefits": null,
+    "directions": null,
+    "precautions": null,
+    "reviews": []
+  },
+  {
+    "id": "ubtan",
+    "slug": "ubtan",
+    "name": "The Ubtan",
+    "category": "Ubtan",
+    "family": "Skincare",
+    "image": "/images/ubtan.webp",
+    "description": "A familiar ritual, reimagined in the world of ZENVYA. Explore our ubtan concept, part of the first skincare collection.",
+    "variants": [
+      {
+        "id": "ubtan-100",
+        "label": "100 g",
+        "pricePaise": 39900,
+        "demoLimit": 10
+      }
+    ],
+    "isSample": true,
+    "ingredients": null,
+    "benefits": null,
+    "directions": null,
+    "precautions": null,
+    "reviews": []
+  }
+]

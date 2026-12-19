@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "purpose": "Product photo uploads for the existing local ZENVYA admin installation.",
+  "validation": {
+    "frontendTests": {
+      "passed": 37,
+      "failed": 0
+    },
+    "typescript": "passed",
+    "nextProductionBuild": "passed",
+    "backendBuildAndRealUploads": "not run; verify on Windows"
+  },
+  "files": [
+    {
+      "path": "IMAGE-UPLOAD-SETUP.md",
+      "action": "add",
+      "sha256": "fd4a4eb5b07e012217ed6f2d4f8449d7a14b9038503469da2404b1d30d1db6aa",
+      "baselineSha256": null
+    },
+    {
+      "path": "app/admin/admin.css",
+      "action": "replace",
+      "sha256": "7805a86aa93bc89507612a3c4fe1378bf4f39483fe776cad7e60bb15c1a599d7",
+      "baselineSha256": "5d54539168d905c2e200fd3b42daad841ea7ea16c311b594d423bbe4ffeddd5f"
+    },
+    {
+      "path": "app/images/uploads/[fileName]/route.ts",
+      "action": "add",
+      "sha256": "89e59101d4a5a2e39422ec1fd4eb7f13ce601c4f793cfad73127a833bec5ccbd",
+      "baselineSha256": null
+    },
+    {
+      "path": "components/zenvya/admin-catalog.tsx",
+      "action": "replace",
+      "sha256": "ff43d24f1d24a37d937b5af92c0102328e33415faa204e42e646bf4f41aa6f66",
+      "baselineSha256": "b4e8ebf67cdb2d97e1d0859a7bcb8548d0b441c5b4231904cefa757192575a73"
+    },
+    {
+      "path": "lib/zenvya/admin-proxy.ts",
+      "action": "replace",
+      "sha256": "107bd13e2cdfdca5bcbd1ff233b46b2a753e509bbf17d582b5b0acff0ac23f19",
+      "baselineSha256": "47bbd469b22de794aa4b7e9d21e3c50fc09c867adaab20eb372e6ac99988c230"
+    },
+    {
+      "path": "lib/zenvya/image-proxy.ts",
+      "action": "add",
+      "sha256": "dd168abd9628daea68f8f472fd4bcba40542ac18f33f227ff04a92795242acd8",
+      "baselineSha256": null
+    },
+    {
+      "path": "lib/zenvya/image-upload.ts",
+      "action": "add",
+      "sha256": "5cb0976371f6e569f0bf44e4cd6960ccf0e98af735d65625c7a7b8d5d95fdb92",
+      "baselineSha256": null
+    },
+    {
+      "path": "tests/image-upload.test.ts",
+      "action": "add",
+      "sha256": "994d5393c7e296ca07cabbc9dcb663da2d0b602206b466b36098955b913a840b",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Program.cs",
+      "action": "replace",
+      "sha256": "88a18b72551fd0550bb0d507b9f71fe882e434918cd18c5675b2d4a283dedf0f",
+      "baselineSha256": "16648995d43b63dc2ae615c28aa14854401064d3bf38bbaab779b91cf4ba8e71"
+    },
+    {
+      "path": "backend/src/Zenvya.Api/App_Data/.gitignore",
+      "action": "add",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Controllers/AdminImagesController.cs",
+      "action": "add",
+      "sha256": "25872e8994e16d8b306991dc4bd2b2f313a74c77b36fd3a4849f8281b064ecfa",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Controllers/ProductImagesController.cs",
+      "action": "add",
+      "sha256": "724e56ec7c7d4a486ea4d067f38f0c6782ef2ec3c76a6898da910f4313900d9d",
+      "baselineSha256": null
+    },
+    {
+      "path": "backend/src/Zenvya.Api/Media/ProductImageStore.cs",
+      "action": "add",
+      "sha256": "26fcc77238b2503d0b09cf9b6b70fd713e9ab3e813f4c086243791240b9af6e4",
+      "baselineSha256": null
+    }
+  ]
+}

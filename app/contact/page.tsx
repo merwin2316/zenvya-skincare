@@ -1,0 +1,3 @@
+import {ContactForm} from '@/components/zenvya/contact';
+export const metadata={title:'Contact'};
+export default function Page(){return <main className="wrap section page-reveal"><div className="contact-grid"><div><span className="eyebrow">LET’S CONNECT</span><h1>A little<br/><em>conversation.</em></h1><p className="mt-7 max-w-md">Questions about the collection, your future ritual, or the world of ZENVYA? This is where we’ll be here to help.</p><p className="mt-7 max-w-md">Our official email, phone number, business address, and support hours will be published before launch.</p><p className="sample-note">The contact form is a demonstration and does not send messages.</p></div><ContactForm/></div></main>}

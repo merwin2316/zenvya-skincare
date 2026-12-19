@@ -1,0 +1,90 @@
+{
+  "baseline": "60cfa01abe7949ddf5f7deb5b95a29684deadfcd",
+  "purpose": "Local ZENVYA frontend API connection update",
+  "files": [
+    {
+      "path": "CONNECT-API.md",
+      "sha256": "d2701f2b8388d13888f5f7bbfa3c35655ced982545e95e86b5247ea541b44bb3"
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "sha256": "ff9b0add111668e276880466bf2a2ccc8c6238847c5eca0b072ff6244ac36f11"
+    },
+    {
+      "path": "api.env.example",
+      "sha256": "cb7c62b5ee0c5a5d11f59cde739b57a5e4e787bf5c96be0699d41b15665de99a"
+    },
+    {
+      "path": "app/api/catalog/route.ts",
+      "sha256": "1000316765addbcc4d023dac1eed019ddb6d54b61f8e02b6b6bb0a76d253da84"
+    },
+    {
+      "path": "app/layout.tsx",
+      "sha256": "64e63a7e0f1d652e5f46414800c6c1d1df433b11a44ce07c977c8519a43b3f93"
+    },
+    {
+      "path": "app/page.tsx",
+      "sha256": "3fc31cd0ebe453d2bdb36ed8191c98a157adfed3a38c0a231b089141e22c01fe"
+    },
+    {
+      "path": "app/products/[slug]/page.tsx",
+      "sha256": "97b61a57248e0b80137948259423273f010614d55728190020e34281a5c704b2"
+    },
+    {
+      "path": "app/sitemap.ts",
+      "sha256": "ad1556126a31c7bdbb8959ec7f1fe1b03da984ac79471ea6e4594fada35c1ddc"
+    },
+    {
+      "path": "components/zenvya/cart.tsx",
+      "sha256": "925413c331e7c1f8f9c8ec01ccdab06850276b5b93ab9e0baf502435baca842e"
+    },
+    {
+      "path": "components/zenvya/catalog-unavailable.tsx",
+      "sha256": "307b1c1efcf2e6c4de7c5732c46345b1096d6b3c21f580ecacf95fd23a793e09"
+    },
+    {
+      "path": "components/zenvya/catalog.tsx",
+      "sha256": "8d0ab588015e632e6ee869a4f7ccd2637c4b92cfbc02a7e536f0c0b192b4e417"
+    },
+    {
+      "path": "components/zenvya/chrome.tsx",
+      "sha256": "9793b1a6d0e4b3e48ccbb4d78ea79c4461354433a52c5bc6a80ee42341e74daa"
+    },
+    {
+      "path": "components/zenvya/product-card.tsx",
+      "sha256": "2bb91cc4a748a140fb477aa67e0a762ae39869982816bd1f8ec155484bab9b23"
+    },
+    {
+      "path": "components/zenvya/product-detail.tsx",
+      "sha256": "aadd9a349579f603e8aa4e3b02edc8734bb69f5671cd856c28ea083089093479"
+    },
+    {
+      "path": "components/zenvya/store-provider.tsx",
+      "sha256": "801701e6c3ce77ee2df777f0ebc16568131b1de629652ee2e14c311c1fcac549"
+    },
+    {
+      "path": "lib/zenvya/catalog-api.ts",
+      "sha256": "dc2b408790f40737ebe13904a9bbdd9fd648b5695fd4258611f7540bc101b8b6"
+    },
+    {
+      "path": "lib/zenvya/catalog-server.ts",
+      "sha256": "faa0f2bec685be5fe6dff74710098c1bc473c4d10d8e77ef0742cf548523298a"
+    },
+    {
+      "path": "lib/zenvya/catalog.ts",
+      "sha256": "86ce8d33246628a11b9b9beb5303ad7544a8fd5c2d83daf763bf3d73fe66eb55"
+    },
+    {
+      "path": "package.json",
+      "sha256": "6ee39ea123cf2b36506a2e3858c56059372f73104baa7ac447eac32a2a7dcccf"
+    },
+    {
+      "path": "tests/catalog.test.ts",
+      "sha256": "e5857874a835d396b99574f7157bad7f591a81698c093db11009a26b2b12c527"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "edfaad4fe7997d45624f3ddafd881f54fd7c7fa2e45df58be48adb56243ac0b9"
+    }
+  ]
+}
