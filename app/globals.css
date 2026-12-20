@@ -219,12 +219,35 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.btn:hover {
+.btn::after,
+.add-button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn:not(:disabled):hover,
+.btn:not(:disabled):focus-visible {
   background: #0b4f3d;
-  border-color: #0b4f3d;
+  border-color: var(--gold);
+}
+
+.btn:not(:disabled):hover::after,
+.btn:not(:disabled):focus-visible::after,
+.add-button:not(:disabled):hover::after,
+.add-button:not(:disabled):focus-visible::after {
+  transform: scaleX(1);
 }
 
 .btn.outline {
@@ -447,7 +470,17 @@
 }
 
 .hero-copy h1 {
-  margin-bottom: 22px;
+  font-size: clamp(3.6rem, 6.2vw, 5.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 640px) {
+  .hero-copy h1 {
+    font-size: clamp(2.85rem, 11vw, 3.6rem);
+    line-height: 0.96;
+  }
 }
 
 .hero-copy h1 em {
@@ -613,10 +646,22 @@
   transform: scaleX(1);
 }
 
-.rituals-index-num {
+.rituals-index-num,
+.pillar-num {
   font-family: var(--serif);
-  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 400;
   color: var(--gold-deep);
+  letter-spacing: 0.04em;
+}
+
+.rituals-index-num {
+  font-size: 0.95rem;
+}
+
+.pillar-num {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .gallery-head-meta {
@@ -914,6 +959,8 @@
 }
 
 .add-button {
+  position: relative;
+  overflow: hidden;
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--primary);
@@ -924,11 +971,13 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.add-button:hover {
+.add-button:not(:disabled):hover,
+.add-button:not(:disabled):focus-visible {
   background: var(--primary);
+  border-color: var(--gold);
   color: #faf8f5;
 }
 
@@ -938,8 +987,10 @@
   padding: 10px 24px;
 }
 
-.product-card.is-lead .add-button:hover {
+.product-card.is-lead .add-button:not(:disabled):hover,
+.product-card.is-lead .add-button:not(:disabled):focus-visible {
   background: #0b4f3d;
+  border-color: var(--gold);
 }
 
 .sample-note {
@@ -1176,9 +1227,16 @@
   padding-top: 16px;
 }
 
+.story-pillar-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
 .story-pillar h3 {
   font-size: 1.28rem;
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .story-pillar p {
@@ -2405,7 +2463,8 @@
 }
 
 .hero-pedestal-reveal {
-  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  animation: heroCurtain 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  will-change: clip-path;
 }
 
 @keyframes reveal {
@@ -2416,6 +2475,17 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes heroCurtain {
+  from {
+    opacity: 0.92;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -2732,6 +2802,16 @@
   .hero-stagger,
   .hero-pedestal-reveal {
     animation: none;
+    clip-path: none;
+    opacity: 1;
+    will-change: auto;
+  }
+
+  .btn,
+  .add-button,
+  .btn::after,
+  .add-button::after {
+    transition: none;
   }
 
   .hero-photo,

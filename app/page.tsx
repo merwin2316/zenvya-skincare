@@ -90,19 +90,34 @@ export default function Home() {
               </p>
               <div className="story-pillars">
                 <div className="story-pillar">
-                  <h3>Small-Batch</h3>
+                  <div className="story-pillar-head">
+                    <span className="pillar-num" aria-hidden="true">
+                      01
+                    </span>
+                    <h3>Small-Batch</h3>
+                  </div>
                   <p>
                     Composed in measured runs rather than warehoused at scale.
                   </p>
                 </div>
                 <div className="story-pillar">
-                  <h3>Single-Origin</h3>
+                  <div className="story-pillar-head">
+                    <span className="pillar-num" aria-hidden="true">
+                      02
+                    </span>
+                    <h3>Single-Origin</h3>
+                  </div>
                   <p>
                     Botanical extracts traced to regional Indian harvests.
                   </p>
                 </div>
                 <div className="story-pillar">
-                  <h3>Refill-Minded</h3>
+                  <div className="story-pillar-head">
+                    <span className="pillar-num" aria-hidden="true">
+                      03
+                    </span>
+                    <h3>Refill-Minded</h3>
+                  </div>
                   <p>
                     Weighted glass vessels meant to stay on your vanity.
                   </p>
