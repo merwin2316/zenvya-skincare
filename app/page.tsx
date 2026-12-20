@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {DailyBotanicalRituals} from '@/components/zenvya/product-card';
 import {BotanicalScienceBand} from '@/components/zenvya/botanical-science';
+import {HeroMediaMotion} from '@/components/zenvya/hero-motion';
 import {Reveal} from '@/components/zenvya/reveal';
 
 export default function Home() {
@@ -8,18 +9,20 @@ export default function Home() {
     <main className="page-reveal">
       <section className="hero">
         <div className="hero-split">
-          <div className="hero-copy hero-copy-reveal">
-            <span className="eyebrow">SMALL-BATCH INDIAN APOTHECARY</span>
-            <h1>
+          <div className="hero-copy">
+            <span className="eyebrow hero-stagger hero-stagger-1">
+              SMALL-BATCH INDIAN APOTHECARY
+            </span>
+            <h1 className="hero-stagger hero-stagger-2">
               Where Beauty
               <br />
               Meets <em>Balance.</em>
             </h1>
-            <p>
+            <p className="hero-stagger hero-stagger-3">
               Thoughtful skincare and haircare rituals rooted in Indian
               botanicals—composed for calm, unhurried daily care.
             </p>
-            <div className="hero-actions">
+            <div className="hero-actions hero-stagger hero-stagger-4">
               <Link className="btn" href="/products/lip-balm">
                 SHOP LIP BALM
               </Link>
@@ -28,25 +31,17 @@ export default function Home() {
               </Link>
             </div>
             {process.env.NODE_ENV !== 'production' && (
-              <div className="hero-footnote">
+              <div className="hero-footnote hero-stagger hero-stagger-4">
                 <span>PRIVATE PREVIEW · SAMPLE COLLECTION</span>
               </div>
             )}
           </div>
 
-          <div className="hero-media hero-pedestal-reveal">
-            <img
-              className="hero-photo"
-              src="/images/lip-balm.webp"
-              alt="ZENVYA Tinted Lip Balm jar in sunlit travertine with botanical leaves"
-              width={1790}
-              height={2041}
-              fetchPriority="high"
-            />
-            <span className="hero-caption">
-              TINTED LIP BALM · LICORICE EXTRACT
-            </span>
-          </div>
+          <HeroMediaMotion
+            src="/images/lip-balm.webp"
+            alt="ZENVYA Tinted Lip Balm jar in sunlit travertine with botanical leaves"
+            caption="TINTED LIP BALM · LICORICE EXTRACT"
+          />
         </div>
       </section>
 

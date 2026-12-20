@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
+import {AnimatePresence,motion,useReducedMotion} from 'motion/react';
 import {LIP_BALM_EDITORIAL} from './product-card';
 
 const BOTANICALS = [
@@ -67,14 +68,20 @@ const LIP_BALM_BENEFITS = [
 
 export function BotanicalScienceBand() {
   const [activeId, setActiveId] = useState<string>(BOTANICALS[0].id);
+  const reduced = useReducedMotion();
   const current =
     BOTANICALS.find(item => item.id === activeId) || BOTANICALS[0];
 
   return (
-    <section className="science-split" aria-label="Formulation and Lip Balm benefits">
+    <section
+      className="science-split"
+      aria-label="Formulation and Lip Balm benefits"
+    >
       <div className="science-emerald">
-        <div className="science-inner">
-          <span className="eyebrow science-eyebrow">BOTANICAL ARCHITECTURE</span>
+        <div className="science-inner science-sticky">
+          <span className="eyebrow science-eyebrow">
+            BOTANICAL ARCHITECTURE
+          </span>
           <h2>
             Botanical Potency,
             <br />
@@ -90,20 +97,35 @@ export function BotanicalScienceBand() {
             role="tablist"
             aria-label="Key botanical ingredients"
           >
-            {BOTANICALS.map(item => (
-              <button
-                key={item.id}
-                role="tab"
-                type="button"
-                id={`tab-${item.id}`}
-                aria-selected={current.id === item.id}
-                aria-controls={`panel-${item.id}`}
-                className={`ingredient-tab${current.id === item.id ? ' active' : ''}`}
-                onClick={() => setActiveId(item.id)}
-              >
-                {item.name}
-              </button>
-            ))}
+            {BOTANICALS.map(item => {
+              const isSelected = current.id === item.id;
+              return (
+                <button
+                  key={item.id}
+                  role="tab"
+                  type="button"
+                  id={`tab-${item.id}`}
+                  aria-selected={isSelected}
+                  aria-controls={`panel-${item.id}`}
+                  className={`ingredient-tab${isSelected ? ' active' : ''}`}
+                  onClick={() => setActiveId(item.id)}
+                >
+                  <span>{item.name}</span>
+                  {isSelected && (
+                    <motion.span
+                      className="ingredient-tab-indicator"
+                      layoutId="botanical-dossier-indicator"
+                      transition={
+                        reduced
+                          ? {duration: 0}
+                          : {duration: 0.28, ease: [0.22, 1, 0.36, 1]}
+                      }
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           <div
@@ -112,20 +134,32 @@ export function BotanicalScienceBand() {
             id={`panel-${current.id}`}
             aria-labelledby={`tab-${current.id}`}
           >
-            <div className="ingredient-panel-meta">
-              <span>{current.latin}</span>
-              <span>{current.role}</span>
-            </div>
-            <h3>{current.name}</h3>
-            <p>{current.summary}</p>
-            <span className="ingredient-ritual">{current.ritual}</span>
+            <AnimatePresence initial={false} mode="wait">
+              <motion.div
+                key={current.id}
+                initial={reduced ? false : {opacity: 0, y: 6}}
+                animate={{opacity: 1, y: 0}}
+                exit={reduced ? undefined : {opacity: 0, y: -4}}
+                transition={{duration: reduced ? 0 : 0.22, ease: 'easeOut'}}
+              >
+                <div className="ingredient-panel-meta">
+                  <span>{current.latin}</span>
+                  <span>{current.role}</span>
+                </div>
+                <h3>{current.name}</h3>
+                <p>{current.summary}</p>
+                <span className="ingredient-ritual">{current.ritual}</span>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
 
       <div className="science-alabaster">
         <div className="science-inner">
-          <span className="eyebrow">01 — 04 · {LIP_BALM_EDITORIAL.subtitle}</span>
+          <span className="eyebrow">
+            01 — 04 · {LIP_BALM_EDITORIAL.subtitle}
+          </span>
           <h2>
             Inside the
             <br />

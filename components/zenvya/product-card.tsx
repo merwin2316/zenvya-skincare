@@ -34,10 +34,16 @@ export function ProductCard({
   product: p,
   lead = false,
   featuredPair = false,
+  active = false,
+  cardId,
+  onInspect,
 }: {
   product: Product;
   lead?: boolean;
   featuredPair?: boolean;
+  active?: boolean;
+  cardId?: string;
+  onInspect?: () => void;
 }) {
   const store = useStore();
   const [quick, setQuick] = useState(false);
@@ -50,7 +56,10 @@ export function ProductCard({
 
   return (
     <article
-      className={`product-card${lead ? ' is-lead' : ''}${featuredPair ? ' is-featured-pair' : ''}`}
+      id={cardId}
+      onMouseEnter={onInspect}
+      onFocus={onInspect}
+      className={`product-card${lead ? ' is-lead' : ''}${featuredPair ? ' is-featured-pair' : ''}${active ? ' is-active-ritual' : ''}`}
     >
       <div className={`product-visual${editorial ? ' is-editorial' : ''}`}>
         <Link href={'/products/' + p.slug}>
@@ -200,18 +209,26 @@ export function ProductCard({
 
 export function DailyBotanicalRituals() {
   const {products} = useStore();
-  if (!products.length) return null;
-
   const leadProduct =
     products.find(p => isLipBalmProduct(p)) || products[0];
-  const secondaryProducts = products
-    .filter(p => p.id !== leadProduct.id)
-    .sort((a, b) => {
-      const ia = GALLERY_ORDER.indexOf(a.id);
-      const ib = GALLERY_ORDER.indexOf(b.id);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
+  const secondaryProducts = leadProduct
+    ? products
+        .filter(p => p.id !== leadProduct.id)
+        .sort((a, b) => {
+          const ia = GALLERY_ORDER.indexOf(a.id);
+          const ib = GALLERY_ORDER.indexOf(b.id);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        })
+    : [];
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  if (!products.length || !leadProduct) return null;
+
+  const orderedProducts = [leadProduct, ...secondaryProducts];
+  const activeId =
+    selectedId && orderedProducts.some(p => p.id === selectedId)
+      ? selectedId
+      : leadProduct.id;
   const companionProduct = secondaryProducts[0];
   const collectionRow = secondaryProducts.slice(1);
 
@@ -232,17 +249,74 @@ export function DailyBotanicalRituals() {
         </div>
       </div>
 
+      <div
+        className="rituals-index-rail"
+        role="navigation"
+        aria-label="Rituals formulation index"
+      >
+        {orderedProducts.map((p, index) => {
+          const isActive = activeId === p.id;
+          const label = isLipBalmProduct(p) ? 'Tinted Lip Balm' : p.name;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className={`rituals-index-item${isActive ? ' active' : ''}`}
+              aria-pressed={isActive}
+              onMouseEnter={() => setSelectedId(p.id)}
+              onFocus={() => setSelectedId(p.id)}
+              onClick={() => {
+                setSelectedId(p.id);
+                const el = document.getElementById(`ritual-card-${p.id}`);
+                if (el) {
+                  const reduced = window.matchMedia(
+                    '(prefers-reduced-motion: reduce)',
+                  ).matches;
+                  el.scrollIntoView({
+                    behavior: reduced ? 'auto' : 'smooth',
+                    block: 'nearest',
+                  });
+                }
+              }}
+            >
+              <span className="rituals-index-num">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="rituals-index-name">{label}</span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="rituals-top-row">
-        <ProductCard product={leadProduct} lead />
+        <ProductCard
+          product={leadProduct}
+          lead
+          cardId={`ritual-card-${leadProduct.id}`}
+          active={activeId === leadProduct.id}
+          onInspect={() => setSelectedId(leadProduct.id)}
+        />
         {companionProduct && (
-          <ProductCard product={companionProduct} featuredPair />
+          <ProductCard
+            product={companionProduct}
+            featuredPair
+            cardId={`ritual-card-${companionProduct.id}`}
+            active={activeId === companionProduct.id}
+            onInspect={() => setSelectedId(companionProduct.id)}
+          />
         )}
       </div>
 
       {collectionRow.length > 0 && (
         <div className="rituals-bottom-row">
           {collectionRow.map(p => (
-            <ProductCard product={p} key={p.id} />
+            <ProductCard
+              product={p}
+              key={p.id}
+              cardId={`ritual-card-${p.id}`}
+              active={activeId === p.id}
+              onInspect={() => setSelectedId(p.id)}
+            />
           ))}
         </div>
       )}

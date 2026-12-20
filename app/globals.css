@@ -494,6 +494,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  will-change: transform;
 }
 
 .hero-caption {
@@ -555,9 +556,67 @@
 }
 
 .gallery-head {
-  padding-bottom: 26px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--hairline);
-  margin-bottom: 36px;
+  margin-bottom: 0;
+}
+
+/* Interactive Rituals Index Rail */
+.rituals-index-rail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  padding: 14px 0;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rituals-index-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.rituals-index-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rituals-index-item:hover,
+.rituals-index-item:focus-visible,
+.rituals-index-item.active {
+  color: var(--primary);
+}
+
+.rituals-index-item.active::after {
+  transform: scaleX(1);
+}
+
+.rituals-index-num {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  color: var(--gold-deep);
 }
 
 .gallery-head-meta {
@@ -605,16 +664,40 @@
 }
 
 .product-card {
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--hairline);
   background: var(--background);
-  transition: border-color 0.25s ease;
+  transition: border-color 0.28s ease;
 }
 
-.product-card:hover {
+.product-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 3;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.product-card:hover,
+.product-card:focus-within,
+.product-card.is-active-ritual {
   border-color: var(--gold);
+}
+
+.product-card:hover::before,
+.product-card:focus-within::before,
+.product-card.is-active-ritual::before {
+  transform: scaleX(1);
 }
 
 .product-visual {
@@ -636,7 +719,8 @@
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .product-visual.is-editorial img {
@@ -645,8 +729,9 @@
   mix-blend-mode: normal;
 }
 
-.product-card:hover .product-visual img {
-  transform: scale(1.04);
+.product-card:hover .product-visual img,
+.product-card:focus-within .product-visual img {
+  transform: scale(1.03);
 }
 
 .sample-badge {
@@ -887,6 +972,11 @@
   max-width: 560px;
 }
 
+.science-sticky {
+  position: sticky;
+  top: 96px;
+}
+
 .science-eyebrow {
   color: var(--gold-light);
 }
@@ -918,32 +1008,44 @@
 }
 
 .ingredient-tab {
+  position: relative;
   min-height: 44px;
   padding: 10px 16px;
   border: 1px solid rgba(250, 248, 245, 0.24);
   background: transparent;
-  color: rgba(250, 248, 245, 0.8);
+  color: rgba(250, 248, 245, 0.78);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
 .ingredient-tab:hover {
-  border-color: var(--gold-light);
+  border-color: rgba(165, 134, 78, 0.72);
   color: #faf8f5;
 }
 
 .ingredient-tab.active {
-  background: rgba(250, 248, 245, 0.1);
-  border-color: var(--gold-light);
+  background: rgba(250, 248, 245, 0.08);
+  border-color: rgba(165, 134, 78, 0.68);
   color: #faf8f5;
 }
 
+.ingredient-tab-indicator {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  pointer-events: none;
+}
+
 .ingredient-panel {
-  border-top: 1px solid rgba(200, 169, 107, 0.45);
+  border-top: 1px solid rgba(165, 134, 78, 0.5);
   padding-top: 24px;
+  min-height: 210px;
 }
 
 .ingredient-panel-meta {
@@ -979,15 +1081,20 @@
 }
 
 .numbered-benefits {
-  margin: 30px 0 32px;
+  margin: 34px 0 38px;
 }
 
 .numbered-benefit {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 16px;
-  padding: 20px 0;
+  grid-template-columns: 48px 1fr;
+  gap: 18px;
+  padding: 34px 0;
   border-top: 1px solid var(--hairline);
+  transition: border-color 0.25s ease;
+}
+
+.numbered-benefit:hover {
+  border-top-color: var(--gold);
 }
 
 .numbered-benefit:last-child {
@@ -2277,8 +2384,24 @@
   animation: reveal 0.5s ease both;
 }
 
-.hero-copy-reveal {
-  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+.hero-stagger {
+  animation: heroRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stagger-1 {
+  animation-delay: 0ms;
+}
+
+.hero-stagger-2 {
+  animation-delay: 75ms;
+}
+
+.hero-stagger-3 {
+  animation-delay: 150ms;
+}
+
+.hero-stagger-4 {
+  animation-delay: 225ms;
 }
 
 .hero-pedestal-reveal {
@@ -2388,6 +2511,14 @@
     grid-template-columns: 1fr;
   }
 
+  .science-sticky {
+    position: static;
+  }
+
+  .numbered-benefit {
+    padding: 24px 0;
+  }
+
   .science-emerald,
   .science-alabaster {
     padding: 56px 28px;
@@ -2473,6 +2604,23 @@
   .gallery-head-meta {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .rituals-index-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 10px 0;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+  }
+
+  .rituals-index-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rituals-index-item {
+    flex-shrink: 0;
   }
 
   .rituals-bottom-row,
@@ -2581,12 +2729,15 @@
   }
 
   .page-reveal,
-  .hero-copy-reveal,
+  .hero-stagger,
   .hero-pedestal-reveal {
     animation: none;
   }
 
-  .product-card:hover .product-visual img {
-    transform: none;
+  .hero-photo,
+  .product-card:hover .product-visual img,
+  .product-card:focus-within .product-visual img {
+    transform: none !important;
+    will-change: auto;
   }
 }
