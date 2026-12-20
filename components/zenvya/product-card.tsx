@@ -9,11 +9,34 @@ import {money,type Product} from '@/lib/zenvya/catalog';
 
 const isEditorialPhoto = (src: string) => src === '/images/lip-balm.webp';
 
+export const LIP_BALM_EDITORIAL = {
+  subtitle: 'Tinted Lip Balm with Licorice Extract',
+  description:
+    'A cushiony berry-tinted balm enriched with licorice extract for intense hydration, gentle de-pigmentation care, and lasting comfort for chapped lips.',
+  benefits: [
+    'Intense Hydration',
+    'Subtle Berry Tint',
+    'De-Pigmentation',
+    'Heals Chapped Lips',
+  ],
+  keyBenefitsText:
+    'Formulated to deliver intense, non-sticky hydration while veiling lips in a subtle berry tint. Enriched with licorice extract to support gentle de-pigmentation care and soothe dry, chapped lips through the day.',
+  howToUseText:
+    'Glide evenly across clean, dry lips morning and evening, or reapply whenever you want cushiony moisture and a sheer berry sheen.',
+  ingredientsCareText:
+    'Botanical spotlight: Licorice Extract. Full approved INCI breakdown, storage care, and patch-test guidance will be published prior to launch. Store in a cool, dry place away from direct sunlight.',
+} as const;
+
+export function isLipBalmProduct(p: Pick<Product, 'id' | 'slug'>) {
+  return p.slug === 'lip-balm' || p.id === 'balm';
+}
+
 export function ProductCard({product: p}: {product: Product}) {
   const store = useStore();
   const [quick, setQuick] = useState(false);
   const saved = store.wishlist.includes(p.id);
   const editorial = isEditorialPhoto(p.image);
+  const lipBalm = isLipBalmProduct(p);
 
   return (
     <article className="product-card">
@@ -71,9 +94,24 @@ export function ProductCard({product: p}: {product: Product}) {
             <img src={p.image} alt={p.name + ' concept packaging'} />
           </div>
           <div className="quick-info">
-            <span className="eyebrow">{p.family} · {p.category}</span>
+            <span className="eyebrow">
+              {lipBalm
+                ? LIP_BALM_EDITORIAL.subtitle
+                : `${p.family} · ${p.category}`}
+            </span>
             <DialogTitle>{p.name}</DialogTitle>
-            <DialogDescription>{p.description}</DialogDescription>
+            <DialogDescription>
+              {lipBalm ? LIP_BALM_EDITORIAL.description : p.description}
+            </DialogDescription>
+            {lipBalm && (
+              <div className="benefit-pills" aria-label="Key benefits">
+                {LIP_BALM_EDITORIAL.benefits.map(benefit => (
+                  <span className="benefit-pill" key={benefit}>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            )}
             <span className="price">
               {money(p.variants[0].pricePaise)}{' '}
               <small>sample price · {p.variants[0].label}</small>
@@ -122,8 +160,8 @@ export function ProductRail() {
           <Link className="text-link" href="/shop">
             View all products
           </Link>
-          <CarouselPrevious className="static translate-y-0 ml-5 rounded-full border border-emerald-950/15 bg-white/75 text-primary shadow-xs hover:bg-white size-10" />
-          <CarouselNext className="static translate-y-0 rounded-full border border-emerald-950/15 bg-white/75 text-primary shadow-xs hover:bg-white size-10" />
+          <CarouselPrevious className="static translate-y-0 ml-5 rounded-full border border-emerald-950/15 bg-white/75 text-primary shadow-xs hover:bg-white size-11" />
+          <CarouselNext className="static translate-y-0 rounded-full border border-emerald-950/15 bg-white/75 text-primary shadow-xs hover:bg-white size-11" />
         </div>
       </div>
       <CarouselContent className="-ml-6">
@@ -142,18 +180,25 @@ export function ProductRail() {
   );
 }
 
-export function FeaturedProduct() {
+export function FeaturedProduct({
+  featuredSlug = 'lip-balm',
+}: {
+  featuredSlug?: string;
+}) {
   const store = useStore();
   const p =
+    store.products.find(p => p.slug === featuredSlug) ||
     store.products.find(p => p.slug === 'lip-balm') ||
     store.products.find(p => p.slug === 'hair-serum') ||
     store.products[0];
   if (!p) return null;
+
   const editorial = isEditorialPhoto(p.image);
+  const lipBalm = isLipBalmProduct(p);
 
   return (
     <section className="spotlight wrap">
-      <div className="spotlight-shell glass-panel">
+      <div className="spotlight-shell glass-panel spotlight-reveal">
         <div className={`spotlight-visual${editorial ? ' is-editorial' : ''}`}>
           <img
             src={p.image}
@@ -180,7 +225,19 @@ export function FeaturedProduct() {
             <span>{p.variants[0].label}</span>
           </div>
           <h3>{p.name}</h3>
-          <p>{p.description}</p>
+          {lipBalm && (
+            <p className="spotlight-subtitle">{LIP_BALM_EDITORIAL.subtitle}</p>
+          )}
+          <p>{lipBalm ? LIP_BALM_EDITORIAL.description : p.description}</p>
+          {lipBalm && (
+            <div className="benefit-pills" aria-label="Lip balm benefits">
+              {LIP_BALM_EDITORIAL.benefits.map(benefit => (
+                <span className="benefit-pill" key={benefit}>
+                  {benefit}
+                </span>
+              ))}
+            </div>
+          )}
           <div className="spotlight-price-block">
             <span className="price">{money(p.variants[0].pricePaise)}</span>
             <span className="spotlight-price-note">

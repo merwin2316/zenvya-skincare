@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {getCatalog} from '@/lib/zenvya/catalog-server';
-import {Leaf,Heart,Sun} from 'lucide-react';
+import {Leaf,Sparkles,ShieldCheck} from 'lucide-react';
 import {journals} from '@/lib/zenvya/catalog';
 import {ProductRail,FeaturedProduct} from '@/components/zenvya/product-card';
 import {Newsletter} from '@/components/zenvya/chrome';
@@ -16,7 +16,7 @@ export default async function Home() {
     <main className="page-reveal">
       <section className="hero">
         <div className="wrap hero-grid">
-          <div className="hero-copy">
+          <div className="hero-copy hero-copy-reveal">
             <span className="hero-eyebrow-pill glass-pill">
               Where Beauty Meets Balance
             </span>
@@ -41,7 +41,7 @@ export default async function Home() {
             </div>
             <div className="hero-bottom">Your everyday moment of balance</div>
           </div>
-          <div className="hero-pedestal glass-panel">
+          <div className="hero-pedestal glass-panel hero-pedestal-reveal">
             <img
               className="hero-photo"
               src="/images/hero.webp"
@@ -60,18 +60,20 @@ export default async function Home() {
 
       <div className="values-strip">
         <div className="wrap">
-          <div className="values-inner glass-panel">
+          <div className="values-inner trust-strip glass-pill" aria-label="Brand promises">
+            <span>
+              <Sparkles />
+              Small-Batch Formulated
+            </span>
+            <i className="trust-dot" aria-hidden="true" />
             <span>
               <Leaf />
-              Inspired by nature
+              Gentle Daily Rituals
             </span>
+            <i className="trust-dot" aria-hidden="true" />
             <span>
-              <Heart />
-              Made for your moments
-            </span>
-            <span>
-              <Sun />
-              Beauty in balance
+              <ShieldCheck />
+              Transparent Ingredients
             </span>
           </div>
         </div>
@@ -157,7 +159,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <FeaturedProduct />
+      <FeaturedProduct featuredSlug="lip-balm" />
 
       <section className="section wrap">
         <Reveal>

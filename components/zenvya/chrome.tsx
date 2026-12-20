@@ -242,6 +242,7 @@ export function Header() {
                   <img
                     src={p.image}
                     alt={p.name + ' concept packaging'}
+                    className={p.image === '/images/lip-balm.webp' ? 'is-editorial' : undefined}
                     width={55}
                     height={65}
                   />
@@ -305,6 +306,7 @@ export function BagLine({ line }: { line: CartLine }) {
         <img
           src={p.image}
           alt={p.name + ' concept'}
+          className={p.image === '/images/lip-balm.webp' ? 'is-editorial' : undefined}
           width={85}
           height={112}
         />

@@ -1,13 +1,13 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import {Heart,ZoomIn,ZoomOut} from 'lucide-react';
+import {Heart,ZoomIn,ZoomOut,Sparkles} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '@/components/ui/accordion';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
 import {useStore} from './store-provider';
 import {Quantity} from './chrome';
-import {ProductCard} from './product-card';
+import {LIP_BALM_EDITORIAL,ProductCard,isLipBalmProduct} from './product-card';
 import {money,type Product} from '@/lib/zenvya/catalog';
 
 export function ProductDetail({productId}: {productId: string}) {
@@ -48,36 +48,34 @@ function ProductDetailContent({product: p}: {product: Product}) {
   ];
   const products = store.products;
   const related = products.filter(x => x.family === p.family && x.id !== p.id);
+  const lipBalm = isLipBalmProduct(p);
+
+  const ingredientsAndCare = [
+    p.ingredients ||
+      (lipBalm
+        ? LIP_BALM_EDITORIAL.ingredientsCareText
+        : `The complete ingredient list for this ${p.category.toLowerCase()} is awaiting confirmation. No ingredient or formulation claims are made in this preview.`),
+    p.precautions,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const data = [
     [
-      'Ingredients',
-      p.ingredients ||
-        `The complete ingredient list for this ${p.category.toLowerCase()} is awaiting confirmation. No ingredient or formulation claims are made in this preview.`,
-    ],
-    [
-      'Benefits',
+      'Key Benefits',
       p.benefits ||
-        'Verified, product-specific benefits will be added after the final formulation and supporting information are approved.',
+        (lipBalm
+          ? LIP_BALM_EDITORIAL.keyBenefitsText
+          : 'Verified, product-specific benefits will be added after the final formulation and supporting information are approved.'),
     ],
     [
-      'How to use',
+      'How to Use',
       p.directions ||
-        `Directions, frequency, and suitable application for the ${p.category.toLowerCase()} will be provided with the final product details.`,
+        (lipBalm
+          ? LIP_BALM_EDITORIAL.howToUseText
+          : `Directions, frequency, and suitable application for the ${p.category.toLowerCase()} will be provided with the final product details.`),
     ],
-    [
-      'Precautions',
-      p.precautions ||
-        'Product-specific precautions and suitability information will be published with the approved label.',
-    ],
-    [
-      'Shipping & returns',
-      'This is a private storefront preview. Nothing is shipped and no real orders are accepted. Final delivery coverage, charges, and return terms will be published before launch.',
-    ],
-    [
-      'Reviews',
-      'No customer reviews have been collected for this product. Only genuine reviews will appear here.',
-    ],
+    ['Ingredients & Care', ingredientsAndCare],
   ];
 
   return (
@@ -89,7 +87,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
       </div>
 
       <div className="product-layout">
-        <div>
+        <div className="product-gallery-col">
           <div
             className={
               'main-product-image' +
@@ -145,81 +143,116 @@ function ProductDetailContent({product: p}: {product: Product}) {
         </div>
 
         <div className="product-details">
-          <span className="eyebrow">ZENVYA · {p.family}</span>
-          <h1>{p.name}</h1>
-          <div className="detail-price">
-            {money(v.pricePaise)}
-            <small>Sample price</small>
-          </div>
-          <p>{p.description}</p>
-          <label className="field-label" id="size-label">
-            Choose your size · Sample variants
-          </label>
-          <RadioGroup
-            aria-labelledby="size-label"
-            value={variantId}
-            onValueChange={id => {
-              setVariantId(id);
-              setQuantity(1);
-            }}
-            className="flex flex-wrap gap-3"
-          >
-            {p.variants.map(x => (
-              <label
-                key={x.id}
-                className={'variant-radio ' + (v.id === x.id ? 'selected' : '')}
+          <div className="product-buy-box glass-panel">
+            <div className="buy-box-head">
+              <span className="eyebrow">ZENVYA · {p.family}</span>
+              <span className="buy-box-tag">
+                <Sparkles size={12} />
+                Small-Batch Ritual
+              </span>
+            </div>
+            <h1>{p.name}</h1>
+            {lipBalm && (
+              <p className="product-subtitle">{LIP_BALM_EDITORIAL.subtitle}</p>
+            )}
+            <div className="detail-price">
+              {money(v.pricePaise)}
+              <small>Sample price · {v.label}</small>
+            </div>
+            <p className="product-summary">
+              {lipBalm ? LIP_BALM_EDITORIAL.description : p.description}
+            </p>
+            {lipBalm && (
+              <div className="benefit-pills" aria-label="Product benefits">
+                {LIP_BALM_EDITORIAL.benefits.map(benefit => (
+                  <span className="benefit-pill" key={benefit}>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="buy-box-divider" />
+
+            <label className="field-label" id="size-label">
+              Choose your size · Sample variants
+            </label>
+            <RadioGroup
+              aria-labelledby="size-label"
+              value={variantId}
+              onValueChange={id => {
+                setVariantId(id);
+                setQuantity(1);
+              }}
+              className="flex flex-wrap gap-3"
+            >
+              {p.variants.map(x => (
+                <label
+                  key={x.id}
+                  className={
+                    'variant-radio ' + (v.id === x.id ? 'selected' : '')
+                  }
+                >
+                  <RadioGroupItem value={x.id} id={x.id} className="sr-only" />
+                  {x.label}
+                </label>
+              ))}
+            </RadioGroup>
+
+            <div className="purchase-row">
+              <Quantity
+                value={quantity}
+                onChange={setQuantity}
+                max={v.demoLimit}
+              />
+              <button
+                className="btn"
+                onClick={() => store.add(p.id, v.id, quantity)}
               >
-                <RadioGroupItem value={x.id} id={x.id} className="sr-only" />
-                {x.label}
-              </label>
-            ))}
-          </RadioGroup>
+                Add to Bag
+              </button>
+              <button
+                className={`icon-btn buy-wish-btn${store.wishlist.includes(p.id) ? ' is-saved' : ''}`}
+                aria-label={`${store.wishlist.includes(p.id) ? 'Remove from' : 'Save to'} wishlist`}
+                aria-pressed={store.wishlist.includes(p.id)}
+                onClick={() => store.toggleWish(p.id)}
+              >
+                <Heart
+                  fill={store.wishlist.includes(p.id) ? 'currentColor' : 'none'}
+                />
+              </button>
+            </div>
 
-          <div className="purchase-row">
-            <Quantity
-              value={quantity}
-              onChange={setQuantity}
-              max={v.demoLimit}
-            />
             <button
-              className="btn"
-              onClick={() => store.add(p.id, v.id, quantity)}
+              className="btn outline buy-now-btn"
+              onClick={() => {
+                store.add(p.id, v.id, quantity);
+                store.setBagOpen(false);
+                router.push('/checkout');
+              }}
             >
-              Add to Bag
+              Preview Buy Now
             </button>
-            <button
-              className="icon-btn"
-              aria-label={`${store.wishlist.includes(p.id) ? 'Remove from' : 'Save to'} wishlist`}
-              aria-pressed={store.wishlist.includes(p.id)}
-              onClick={() => store.toggleWish(p.id)}
+
+            <div className="demo-availability">
+              Available in your sample bag · Preview storefront (no live
+              checkout)
+            </div>
+
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="Key Benefits"
+              className="product-accordions"
             >
-              <Heart fill={store.wishlist.includes(p.id) ? 'currentColor' : 'none'} />
-            </button>
+              {data.map(([title, content]) => (
+                <AccordionItem value={title} key={title}>
+                  <AccordionTrigger>{title}</AccordionTrigger>
+                  <AccordionContent>{content}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
-
-          <button
-            className="btn outline"
-            onClick={() => {
-              store.add(p.id, v.id, quantity);
-              store.setBagOpen(false);
-              router.push('/checkout');
-            }}
-          >
-            Preview Buy Now
-          </button>
-
-          <div className="demo-availability">
-            Available to try in your sample bag · Live inventory not connected
-          </div>
-
-          <Accordion type="single" collapsible className="product-accordions">
-            {data.map(([title, content]) => (
-              <AccordionItem value={title} key={title}>
-                <AccordionTrigger>{title}</AccordionTrigger>
-                <AccordionContent>{content}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
         </div>
       </div>
 
