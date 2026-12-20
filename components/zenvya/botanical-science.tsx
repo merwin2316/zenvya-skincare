@@ -1,0 +1,152 @@
+'use client';
+import Link from 'next/link';
+import {useState} from 'react';
+import {LIP_BALM_EDITORIAL} from './product-card';
+
+const BOTANICALS = [
+  {
+    id: 'licorice',
+    name: 'Licorice Root',
+    latin: 'Glycyrrhiza glabra',
+    role: 'De-Pigmentation & Calm',
+    summary:
+      'Harvested for its soothing root extract, licorice helps gently soften uneven lip tone while calming sensitive skin.',
+    ritual: 'Featured in Tinted Lip Balm',
+  },
+  {
+    id: 'saffron',
+    name: 'Kashmiri Saffron',
+    latin: 'Crocus sativus',
+    role: 'Luminous Clarity',
+    summary:
+      'Hand-picked crimson stigmas steeped in traditional ubtan pastes to support bright, rested everyday radiance.',
+    ritual: 'Inspired for Ubtan & Skincare',
+  },
+  {
+    id: 'bhringraj',
+    name: 'Bhringraj Leaf',
+    latin: 'Eclipta alba',
+    role: 'Root & Scalp Balance',
+    summary:
+      'An anchoring botanical in unhurried oil rituals, valued for nourishing the scalp and grounding evening hair care.',
+    ritual: 'Rooted in Hair Oil & Serum',
+  },
+  {
+    id: 'hibiscus',
+    name: 'Crimson Hibiscus',
+    latin: 'Hibiscus rosa-sinensis',
+    role: 'Softness & Botanical Sheen',
+    summary:
+      'Petal-rich nourishment paired with gentle cleansing and daily leave-in care to leave hair supple and balanced.',
+    ritual: 'Paired with Shampoo & Serum',
+  },
+] as const;
+
+const LIP_BALM_BENEFITS = [
+  {
+    num: '01',
+    title: 'Intense Hydration',
+    text: 'Cushiony balm texture that seals in lasting moisture without heavy waxiness.',
+  },
+  {
+    num: '02',
+    title: 'Subtle Berry Tint',
+    text: 'Sheer crimson wash engineered to flatter bare skin and build softly in two coats.',
+  },
+  {
+    num: '03',
+    title: 'De-Pigmentation',
+    text: 'Enriched with licorice root extract to gently support even-toned, luminous lips.',
+  },
+  {
+    num: '04',
+    title: 'Heals Chapped Lips',
+    text: 'Restorative barrier comfort that softens dry, flaky lips from morning to night.',
+  },
+] as const;
+
+export function BotanicalScienceBand() {
+  const [activeId, setActiveId] = useState<string>(BOTANICALS[0].id);
+  const current =
+    BOTANICALS.find(item => item.id === activeId) || BOTANICALS[0];
+
+  return (
+    <section className="science-split" aria-label="Formulation and Lip Balm benefits">
+      <div className="science-emerald">
+        <div className="science-inner">
+          <span className="eyebrow science-eyebrow">BOTANICAL ARCHITECTURE</span>
+          <h2>
+            Botanical Potency,
+            <br />
+            <em>Quietly Measured.</em>
+          </h2>
+          <p className="science-lead">
+            Every formulation begins with single-origin Indian botanicals
+            paired cleanly for daily skin and scalp balance.
+          </p>
+
+          <div
+            className="ingredient-tabs"
+            role="tablist"
+            aria-label="Key botanical ingredients"
+          >
+            {BOTANICALS.map(item => (
+              <button
+                key={item.id}
+                role="tab"
+                type="button"
+                id={`tab-${item.id}`}
+                aria-selected={current.id === item.id}
+                aria-controls={`panel-${item.id}`}
+                className={`ingredient-tab${current.id === item.id ? ' active' : ''}`}
+                onClick={() => setActiveId(item.id)}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="ingredient-panel"
+            role="tabpanel"
+            id={`panel-${current.id}`}
+            aria-labelledby={`tab-${current.id}`}
+          >
+            <div className="ingredient-panel-meta">
+              <span>{current.latin}</span>
+              <span>{current.role}</span>
+            </div>
+            <h3>{current.name}</h3>
+            <p>{current.summary}</p>
+            <span className="ingredient-ritual">{current.ritual}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="science-alabaster">
+        <div className="science-inner">
+          <span className="eyebrow">01 — 04 · {LIP_BALM_EDITORIAL.subtitle}</span>
+          <h2>
+            Inside the
+            <br />
+            <em>Tinted Lip Balm.</em>
+          </h2>
+          <div className="numbered-benefits">
+            {LIP_BALM_BENEFITS.map(item => (
+              <div className="numbered-benefit" key={item.num}>
+                <span className="benefit-num">{item.num}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Link className="text-link science-cta" href="/products/lip-balm">
+            EXPLORE TINTED LIP BALM
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

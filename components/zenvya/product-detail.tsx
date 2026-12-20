@@ -143,7 +143,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
         </div>
 
         <div className="product-details">
-          <div className="product-buy-box glass-panel">
+          <div className="product-buy-box">
             <div className="buy-box-head">
               <span className="eyebrow">ZENVYA · {p.family}</span>
               <span className="buy-box-tag">
@@ -157,16 +157,16 @@ function ProductDetailContent({product: p}: {product: Product}) {
             )}
             <div className="detail-price">
               {money(v.pricePaise)}
-              <small>Sample price · {v.label}</small>
+              <small>{v.label}</small>
             </div>
             <p className="product-summary">
               {lipBalm ? LIP_BALM_EDITORIAL.description : p.description}
             </p>
             {lipBalm && (
-              <div className="benefit-pills" aria-label="Product benefits">
-                {LIP_BALM_EDITORIAL.benefits.map(benefit => (
-                  <span className="benefit-pill" key={benefit}>
-                    {benefit}
+              <div className="benefit-pills" aria-label="Product highlights">
+                {LIP_BALM_EDITORIAL.shortTags.map(tag => (
+                  <span className="benefit-pill" key={tag}>
+                    {tag}
                   </span>
                 ))}
               </div>
@@ -234,10 +234,11 @@ function ProductDetailContent({product: p}: {product: Product}) {
               Preview Buy Now
             </button>
 
-            <div className="demo-availability">
-              Available in your sample bag · Preview storefront (no live
-              checkout)
-            </div>
+            {process.env.NODE_ENV !== 'production' && (
+              <div className="demo-availability">
+                Available in your local bag · Storefront preview
+              </div>
+            )}
 
             <Accordion
               type="single"

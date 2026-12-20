@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useMemo,useState} from 'react';
+import {useMemo,useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {Search,SlidersHorizontal} from 'lucide-react';
 import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/components/ui/select';
@@ -10,6 +10,11 @@ import {useStore} from './store-provider';
 import {money} from '@/lib/zenvya/catalog';
 
 export function Catalog() {
+  const params = useSearchParams();
+  return <CatalogView key={params.toString()} />;
+}
+
+function CatalogView() {
   const {products} = useStore();
   const categories = [...new Set(products.map(p => p.category))];
   const priceCeiling = Math.max(
@@ -27,13 +32,6 @@ export function Catalog() {
   const [limit, setLimit] = useState(6);
   const price =
     selectedPrice === null ? priceCeiling : Math.min(selectedPrice, priceCeiling);
-
-  useEffect(() => {
-    setCategory(params.get('category') || 'All');
-    setFamily(params.get('collection') || '');
-    setQuery(params.get('q') || '');
-    setLimit(6);
-  }, [params]);
 
   const filtered = useMemo(() => {
     const list = products.filter(
@@ -107,11 +105,11 @@ export function Catalog() {
           <Select value={sort} onValueChange={setSort}>
             <SelectTrigger
               aria-label="Sort products"
-              className="rounded-full border border-emerald-950/15 bg-white/80 px-4 shadow-xs"
+              className="rounded-none border border-[#123f32]/20 bg-[#faf8f5] px-4 shadow-none"
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-2xl border-white/90 bg-white/92 backdrop-blur-xl">
+            <SelectContent className="rounded-none border-[#123f32]/15 bg-[#faf8f5]">
               <SelectItem value="featured">Collection order</SelectItem>
               <SelectItem value="price-up">Price: low to high</SelectItem>
               <SelectItem value="price-down">Price: high to low</SelectItem>

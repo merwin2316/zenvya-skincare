@@ -2,12 +2,14 @@
 import Link from 'next/link';
 import {usePathname,useRouter} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
-import {Search,Heart,ShoppingBag,UserRound,Menu,Minus,Plus,X} from 'lucide-react';
+import {Search,Heart,ShoppingBag,Menu,Minus,Plus,X} from 'lucide-react';
 import {Sheet,SheetContent,SheetHeader,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {Empty,EmptyHeader,EmptyTitle,EmptyDescription,EmptyContent} from '@/components/ui/empty';
 import {useStore} from './store-provider';
 import {money,calculateCart,type CartLine} from '@/lib/zenvya/catalog';
+
+const isDev = process.env.NODE_ENV !== 'production';
 
 export function EmptyState({
   title,
@@ -21,9 +23,9 @@ export function EmptyState({
   href?: string;
 }) {
   return (
-    <Empty className="empty-state border-0 rounded-3xl">
+    <Empty className="empty-state border-0 rounded-none">
       <EmptyHeader>
-        <ShoppingBag size={40} />
+        <ShoppingBag size={36} />
         <EmptyTitle>
           <h2>{title}</h2>
         </EmptyTitle>
@@ -38,16 +40,24 @@ export function EmptyState({
   );
 }
 
-const links = [
-  ['Home', '/'],
-  ['Shop', '/shop'],
+const headerLinks = [
+  ['SHOP', '/shop'],
+  ['LIP BALM', '/products/lip-balm'],
+  ['RITUALS', '/#rituals'],
+  ['STORY', '/our-story'],
+] as const;
+
+const mobileLinks = [
+  ['Shop All', '/shop'],
+  ['Tinted Lip Balm', '/products/lip-balm'],
   ['Haircare', '/shop?collection=Haircare'],
   ['Skincare', '/shop?collection=Skincare'],
   ['Our Story', '/our-story'],
+  ['The Journal', '/journal'],
   ['Contact', '/contact'],
 ] as const;
 
-function BrandMark({variant = 'header'}: {variant?: 'header' | 'footer'}) {
+function BrandMark() {
   const [missing, setMissing] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -60,13 +70,8 @@ function BrandMark({variant = 'header'}: {variant?: 'header' | 'footer'}) {
 
   if (missing) {
     return (
-      <span className={`brand-wordmark brand-wordmark-${variant}`}>
+      <span className="brand-wordmark brand-wordmark-header">
         <span className="brand-wordmark-title">ZENVYA</span>
-        {variant === 'footer' && (
-          <span className="brand-wordmark-tagline">
-            WHERE BEAUTY MEETS BALANCE
-          </span>
-        )}
       </span>
     );
   }
@@ -75,14 +80,9 @@ function BrandMark({variant = 'header'}: {variant?: 'header' | 'footer'}) {
     <img
       ref={imgRef}
       src="/images/zenvya-logo-transparent.webp"
-      alt={
-        variant === 'header'
-          ? 'ZENVYA — Where Beauty Meets Balance'
-          : 'ZENVYA official logo'
-      }
-      width={variant === 'header' ? 140 : 180}
-      height={variant === 'header' ? 82 : 136}
-      loading={variant === 'footer' ? 'lazy' : undefined}
+      alt="ZENVYA — Where Beauty Meets Balance"
+      width="124"
+      height="72"
       onError={() => setMissing(true)}
     />
   );
@@ -98,7 +98,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, {passive: true});
     return () => window.removeEventListener('scroll', onScroll);
@@ -110,24 +110,22 @@ export function Header() {
 
   return (
     <>
-      <div className="announcement">
-        A little care. A little balance. Every day.
-        <span className="preview-label">Private preview · Sample collection</span>
-      </div>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="header-pill glass-pill">
-          <button
-            className="icon-btn mobile-menu-btn"
-            aria-label="Open navigation"
-            onClick={() => setMenu(true)}
-          >
-            <Menu />
-          </button>
-          <Link className="brand" href="/" aria-label="ZENVYA home">
-            <BrandMark variant="header" />
-          </Link>
+        <div className="wrap header-bar">
+          <div className="header-left">
+            <button
+              className="icon-btn mobile-menu-btn"
+              aria-label="Open navigation"
+              onClick={() => setMenu(true)}
+            >
+              <Menu />
+            </button>
+            <Link className="brand" href="/" aria-label="ZENVYA home">
+              <BrandMark />
+            </Link>
+          </div>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {links.map(([label, url]) => (
+            {headerLinks.map(([label, url]) => (
               <Link
                 key={label}
                 href={url}
@@ -146,13 +144,6 @@ export function Header() {
             >
               <Search />
             </button>
-            <Link
-              className="icon-btn account-link"
-              href="/account"
-              aria-label="My account"
-            >
-              <UserRound />
-            </Link>
             <Link
               className="icon-btn"
               href="/wishlist"
@@ -180,12 +171,12 @@ export function Header() {
 
       <Sheet open={menu} onOpenChange={setMenu}>
         <SheetContent side="left" className="mobile-nav">
-          <SheetHeader className="p-0 mb-4">
+          <SheetHeader className="p-0 mb-5">
             <SheetTitle>ZENVYA</SheetTitle>
             <SheetDescription>Where Beauty Meets Balance</SheetDescription>
           </SheetHeader>
           <nav className="mobile-nav-links" aria-label="Mobile navigation">
-            {links.map(([label, url]) => (
+            {mobileLinks.map(([label, url]) => (
               <Link
                 key={label}
                 href={url}
@@ -225,7 +216,7 @@ export function Header() {
             </label>
             <input
               id="header-search"
-              placeholder="Search serum, shampoo, lip balm…"
+              placeholder="Search lip balm, serum, shampoo…"
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
@@ -242,14 +233,18 @@ export function Header() {
                   <img
                     src={p.image}
                     alt={p.name + ' concept packaging'}
-                    className={p.image === '/images/lip-balm.webp' ? 'is-editorial' : undefined}
+                    className={
+                      p.image === '/images/lip-balm.webp'
+                        ? 'is-editorial'
+                        : undefined
+                    }
                     width={55}
                     height={65}
                   />
                   <div>
                     <h3>{p.name}</h3>
                     <span>
-                      {p.category} · {money(p.variants[0].pricePaise)} sample
+                      {p.category} · {money(p.variants[0].pricePaise)}
                     </span>
                   </div>
                 </Link>
@@ -294,7 +289,7 @@ export function Quantity({
   );
 }
 
-export function BagLine({ line }: { line: CartLine }) {
+export function BagLine({line}: {line: CartLine}) {
   const store = useStore();
   const p = store.getProduct(line.productId);
   const v = p?.variants.find(v => v.id === line.variantId);
@@ -306,7 +301,9 @@ export function BagLine({ line }: { line: CartLine }) {
         <img
           src={p.image}
           alt={p.name + ' concept'}
-          className={p.image === '/images/lip-balm.webp' ? 'is-editorial' : undefined}
+          className={
+            p.image === '/images/lip-balm.webp' ? 'is-editorial' : undefined
+          }
           width={85}
           height={112}
         />
@@ -327,7 +324,7 @@ export function BagLine({ line }: { line: CartLine }) {
             <X />
           </button>
         </div>
-        <div className="line-meta">{v.label} · Sample product</div>
+        <div className="line-meta">{v.label}</div>
         <div className="line-bottom">
           <Quantity
             value={line.quantity}
@@ -368,10 +365,12 @@ export function BagDrawer() {
             </div>
             <div className="bag-summary">
               <div className="summary-row">
-                <span>Sample subtotal</span>
+                <span>Subtotal</span>
                 <span>{money(totals.subtotal)}</span>
               </div>
-              <p>Illustrative prices only. No real orders or payments.</p>
+              {isDev && (
+                <p>Illustrative preview pricing. No live orders or payments.</p>
+              )}
               <Link
                 href="/cart"
                 className="btn"
@@ -410,46 +409,43 @@ export function Newsletter() {
 
   return (
     <section className="newsletter">
-      <div className="wrap">
-        <div className="newsletter-card glass-panel">
-          <div className="newsletter-inner">
-            <div>
-              <span className="eyebrow">A NOTE FROM ZENVYA</span>
-              <h2>A little beauty in your inbox.</h2>
-              <p>
-                Collection notes, quiet inspiration, and rituals to look forward
-                to.
-              </p>
+      <div className="wrap newsletter-inner">
+        <div>
+          <span className="eyebrow">A NOTE FROM ZENVYA</span>
+          <h2>A little beauty in your inbox.</h2>
+          <p>
+            Collection notes, quiet inspiration, and rituals to look forward to.
+          </p>
+        </div>
+        <div>
+          <form
+            className="newsletter-form"
+            onSubmit={e => {
+              e.preventDefault();
+              setMessage(
+                'You’ve previewed the signup. Subscriptions will open at launch; your email has not been saved.',
+              );
+              setEmail('');
+            }}
+          >
+            <label htmlFor="newsletter-email" className="sr-only">
+              Your email address
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="Your email address"
+              required
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+            />
+            <button type="submit">JOIN</button>
+          </form>
+          {(message || isDev) && (
+            <div className="newsletter-status" role="status">
+              {message || 'Preview form · No email is collected or sent.'}
             </div>
-            <div>
-              <form
-                className="newsletter-form"
-                onSubmit={e => {
-                  e.preventDefault();
-                  setMessage(
-                    'You’ve previewed the signup. Subscriptions will open at launch; your email has not been saved.',
-                  );
-                  setEmail('');
-                }}
-              >
-                <label htmlFor="newsletter-email" className="sr-only">
-                  Your email address
-                </label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  placeholder="Your email address"
-                  required
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                />
-                <button type="submit">Join the list</button>
-              </form>
-              <div className="newsletter-status" role="status">
-                {message || 'Preview form · No email is collected or sent.'}
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
@@ -457,53 +453,83 @@ export function Newsletter() {
 }
 
 export function Footer() {
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-main">
           <div className="footer-brand">
             <Link href="/" aria-label="ZENVYA home">
-              <BrandMark variant="footer" />
+              <span className="footer-serif-mark">ZENVYA</span>
+              <span className="footer-serif-tagline">
+                WHERE BEAUTY MEETS BALANCE
+              </span>
             </Link>
             <p>
-              Thoughtful beauty. Everyday balance.
-              <br />
-              A world of care, inspired by nature.
+              Small-batch Indian botanical skincare and haircare rituals
+              composed for quiet, unhurried care.
             </p>
           </div>
           <div className="footer-column">
-            <h3>EXPLORE</h3>
-            <Link href="/shop">The Collection</Link>
+            <h3>SHOP</h3>
+            <Link href="/shop">All Formulations</Link>
+            <Link href="/products/lip-balm">Tinted Lip Balm</Link>
             <Link href="/shop?collection=Haircare">Haircare</Link>
             <Link href="/shop?collection=Skincare">Skincare</Link>
-            <Link href="/wishlist">Your Wishlist</Link>
+            <Link href="/wishlist">Wishlist</Link>
           </div>
           <div className="footer-column">
-            <h3>OUR WORLD</h3>
+            <h3>HOUSE</h3>
             <Link href="/our-story">Our Story</Link>
             <Link href="/journal">The Journal</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/account">Your Account</Link>
+            <Link href="/account">Account</Link>
+            <Link href="/policies/shipping">Shipping & Returns</Link>
+            <Link href="/policies/privacy">Privacy & Terms</Link>
           </div>
-          <div className="footer-column">
-            <h3>HERE TO HELP</h3>
-            <Link href="/policies/shipping">Shipping</Link>
-            <Link href="/policies/returns">Returns & Refunds</Link>
-            <Link href="/policies/privacy">Privacy</Link>
-            <Link href="/policies/terms">Terms & Conditions</Link>
+          <div className="footer-newsletter">
+            <h3>DISPATCHES</h3>
+            <p>Seasonal formulation notes and launch openings.</p>
+            <form
+              className="footer-newsletter-form"
+              title={
+                isDev ? 'Preview form · No email is collected or stored' : undefined
+              }
+              onSubmit={e => {
+                e.preventDefault();
+                setMessage(
+                  'Thank you — seasonal notes will open at launch.',
+                );
+                setEmail('');
+              }}
+            >
+              <label htmlFor="footer-newsletter-email" className="sr-only">
+                Email address for dispatches
+              </label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                placeholder="Email address"
+                required
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
+              <button type="submit">JOIN</button>
+            </form>
+            {message && (
+              <div className="footer-newsletter-status" role="status">
+                {message}
+              </div>
+            )}
           </div>
         </div>
         <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} ZENVYA. Where Beauty Meets Balance.
+          <span suppressHydrationWarning>
+            © {new Date().getFullYear()} ZENVYA · WHERE BEAUTY MEETS BALANCE
           </span>
-          <span>India · INR ₹ · Storefront preview</span>
-        </div>
-        <div className="footer-mobile-policies">
-          <Link href="/policies/privacy">Privacy</Link>
-          <Link href="/policies/terms">Terms</Link>
-          <Link href="/policies/shipping">Shipping</Link>
-          <Link href="/policies/returns">Returns</Link>
+          <span>INDIA · INR ₹{isDev ? ' · PREVIEW' : ''}</span>
         </div>
       </div>
     </footer>
