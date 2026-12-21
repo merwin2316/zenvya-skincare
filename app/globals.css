@@ -445,6 +445,8 @@
 .header-capsule {
   pointer-events: auto;
   width: min(1320px, 100%);
+  max-width: 100%;
+  overflow: hidden;
   margin-inline: auto;
   height: 64px;
   padding: 0 18px 0 24px;
@@ -547,16 +549,38 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 12px;
+  padding: 2px 10px;
+  min-height: 44px;
+  color: var(--foreground);
+  white-space: nowrap;
+  transition: opacity 0.22s ease, color 0.22s ease;
+}
+
+.header-brand-logo {
+  height: 44px;
+  width: auto;
+  max-width: 108px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(26, 15, 26, 0.2));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.site-header.is-over-hero .header-brand-logo {
+  filter: drop-shadow(0 1px 3px rgba(26, 15, 26, 0.34));
+}
+
+.header-brand-wordmark:hover .header-brand-logo {
+  transform: scale(1.03);
+}
+
+.brand-wordmark-fallback {
   font-family: var(--serif);
   font-size: 1.52rem;
   font-weight: 400;
   letter-spacing: 0.28em;
   text-indent: 0.28em;
   line-height: 1;
-  color: var(--foreground);
-  white-space: nowrap;
-  transition: color 0.22s ease;
 }
 
 .header-brand-wordmark:hover {
@@ -941,18 +965,22 @@
 /* Daily Botanical Rituals 2+3 Split */
 .rituals-top-row {
   display: grid;
-  grid-template-columns: 1.28fr 1fr;
+  grid-template-columns: 1.72fr 1fr;
   gap: 24px;
   align-items: stretch;
 }
 
 .rituals-top-row .product-card.is-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 385px) minmax(0, 1fr);
+  align-items: stretch;
   border-color: rgba(226, 179, 148, 0.42);
 }
 
-.rituals-top-row .product-visual {
-  height: 410px;
-  aspect-ratio: auto;
+.product-card.is-lead .product-visual {
+  margin: 12px 0 12px 12px;
+  aspect-ratio: 4 / 4.45;
+  align-self: center;
 }
 
 .rituals-bottom-row {
@@ -1067,22 +1095,27 @@
 }
 
 .product-visual.is-editorial {
-  background: #241422;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(44, 21, 38, 0.5) 0%,
+    #221120 100%
+  );
+  border-color: rgba(226, 179, 148, 0.26);
 }
 
 .product-visual.is-editorial::after {
-  background: linear-gradient(
-    180deg,
-    rgba(250, 236, 238, 0.08) 0%,
-    transparent 35%,
-    rgba(26, 15, 26, 0.48) 100%
+  background: radial-gradient(
+    ellipse 70% 66% at 50% 52%,
+    rgba(250, 236, 238, 0.05) 30%,
+    rgba(44, 21, 38, 0.44) 68%,
+    rgba(26, 15, 26, 0.86) 100%
   );
-  box-shadow: inset 0 0 28px 6px rgba(26, 15, 26, 0.48);
+  box-shadow: inset 0 0 42px 14px rgba(26, 15, 26, 0.78);
 }
 
 .product-visual.is-editorial img {
   object-fit: cover;
-  object-position: center 56%;
+  object-position: center 54%;
   mix-blend-mode: normal;
 }
 
@@ -1114,8 +1147,8 @@
   right: 10px;
   top: 10px;
   z-index: 2;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   background: rgba(26, 15, 26, 0.7);
   backdrop-filter: blur(12px);
@@ -1135,8 +1168,8 @@
   right: 10px;
   bottom: 10px;
   z-index: 2;
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 999px;
   background: rgba(26, 15, 26, 0.78);
   backdrop-filter: blur(14px);
@@ -1209,6 +1242,13 @@
   margin-bottom: 12px;
 }
 
+.lead-product-copy.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .benefit-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1264,13 +1304,13 @@
 }
 
 .variant-chip {
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--hairline);
   background: rgba(255, 238, 246, 0.04);
   color: var(--ink-secondary);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
@@ -1291,8 +1331,8 @@
 .add-button {
   position: relative;
   overflow: hidden;
-  min-height: 42px;
-  padding: 9px 18px;
+  min-height: 44px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid rgba(226, 179, 148, 0.45);
   background: rgba(226, 179, 148, 0.11);
@@ -1633,6 +1673,19 @@
   gap: 36px;
   padding-bottom: 38px;
   align-items: start;
+}
+
+.footer-brand-link {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.footer-brand-logo {
+  height: 86px;
+  width: auto;
+  max-width: 184px;
+  object-fit: contain;
+  display: block;
 }
 
 .footer-serif-mark {
@@ -2473,6 +2526,8 @@
 
 .gallery-thumbs {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 14px;
 }
@@ -2495,6 +2550,205 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.gallery-thumbs .gallery-thumb-ritual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(circle at 50% 42%, rgba(157, 47, 82, 0.36), rgba(34, 18, 32, 0.94));
+  color: var(--gold-light);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.lip-motion-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 179, 148, 0.38);
+  background: rgba(255, 238, 246, 0.06);
+  backdrop-filter: blur(14px);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.lip-motion-toggle-pill:hover,
+.lip-motion-toggle-pill.is-active {
+  border-color: var(--gold);
+  background: rgba(226, 179, 148, 0.16);
+  color: var(--foreground);
+}
+
+/* Lip Balm Application Motion Study Stage */
+.lip-ritual-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(157, 47, 82, 0.24) 0%,
+    rgba(34, 18, 32, 0.92) 68%,
+    #180d18 100%
+  );
+}
+
+.lip-ritual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lip-ritual-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(26, 15, 26, 0.72);
+  border: 1px solid rgba(226, 179, 148, 0.35);
+  color: var(--gold-light);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lip-ritual-svg {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  display: block;
+}
+
+.lip-tint-fill {
+  opacity: 0.72;
+}
+
+.lip-satin-sheen {
+  opacity: 0.65;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.balm-glide-group {
+  transform: translate3d(210px, 152px, 0);
+  opacity: 0.78;
+}
+
+.lip-ritual-stage.is-playing .lip-tint-fill {
+  animation: lipTintBloom 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.lip-ritual-stage.is-playing .lip-satin-sheen {
+  animation: lipSheenSweep 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.lip-ritual-stage.is-playing .balm-glide-group {
+  animation: balmOrbGlide 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.lip-ritual-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(226, 179, 148, 0.22);
+}
+
+.lip-ritual-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.lip-ritual-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 179, 148, 0.45);
+  background: rgba(26, 15, 26, 0.78);
+  color: var(--gold-light);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lip-ritual-play-btn:not(:disabled):hover {
+  background: var(--gold);
+  color: var(--plum-ink);
+}
+
+@keyframes balmOrbGlide {
+  0% {
+    transform: translate3d(114px, 146px, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  48% {
+    transform: translate3d(210px, 156px, 0) scale(1);
+    opacity: 1;
+  }
+  82% {
+    transform: translate3d(306px, 146px, 0) scale(0.92);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(316px, 144px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes lipTintBloom {
+  0%,
+  100% {
+    opacity: 0.44;
+  }
+  45%,
+  75% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes lipSheenSweep {
+  0% {
+    opacity: 0.2;
+    transform: scaleX(0.45);
+  }
+  48% {
+    opacity: 0.85;
+    transform: scaleX(1.04);
+  }
+  85%,
+  100% {
+    opacity: 0.32;
+    transform: scaleX(0.65);
+  }
 }
 
 .product-details {
@@ -2998,8 +3252,12 @@
     padding: 0 14px 0 18px;
   }
 
-  .rituals-top-row .product-visual {
-    height: 360px;
+  .rituals-top-row {
+    grid-template-columns: 1.56fr 1fr;
+  }
+
+  .rituals-top-row .product-card.is-lead {
+    grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
   }
 
   .rituals-bottom-row {
@@ -3060,9 +3318,14 @@
     grid-template-columns: 1fr;
   }
 
-  .rituals-top-row .product-visual {
-    height: auto;
-    aspect-ratio: 4 / 5;
+  .rituals-top-row .product-card.is-lead {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card.is-lead .product-visual {
+    margin: 10px 10px 0;
+    aspect-ratio: 4 / 4.35;
+    align-self: stretch;
   }
 
   .rituals-bottom-row {
@@ -3135,25 +3398,47 @@
 
   .header-capsule {
     height: 56px;
-    padding: 0 10px 0 10px;
-    gap: 8px;
+    padding: 0 8px 0 10px;
+    gap: 4px;
   }
 
   .header-brand-wordmark {
-    font-size: 1.24rem;
-    letter-spacing: 0.22em;
-    text-indent: 0.22em;
-    padding: 4px 6px;
+    padding: 2px 6px;
+    min-height: 44px;
+  }
+
+  .header-brand-logo {
+    height: 36px;
+    max-width: 92px;
+  }
+
+  .brand-wordmark-fallback {
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
   }
 
   .icon-btn {
-    width: 38px;
-    height: 38px;
+    min-width: 40px;
+    width: 42px;
+    height: 44px;
   }
 
   .section,
   .story-band {
-    padding: 64px 0;
+    padding: 56px 0;
+  }
+
+  .rituals-section {
+    padding: 56px 0 64px;
+  }
+
+  .product-page {
+    padding: 96px 0 64px;
+  }
+
+  .lip-ritual-stage {
+    padding: 16px;
   }
 
   .science-band-wrap {
@@ -3162,7 +3447,7 @@
 
   .hero {
     min-height: 600px;
-    padding: 96px 0 28px;
+    padding: 92px 0 28px;
   }
 
   .hero-card {
@@ -3240,10 +3525,21 @@
   .quick-view {
     opacity: 1;
     transform: none;
+    min-height: 44px;
   }
 
   .card-inline-action {
     flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .add-button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .variant-chip {
+    min-height: 44px;
   }
 
   .shop-toolbar {
@@ -3358,5 +3654,24 @@
   .product-card:focus-within .product-visual img {
     transform: none !important;
     will-change: auto;
+  }
+
+  .lip-ritual-stage.is-playing .lip-tint-fill,
+  .lip-ritual-stage.is-playing .lip-satin-sheen,
+  .lip-ritual-stage.is-playing .balm-glide-group {
+    animation: none !important;
+  }
+
+  .lip-tint-fill {
+    opacity: 0.86;
+  }
+
+  .lip-satin-sheen {
+    opacity: 0.72;
+  }
+
+  .balm-glide-group {
+    transform: translate3d(210px, 154px, 0);
+    opacity: 0.85;
   }
 }

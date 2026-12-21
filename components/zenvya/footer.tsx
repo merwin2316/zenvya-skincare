@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
+import {BrandLogo} from './brand-logo';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -62,11 +63,12 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-main">
           <div className="footer-brand">
-            <Link href="/" aria-label="ZENVYA home">
-              <span className="footer-serif-mark">ZENVYA</span>
-              <span className="footer-serif-tagline">
-                WHERE BEAUTY MEETS BALANCE
-              </span>
+            <Link
+              href="/"
+              aria-label="ZENVYA home"
+              className="footer-brand-link"
+            >
+              <BrandLogo variant="footer" />
             </Link>
             <p>
               Small-batch Indian botanical skincare and haircare rituals

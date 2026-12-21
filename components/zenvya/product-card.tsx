@@ -113,7 +113,7 @@ export function ProductCard({
         )}
 
         {featuredPair && !lead && (
-          <p className="lead-product-copy">{p.description}</p>
+          <p className="lead-product-copy is-clamped">{p.description}</p>
         )}
 
         <div className="product-card-footer">

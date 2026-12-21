@@ -6,6 +6,7 @@ import {Search,Heart,ShoppingBag,Menu} from 'lucide-react';
 import {Sheet,SheetContent,SheetHeader,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {useStore} from './store-provider';
+import {BrandLogo} from './brand-logo';
 import {money} from '@/lib/zenvya/catalog';
 
 const leftNavLinks = [
@@ -87,7 +88,7 @@ export function Header() {
               href="/"
               aria-label="ZENVYA home"
             >
-              ZENVYA
+              <BrandLogo variant="header" />
             </Link>
 
             <nav className="desktop-nav" aria-label="Brand story and journal">

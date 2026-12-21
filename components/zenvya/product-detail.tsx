@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import {Heart,ZoomIn,ZoomOut,Sparkles} from 'lucide-react';
+import {Heart,ZoomIn,ZoomOut,Sparkles,Play,Pause} from 'lucide-react';
 import {useRouter} from 'next/navigation';
+import {useReducedMotion} from 'motion/react';
 import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '@/components/ui/accordion';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
 import {useStore} from './store-provider';
@@ -34,13 +35,148 @@ export function ProductDetail({productId}: {productId: string}) {
   );
 }
 
+function LipBalmApplicationStudy({
+  playing,
+  reduced,
+  onTogglePlay,
+}: {
+  playing: boolean;
+  reduced: boolean;
+  onTogglePlay: () => void;
+}) {
+  return (
+    <div
+      className={`lip-ritual-stage${playing ? ' is-playing' : ''}`}
+      role="region"
+      aria-label="Lip balm application ritual motion preview"
+    >
+      <div className="lip-ritual-header">
+        <span className="lip-ritual-badge">BOTANICAL APPLICATION RITUAL</span>
+      </div>
+
+      <svg
+        viewBox="0 0 420 260"
+        className="lip-ritual-svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="berryVeilGrad" cx="50%" cy="54%" r="55%">
+            <stop offset="0%" stopColor="#d9678b" stopOpacity="0.92" />
+            <stop offset="55%" stopColor="#9d2f52" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="#651a34" stopOpacity="0.82" />
+          </radialGradient>
+          <linearGradient id="lipStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#e2b394" stopOpacity="0.45" />
+            <stop offset="50%" stopColor="#f4d2bc" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#e2b394" stopOpacity="0.45" />
+          </linearGradient>
+          <radialGradient id="balmGlowOrb" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fff3ed" stopOpacity="0.95" />
+            <stop offset="35%" stopColor="#f4b7c9" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#9d2f52" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="satinHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#fff6f2" stopOpacity="0" />
+            <stop offset="50%" stopColor="#fff6f2" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#fff6f2" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Soft ambient halo behind lip silhouette */}
+        <ellipse
+          cx="210"
+          cy="132"
+          rx="145"
+          ry="74"
+          fill="rgba(168, 92, 134, 0.14)"
+        />
+
+        {/* Lip tint base fill that softly blooms during glide */}
+        <path
+          className="lip-tint-fill"
+          d="M84,128 C122,94 166,80 194,95 C204,100 207,102 210,102 C213,102 216,100 226,95 C254,80 298,94 336,128 C302,168 258,186 210,186 C162,186 118,168 84,128 Z"
+          fill="url(#berryVeilGrad)"
+        />
+
+        {/* Architectural contour outlines */}
+        <path
+          d="M84,128 C122,94 166,80 194,95 C204,100 207,102 210,102 C213,102 216,100 226,95 C254,80 298,94 336,128"
+          fill="none"
+          stroke="url(#lipStrokeGrad)"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M84,128 C118,168 162,186 210,186 C258,186 302,168 336,128"
+          fill="none"
+          stroke="url(#lipStrokeGrad)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M90,128 C142,135 178,131 210,134 C242,131 278,135 330,128"
+          fill="none"
+          stroke="rgba(30, 16, 28, 0.55)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+
+        {/* Satin sheen seal across center lower lip */}
+        <ellipse
+          className="lip-satin-sheen"
+          cx="210"
+          cy="158"
+          rx="58"
+          ry="8"
+          fill="url(#satinHighlight)"
+        />
+
+        {/* Moving balm glaze applicator orb */}
+        <g className="balm-glide-group">
+          <circle cx="0" cy="0" r="24" fill="url(#balmGlowOrb)" />
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="12"
+            ry="7"
+            fill="rgba(255, 244, 240, 0.58)"
+            stroke="rgba(226, 179, 148, 0.85)"
+            strokeWidth="1"
+          />
+        </g>
+      </svg>
+
+      <div className="lip-ritual-footer">
+        <div className="lip-ritual-steps">
+          <span>GLIDE · BERRY VEIL</span>
+          <span>LOCK · 8H MOISTURE</span>
+        </div>
+        <button
+          type="button"
+          className="lip-ritual-play-btn"
+          aria-pressed={playing}
+          disabled={reduced}
+          onClick={onTogglePlay}
+        >
+          {playing ? <Pause size={15} /> : <Play size={15} />}
+          <span>
+            {reduced ? 'Reduced motion' : playing ? 'Pause preview' : 'Play preview'}
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function ProductDetailContent({product: p}: {product: Product}) {
   const store = useStore();
   const router = useRouter();
+  const reduced = useReducedMotion();
   const [variantId, setVariantId] = useState(p.variants[0].id);
   const [quantity, setQuantity] = useState(1);
   const [zoom, setZoom] = useState(false);
   const [gallery, setGallery] = useState(0);
+  const [ritualPlaying, setRitualPlaying] = useState(true);
   const v = p.variants.find(x => x.id === variantId)!;
   const galleryImages = [
     p.image,
@@ -91,33 +227,43 @@ function ProductDetailContent({product: p}: {product: Product}) {
           <div
             className={
               'main-product-image' +
-              (zoom ? ' zoomed' : '') +
+              (zoom && !(lipBalm && gallery === 2) ? ' zoomed' : '') +
               (gallery > 0 || galleryImages[gallery] === '/images/lip-balm.webp'
                 ? ' is-editorial'
                 : '')
             }
           >
-            <img
-              src={galleryImages[gallery]}
-              alt={
-                gallery === 0
-                  ? p.name + ' concept packaging'
-                  : 'ZENVYA editorial campaign concept; not another product view'
-              }
-              width={600}
-              height={750}
-            />
-            <button
-              className="zoom-button"
-              onClick={() => setZoom(!zoom)}
-              aria-label={
-                zoom
-                  ? 'Zoom out of product image'
-                  : 'Zoom in to product image'
-              }
-            >
-              {zoom ? <ZoomOut size={19} /> : <ZoomIn size={19} />}
-            </button>
+            {lipBalm && gallery === 2 ? (
+              <LipBalmApplicationStudy
+                playing={ritualPlaying && !reduced}
+                reduced={!!reduced}
+                onTogglePlay={() => setRitualPlaying(prev => !prev)}
+              />
+            ) : (
+              <>
+                <img
+                  src={galleryImages[gallery]}
+                  alt={
+                    gallery === 0
+                      ? p.name + ' concept packaging'
+                      : 'ZENVYA editorial campaign concept; not another product view'
+                  }
+                  width={600}
+                  height={750}
+                />
+                <button
+                  className="zoom-button"
+                  onClick={() => setZoom(!zoom)}
+                  aria-label={
+                    zoom
+                      ? 'Zoom out of product image'
+                      : 'Zoom in to product image'
+                  }
+                >
+                  {zoom ? <ZoomOut size={19} /> : <ZoomIn size={19} />}
+                </button>
+              </>
+            )}
           </div>
           <div className="gallery-thumbs">
             {galleryImages.map((src, i) => (
@@ -136,7 +282,40 @@ function ProductDetailContent({product: p}: {product: Product}) {
                 <img src={src} alt="" width={76} height={85} />
               </button>
             ))}
+            {lipBalm && (
+              <button
+                type="button"
+                className={`gallery-thumb-ritual${gallery === 2 ? ' selected' : ''}`}
+                aria-label="Preview lip balm application ritual motion"
+                aria-pressed={gallery === 2}
+                onClick={() => {
+                  setGallery(2);
+                  setZoom(false);
+                }}
+              >
+                <Play size={16} />
+                <span>RITUAL</span>
+              </button>
+            )}
           </div>
+          {lipBalm && (
+            <button
+              type="button"
+              className={`lip-motion-toggle-pill${gallery === 2 ? ' is-active' : ''}`}
+              aria-pressed={gallery === 2}
+              onClick={() => {
+                setGallery(g => (g === 2 ? 0 : 2));
+                setZoom(false);
+              }}
+            >
+              {gallery === 2 ? <Pause size={14} /> : <Play size={14} />}
+              <span>
+                {gallery === 2
+                  ? 'Return to bottle photography'
+                  : 'Preview lip application motion'}
+              </span>
+            </button>
+          )}
           <p className="sample-note">
             Concept imagery. Final packaging may differ.
           </p>
