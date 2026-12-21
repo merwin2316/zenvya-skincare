@@ -93,6 +93,12 @@ export function Footer() {
           <div className="footer-newsletter">
             <h3>DISPATCHES</h3>
             <p>Seasonal formulation notes and launch openings.</p>
+            <label
+              htmlFor="footer-newsletter-email"
+              className="footer-newsletter-label"
+            >
+              Join the preview list
+            </label>
             <form
               className="footer-newsletter-form"
               title={
@@ -106,18 +112,15 @@ export function Footer() {
                 setEmail('');
               }}
             >
-              <label htmlFor="footer-newsletter-email" className="sr-only">
-                Email address for dispatches
-              </label>
               <input
                 id="footer-newsletter-email"
                 type="email"
-                placeholder="Email address"
+                placeholder="you@example.com"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
               />
-              <button type="submit">JOIN</button>
+              <button type="submit">Send</button>
             </form>
             {message && (
               <div className="footer-newsletter-status" role="status">

@@ -14,7 +14,7 @@ export default function Home() {
         />
 
         <div className="wrap hero-content">
-          <div className="hero-card glass-plum">
+          <div className="hero-card">
             <span className="eyebrow hero-stagger hero-stagger-1">
               SMALL-BATCH INDIAN APOTHECARY
             </span>
@@ -42,7 +42,7 @@ export default function Home() {
             )}
           </div>
 
-          <span className="hero-caption-pill glass-plum-strong hero-stagger hero-stagger-4">
+          <span className="hero-caption-pill hero-stagger hero-stagger-4">
             TINTED LIP BALM · BOTANICAL CARE
           </span>
         </div>

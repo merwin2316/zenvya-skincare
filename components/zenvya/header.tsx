@@ -48,10 +48,16 @@ export function Header() {
     (p.name + ' ' + p.category).toLowerCase().includes(query.toLowerCase()),
   );
 
+  const overHero = path === '/' && !scrolled;
+
   return (
     <>
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="header-capsule">
+      <header
+        className={`site-header${scrolled ? ' is-scrolled' : ''}${overHero ? ' is-over-hero' : ''}`}
+      >
+        <div
+          className={`header-capsule${scrolled || path !== '/' ? ' glass-plum-strong' : ''}`}
+        >
           <div className="header-left">
             <button
               className="icon-btn mobile-menu-btn"
