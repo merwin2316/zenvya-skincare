@@ -59,7 +59,7 @@ export function ProductCard({
       id={cardId}
       onMouseEnter={onInspect}
       onFocus={onInspect}
-      className={`product-card${lead ? ' is-lead' : ''}${featuredPair ? ' is-featured-pair' : ''}${active ? ' is-active-ritual' : ''}`}
+      className={`product-card glass-plum${lead ? ' is-lead' : ''}${featuredPair ? ' is-featured-pair' : ''}${active ? ' is-active-ritual' : ''}`}
     >
       <div className={`product-visual${editorial ? ' is-editorial' : ''}`}>
         <Link href={'/products/' + p.slug}>
@@ -144,7 +144,7 @@ export function ProductCard({
               disabled={!store.ready}
               onClick={() => store.add(p.id, activeVariant.id)}
             >
-              ADD TO BAG
+              QUICK ADD +
             </button>
           </div>
         </div>
@@ -191,7 +191,7 @@ export function ProductCard({
                 store.add(p.id, activeVariant.id);
               }}
             >
-              ADD TO BAG
+              QUICK ADD +
             </button>
             <Link
               className="text-link"
@@ -236,8 +236,8 @@ export function DailyBotanicalRituals() {
     <section id="rituals" className="section wrap rituals-section">
       <div className="section-head gallery-head">
         <div>
-          <span className="eyebrow">THE FIRST COLLECTION</span>
-          <h2>
+          <span className="eyebrow">01 / SECTION 01 · THE RITUALS</span>
+          <h2 className="section-display">
             Daily Botanical <em>Rituals.</em>
           </h2>
         </div>
@@ -250,7 +250,7 @@ export function DailyBotanicalRituals() {
       </div>
 
       <div
-        className="rituals-index-rail"
+        className="rituals-index-rail glass-plum"
         role="navigation"
         aria-label="Rituals formulation index"
       >

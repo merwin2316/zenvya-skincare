@@ -118,7 +118,7 @@ export function Cart({checkout = false}: {checkout?: boolean}) {
               <button type="submit">Apply</button>
             </form>
             {couponError && (
-              <p role="alert" className="text-sm text-red-800">
+              <p role="alert" className="text-sm text-[#f29cb8]">
                 {couponError}
               </p>
             )}

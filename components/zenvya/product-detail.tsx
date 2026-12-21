@@ -143,7 +143,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
         </div>
 
         <div className="product-details">
-          <div className="product-buy-box">
+          <div className="product-buy-box glass-plum-strong">
             <div className="buy-box-head">
               <span className="eyebrow">ZENVYA · {p.family}</span>
               <span className="buy-box-tag">

@@ -1,5 +1,5 @@
 .admin-page {
-  padding-top: 56px;
+  padding-top: 120px;
   padding-bottom: 96px;
   min-height: 65vh;
 }
@@ -34,19 +34,19 @@
   font-size: 13px;
   font-weight: 500;
   margin-bottom: 18px;
-  color: var(--primary);
+  color: var(--foreground);
 }
 
 .admin-page input,
 .admin-page select,
 .admin-page textarea {
   width: 100%;
-  background: var(--background);
+  background: rgba(34, 18, 32, 0.72);
   border: 1px solid var(--hairline);
-  border-radius: 0;
+  border-radius: 12px;
   min-height: 44px;
   padding: 10px 13px;
-  color: var(--primary);
+  color: var(--foreground);
   font: inherit;
   line-height: 1.5;
 }
@@ -82,7 +82,9 @@
   max-width: 480px;
   margin: 0 auto;
   padding: 38px;
-  background: var(--background);
+  border-radius: 24px;
+  background: rgba(34, 18, 32, 0.72);
+  backdrop-filter: blur(24px);
   border: 1px solid var(--hairline);
 }
 
@@ -135,9 +137,9 @@
 
 .admin-secondary {
   border: 1px solid var(--hairline);
-  border-radius: 0;
-  background: transparent;
-  color: var(--primary);
+  border-radius: 999px;
+  background: rgba(255, 238, 246, 0.06);
+  color: var(--foreground);
   padding: 10px 18px;
   min-height: 44px;
   display: inline-flex;
@@ -153,7 +155,7 @@
 
 .admin-secondary:hover {
   background: var(--secondary);
-  border-color: var(--primary);
+  border-color: var(--gold);
 }
 
 .admin-summary {
@@ -162,7 +164,8 @@
   gap: 40px;
   padding: 18px 26px;
   margin-bottom: 26px;
-  background: var(--secondary);
+  border-radius: 20px;
+  background: rgba(255, 238, 246, 0.07);
   border: 1px solid var(--hairline);
 }
 
@@ -201,7 +204,9 @@
 }
 
 .admin-panel {
-  background: var(--background);
+  border-radius: 24px;
+  background: rgba(255, 238, 246, 0.06);
+  backdrop-filter: blur(22px);
   border: 1px solid var(--hairline);
   padding: 26px;
   min-width: 0;
@@ -301,6 +306,7 @@
 
 .admin-icon {
   background: transparent;
+  border-radius: 999px;
   border: 1px solid var(--hairline);
   display: flex;
   align-items: center;
@@ -308,7 +314,7 @@
   width: 44px;
   height: 44px;
   cursor: pointer;
-  color: var(--primary);
+  color: var(--foreground);
   flex-shrink: 0;
 }
 
@@ -374,7 +380,7 @@
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-  color: var(--primary);
+  color: var(--gold);
   margin-bottom: 20px;
 }
 
@@ -401,15 +407,17 @@
 }
 
 .admin-error {
-  background: #f9eae3;
-  border-left: 3px solid #a54832;
-  color: #7f3121;
+  border-radius: 12px;
+  background: rgba(229, 122, 149, 0.14);
+  border-left: 3px solid #f08ca4;
+  color: #ffd7e2;
 }
 
 .admin-success {
-  background: #e3ede7;
-  border-left: 3px solid #2b6848;
-  color: #16442c;
+  border-radius: 12px;
+  background: rgba(226, 179, 148, 0.14);
+  border-left: 3px solid #e2b394;
+  color: #faf2f5;
 }
 
 .admin-editor {

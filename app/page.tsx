@@ -8,8 +8,13 @@ export default function Home() {
   return (
     <main className="page-reveal">
       <section className="hero">
-        <div className="hero-split">
-          <div className="hero-copy">
+        <HeroMediaMotion
+          src="/images/hero.webp"
+          alt="ZENVYA emerald botanical formulations resting on sunlit travertine"
+        />
+
+        <div className="wrap hero-content">
+          <div className="hero-card glass-plum">
             <span className="eyebrow hero-stagger hero-stagger-1">
               SMALL-BATCH INDIAN APOTHECARY
             </span>
@@ -23,11 +28,11 @@ export default function Home() {
               botanicals—composed for calm, unhurried daily care.
             </p>
             <div className="hero-actions hero-stagger hero-stagger-4">
-              <Link className="btn" href="/products/lip-balm">
-                SHOP LIP BALM
+              <Link className="btn" href="/shop">
+                EXPLORE THE COLLECTION <span aria-hidden="true">→</span>
               </Link>
-              <Link className="text-link" href="/shop">
-                EXPLORE COLLECTION
+              <Link className="btn-frosted-pill" href="/our-story">
+                OUR PHILOSOPHY
               </Link>
             </div>
             {process.env.NODE_ENV !== 'production' && (
@@ -37,11 +42,9 @@ export default function Home() {
             )}
           </div>
 
-          <HeroMediaMotion
-            src="/images/lip-balm.webp"
-            alt="ZENVYA Tinted Lip Balm jar in sunlit travertine with botanical leaves"
-            caption="TINTED LIP BALM · LICORICE EXTRACT"
-          />
+          <span className="hero-caption-pill glass-plum-strong hero-stagger hero-stagger-4">
+            TINTED LIP BALM · BOTANICAL CARE
+          </span>
         </div>
       </section>
 
@@ -67,7 +70,7 @@ export default function Home() {
 
       <section className="story-band wrap">
         <div className="story-grid">
-          <div className="story-media">
+          <div className="story-media glass-plum">
             <img
               src="/images/editorial.webp"
               alt="ZENVYA emerald apothecary vessel on sunlit travertine stone"
@@ -78,7 +81,7 @@ export default function Home() {
           </div>
           <div className="story-content">
             <Reveal>
-              <span className="eyebrow">THE ZENVYA PHILOSOPHY</span>
+              <span className="eyebrow">03 / SECTION 03 · THE PHILOSOPHY</span>
               <blockquote className="story-quote">
                 “Balance is not perfection — it is skin and scalp returned to
                 their quietest rhythm.”
@@ -124,7 +127,7 @@ export default function Home() {
                 </div>
               </div>
               <Link className="text-link" href="/our-story">
-                READ OUR STORY
+                READ OUR STORY <span aria-hidden="true">→</span>
               </Link>
             </Reveal>
           </div>

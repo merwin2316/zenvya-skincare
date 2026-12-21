@@ -105,11 +105,11 @@ function CatalogView() {
           <Select value={sort} onValueChange={setSort}>
             <SelectTrigger
               aria-label="Sort products"
-              className="rounded-none border border-[#123f32]/20 bg-[#faf8f5] px-4 shadow-none"
+              className="rounded-full border border-[#ebc6d2]/28 bg-[#221220]/75 px-4 text-[#faf2f5] shadow-none backdrop-blur-md"
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-none border-[#123f32]/15 bg-[#faf8f5]">
+            <SelectContent className="rounded-2xl border-[#ebc6d2]/28 bg-[#221220]/95 text-[#faf2f5] backdrop-blur-xl">
               <SelectItem value="featured">Collection order</SelectItem>
               <SelectItem value="price-up">Price: low to high</SelectItem>
               <SelectItem value="price-down">Price: high to low</SelectItem>

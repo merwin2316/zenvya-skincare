@@ -5,7 +5,9 @@ import {getCatalog} from '@/lib/zenvya/catalog-server';
 import {CatalogUnavailable} from '@/components/zenvya/catalog-unavailable';
 export const dynamic='force-dynamic';
 import {StoreProvider} from '@/components/zenvya/store-provider';
-import {Header,Footer,BagDrawer} from '@/components/zenvya/chrome';
+import {BagDrawer} from '@/components/zenvya/chrome';
+import {Header} from '@/components/zenvya/header';
+import {Footer} from '@/components/zenvya/footer';
 
 const zenvyaSerif = localFont({
   src: '../public/fonts/cormorant.ttf',

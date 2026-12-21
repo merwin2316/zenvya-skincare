@@ -1,36 +1,35 @@
 'use client';
 import {useRef} from 'react';
-import {motion,useScroll,useTransform} from 'motion/react';
+import {motion,useReducedMotion,useScroll,useTransform} from 'motion/react';
 
 export function HeroMediaMotion({
   src,
   alt,
-  caption,
 }: {
   src: string;
   alt: string;
-  caption: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   const {scrollYProgress} = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '3.5%']);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.05, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
 
   return (
-    <div ref={containerRef} className="hero-media hero-pedestal-reveal">
+    <div ref={containerRef} className="hero-backdrop" aria-hidden="true">
       <motion.img
         className="hero-photo"
         src={src}
         alt={alt}
-        width={1790}
-        height={2041}
+        width={1920}
+        height={1080}
         fetchPriority="high"
-        style={{scale, y}}
+        style={reduced ? undefined : {scale, y}}
       />
-      <span className="hero-caption">{caption}</span>
+      <div className="hero-scrim" />
     </div>
   );
 }
