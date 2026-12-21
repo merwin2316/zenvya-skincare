@@ -6,7 +6,7 @@ import {Reveal} from '@/components/zenvya/reveal';
 
 export default function Home() {
   return (
-    <main className="page-reveal">
+    <main>
       <section className="hero">
         <HeroMediaMotion
           src="/images/hero.webp"
