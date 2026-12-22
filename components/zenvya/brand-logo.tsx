@@ -34,8 +34,6 @@ export function BrandLogo({variant = 'header'}: {variant?: 'header' | 'footer'})
       className={
         variant === 'footer' ? 'footer-brand-logo' : 'header-brand-logo'
       }
-      width={variant === 'footer' ? 176 : 96}
-      height={variant === 'footer' ? 96 : 44}
       onError={() => setMissing(true)}
     />
   );

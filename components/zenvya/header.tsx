@@ -67,7 +67,6 @@ export function Header() {
             >
               <Menu />
             </button>
-            <span className="header-descriptor">INDIAN APOTHECARY</span>
           </div>
 
           <div className="header-center-nav">

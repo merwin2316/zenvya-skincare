@@ -448,8 +448,8 @@
   max-width: 100%;
   overflow: hidden;
   margin-inline: auto;
-  height: 64px;
-  padding: 0 18px 0 24px;
+  min-height: 58px;
+  padding: 8px 20px;
   border-radius: 999px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -477,10 +477,6 @@
   box-shadow:
     0 12px 36px rgba(26, 15, 26, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
-}
-
-.site-header.is-over-hero .header-descriptor {
-  color: rgba(30, 16, 28, 0.72);
 }
 
 .site-header.is-over-hero .header-brand-wordmark,
@@ -528,16 +524,6 @@
   min-width: 0;
 }
 
-.header-descriptor {
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(250, 242, 245, 0.64);
-  white-space: nowrap;
-}
-
 .header-center-nav {
   display: flex;
   align-items: center;
@@ -553,15 +539,17 @@
   min-height: 44px;
   color: var(--foreground);
   white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity 0.22s ease, color 0.22s ease;
 }
 
 .header-brand-logo {
-  height: 44px;
-  width: auto;
-  max-width: 108px;
-  object-fit: contain;
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 150px;
+  max-height: 34px;
+  object-fit: contain;
   filter: drop-shadow(0 1px 2px rgba(26, 15, 26, 0.2));
   transition: transform 0.25s ease, filter 0.25s ease;
 }
@@ -3244,12 +3232,8 @@
     width: calc(100% - 48px);
   }
 
-  .header-descriptor {
-    display: none;
-  }
-
   .header-capsule {
-    padding: 0 14px 0 18px;
+    padding: 8px 16px;
   }
 
   .rituals-top-row {
@@ -3397,8 +3381,8 @@
   }
 
   .header-capsule {
-    height: 56px;
-    padding: 0 8px 0 10px;
+    min-height: 52px;
+    padding: 4px 10px;
     gap: 4px;
   }
 
@@ -3408,8 +3392,8 @@
   }
 
   .header-brand-logo {
-    height: 36px;
-    max-width: 92px;
+    max-height: 30px;
+    max-width: 120px;
   }
 
   .brand-wordmark-fallback {
