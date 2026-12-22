@@ -4,6 +4,7 @@ import {ShoppingBag,Minus,Plus,X} from 'lucide-react';
 import {Sheet,SheetContent,SheetHeader,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import {Empty,EmptyHeader,EmptyTitle,EmptyDescription,EmptyContent} from '@/components/ui/empty';
 import {useStore} from './store-provider';
+import {getProductImage,isEditorialPhoto} from './product-card';
 import {money,calculateCart,type CartLine} from '@/lib/zenvya/catalog';
 
 export {Header} from './header';
@@ -75,16 +76,15 @@ export function BagLine({line}: {line: CartLine}) {
   const p = store.getProduct(line.productId);
   const v = p?.variants.find(v => v.id === line.variantId);
   if (!p || !v) return null;
+  const imgSrc = getProductImage(p);
 
   return (
     <div className="bag-line">
       <Link href={'/products/' + p.slug} onClick={() => store.setBagOpen(false)}>
         <img
-          src={p.image}
+          src={imgSrc}
           alt={p.name + ' concept'}
-          className={
-            p.image === '/images/lip-balm.webp' ? 'is-editorial' : undefined
-          }
+          className={isEditorialPhoto(imgSrc) ? 'is-editorial' : undefined}
           width={85}
           height={112}
         />

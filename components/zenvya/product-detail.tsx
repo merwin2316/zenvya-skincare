@@ -8,7 +8,13 @@ import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '@/compo
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
 import {useStore} from './store-provider';
 import {Quantity} from './chrome';
-import {LIP_BALM_EDITORIAL,ProductCard,isLipBalmProduct} from './product-card';
+import {
+  LIP_BALM_EDITORIAL,
+  ProductCard,
+  getProductImage,
+  isEditorialPhoto,
+  isLipBalmProduct,
+} from './product-card';
 import {money,type Product} from '@/lib/zenvya/catalog';
 
 export function ProductDetail({productId}: {productId: string}) {
@@ -179,7 +185,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
   const [ritualPlaying, setRitualPlaying] = useState(true);
   const v = p.variants.find(x => x.id === variantId)!;
   const galleryImages = [
-    p.image,
+    getProductImage(p),
     p.id === 'oil' ? '/images/editorial.webp' : '/images/hero.webp',
   ];
   const products = store.products;
@@ -228,7 +234,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
             className={
               'main-product-image' +
               (zoom && !(lipBalm && gallery === 2) ? ' zoomed' : '') +
-              (gallery > 0 || galleryImages[gallery] === '/images/lip-balm.webp'
+              (gallery > 0 || isEditorialPhoto(galleryImages[gallery])
                 ? ' is-editorial'
                 : '')
             }

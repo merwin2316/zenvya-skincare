@@ -7,7 +7,29 @@ import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/u
 import {useStore} from './store-provider';
 import {money,type Product} from '@/lib/zenvya/catalog';
 
-const isEditorialPhoto = (src: string) => src === '/images/lip-balm.webp';
+export const UNIFIED_PACKSHOTS: Record<string, string> = {
+  serum: '/images/hair-serum.webp',
+  'hair-serum': '/images/hair-serum.webp',
+  shampoo: '/images/shampoo.webp',
+  oil: '/images/hair-oil.webp',
+  'hair-oil': '/images/hair-oil.webp',
+  ubtan: '/images/ubtan.webp',
+  moisturizer: '/images/moisturizer.webp',
+  balm: '/images/lip-balm.webp',
+  'lip-balm': '/images/lip-balm.webp',
+};
+
+export function getProductImage(p: Pick<Product, 'id' | 'slug' | 'image'>) {
+  return UNIFIED_PACKSHOTS[p.id] || UNIFIED_PACKSHOTS[p.slug] || p.image;
+}
+
+const EDITORIAL_SRC_SET = new Set([
+  ...Object.values(UNIFIED_PACKSHOTS),
+  '/images/editorial.webp',
+  '/images/hero.webp',
+]);
+
+export const isEditorialPhoto = (src: string) => EDITORIAL_SRC_SET.has(src);
 const isDev = process.env.NODE_ENV !== 'production';
 
 export const LIP_BALM_EDITORIAL = {
@@ -31,7 +53,7 @@ export const MOISTURIZER_PREVIEW: Product = {
   name: 'The Moisturizer',
   category: 'Barrier Cream',
   family: 'Skincare',
-  image: '/images/lip-balm1.webp',
+  image: '/images/moisturizer.webp',
   description:
     'A calm rose-ceramide barrier moisturizer infused with soothing Indian botanicals for cushiony, dewy daily hydration.',
   variants: [{id: 'moisturizer-50', label: '50 g', pricePaise: 54900, demoLimit: 10}],
@@ -71,7 +93,8 @@ export function ProductCard({
   const [variantId, setVariantId] = useState(p.variants[0].id);
   const [previewWish, setPreviewWish] = useState(false);
   const saved = previewOnly ? previewWish : store.wishlist.includes(p.id);
-  const editorial = isEditorialPhoto(p.image);
+  const imgSrc = getProductImage(p);
+  const editorial = isEditorialPhoto(imgSrc);
   const lipBalm = isLipBalmProduct(p);
   const activeVariant =
     p.variants.find(v => v.id === variantId) || p.variants[0];
@@ -122,20 +145,20 @@ export function ProductCard({
             onClick={() => setQuick(true)}
           >
             <img
-              src={p.image}
+              src={imgSrc}
               alt={`${displayName} — ZENVYA botanical packaging`}
-              width={397}
-              height={793}
+              width={editorial ? 1200 : 397}
+              height={editorial ? 1600 : 793}
               loading="lazy"
             />
           </button>
         ) : (
           <Link href={'/products/' + p.slug}>
             <img
-              src={p.image}
+              src={imgSrc}
               alt={`${displayName} — ZENVYA botanical packaging`}
-              width={editorial ? 1790 : 397}
-              height={editorial ? 2041 : 793}
+              width={editorial ? 1200 : 397}
+              height={editorial ? 1600 : 793}
               loading="lazy"
             />
           </Link>
@@ -225,7 +248,7 @@ export function ProductCard({
       <Dialog open={quick} onOpenChange={setQuick}>
         <DialogContent className="dialog-content quick-dialog">
           <div className={`quick-visual${editorial ? ' is-editorial' : ''}`}>
-            <img src={p.image} alt={displayName + ' packaging'} />
+            <img src={imgSrc} alt={displayName + ' packaging'} />
           </div>
           <div className="quick-info">
             <span className="eyebrow">

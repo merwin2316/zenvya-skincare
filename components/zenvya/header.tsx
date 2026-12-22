@@ -7,6 +7,7 @@ import {Sheet,SheetContent,SheetHeader,SheetTitle,SheetDescription} from '@/comp
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {useStore} from './store-provider';
 import {BrandLogo} from './brand-logo';
+import {getProductImage,isEditorialPhoto} from './product-card';
 import {money} from '@/lib/zenvya/catalog';
 
 const leftNavLinks = [
@@ -191,32 +192,33 @@ export function Header() {
           </form>
           <div>
             {results.length ? (
-              results.map(p => (
-                <Link
-                  key={p.id}
-                  className="search-result"
-                  href={'/products/' + p.slug}
-                  onClick={() => setSearch(false)}
-                >
-                  <img
-                    src={p.image}
-                    alt={p.name + ' concept packaging'}
-                    className={
-                      p.image === '/images/lip-balm.webp'
-                        ? 'is-editorial'
-                        : undefined
-                    }
-                    width={55}
-                    height={65}
-                  />
-                  <div>
-                    <h3>{p.name}</h3>
-                    <span>
-                      {p.category} · {money(p.variants[0].pricePaise)}
-                    </span>
-                  </div>
-                </Link>
-              ))
+              results.map(p => {
+                const imgSrc = getProductImage(p);
+                return (
+                  <Link
+                    key={p.id}
+                    className="search-result"
+                    href={'/products/' + p.slug}
+                    onClick={() => setSearch(false)}
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={p.name + ' concept packaging'}
+                      className={
+                        isEditorialPhoto(imgSrc) ? 'is-editorial' : undefined
+                      }
+                      width={55}
+                      height={65}
+                    />
+                    <div>
+                      <h3>{p.name}</h3>
+                      <span>
+                        {p.category} · {money(p.variants[0].pricePaise)}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })
             ) : (
               <p>No matching rituals. Try “hair” or “lip”.</p>
             )}
