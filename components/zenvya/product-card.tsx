@@ -66,8 +66,8 @@ export function ProductCard({
           <img
             src={p.image}
             alt={`${p.name} — ZENVYA botanical packaging`}
-            width={397}
-            height={793}
+            width={editorial ? 1790 : 397}
+            height={editorial ? 2041 : 793}
             loading="lazy"
           />
         </Link>

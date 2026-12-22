@@ -950,25 +950,20 @@
   line-height: 1;
 }
 
-/* Daily Botanical Rituals 2+3 Split */
+/* Daily Botanical Rituals 2+3 Balanced Grid */
 .rituals-top-row {
   display: grid;
-  grid-template-columns: 1.72fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   align-items: stretch;
 }
 
 .rituals-top-row .product-card.is-lead {
-  display: grid;
-  grid-template-columns: minmax(0, 385px) minmax(0, 1fr);
-  align-items: stretch;
   border-color: rgba(226, 179, 148, 0.42);
 }
 
-.product-card.is-lead .product-visual {
-  margin: 12px 0 12px 12px;
-  aspect-ratio: 4 / 4.45;
-  align-self: center;
+.rituals-top-row .product-visual {
+  aspect-ratio: 4 / 3.8;
 }
 
 .rituals-bottom-row {
@@ -1037,7 +1032,7 @@
 .product-visual {
   position: relative;
   margin: 10px 10px 0;
-  border-radius: 17px;
+  border-radius: 16px;
   background: radial-gradient(
     circle at 50% 44%,
     rgba(250, 236, 238, 0.88) 0%,
@@ -1049,7 +1044,7 @@
     inset 0 1px 0 rgba(255, 240, 246, 0.24),
     inset 0 0 34px rgba(26, 15, 26, 0.56);
   overflow: hidden;
-  aspect-ratio: 4 / 4.35;
+  aspect-ratio: 4 / 4.2;
 }
 
 .product-visual::after {
@@ -1083,22 +1078,20 @@
 }
 
 .product-visual.is-editorial {
-  background: radial-gradient(
-    circle at 50% 48%,
-    rgba(44, 21, 38, 0.5) 0%,
-    #221120 100%
-  );
-  border-color: rgba(226, 179, 148, 0.26);
+  background: #2b1828;
+  border-color: rgba(226, 179, 148, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 246, 0.3);
 }
 
 .product-visual.is-editorial::after {
-  background: radial-gradient(
-    ellipse 70% 66% at 50% 52%,
-    rgba(250, 236, 238, 0.05) 30%,
-    rgba(44, 21, 38, 0.44) 68%,
-    rgba(26, 15, 26, 0.86) 100%
+  background: linear-gradient(
+    180deg,
+    rgba(250, 236, 238, 0.06) 0%,
+    transparent 28%,
+    transparent 74%,
+    rgba(26, 15, 26, 0.28) 100%
   );
-  box-shadow: inset 0 0 42px 14px rgba(26, 15, 26, 0.78);
+  box-shadow: inset 0 0 22px 2px rgba(26, 15, 26, 0.22);
 }
 
 .product-visual.is-editorial img {
@@ -1232,7 +1225,7 @@
 
 .lead-product-copy.is-clamped {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -3236,14 +3229,6 @@
     padding: 8px 16px;
   }
 
-  .rituals-top-row {
-    grid-template-columns: 1.56fr 1fr;
-  }
-
-  .rituals-top-row .product-card.is-lead {
-    grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
-  }
-
   .rituals-bottom-row {
     gap: 18px;
   }
@@ -3302,14 +3287,8 @@
     grid-template-columns: 1fr;
   }
 
-  .rituals-top-row .product-card.is-lead {
-    grid-template-columns: 1fr;
-  }
-
-  .product-card.is-lead .product-visual {
-    margin: 10px 10px 0;
-    aspect-ratio: 4 / 4.35;
-    align-self: stretch;
+  .rituals-top-row .product-visual {
+    aspect-ratio: 4 / 4.2;
   }
 
   .rituals-bottom-row {
