@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Heart} from 'lucide-react';
 import {toast} from 'sonner';
+import {useReducedMotion} from 'motion/react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {useStore} from './store-provider';
 import {money,type Product} from '@/lib/zenvya/catalog';
@@ -76,6 +77,7 @@ export function ProductCard({
   active = false,
   previewOnly = false,
   showDescription = false,
+  enableHoverVideo = false,
   cardId,
   onInspect,
 }: {
@@ -85,13 +87,21 @@ export function ProductCard({
   active?: boolean;
   previewOnly?: boolean;
   showDescription?: boolean;
+  enableHoverVideo?: boolean;
   cardId?: string;
   onInspect?: () => void;
 }) {
   const store = useStore();
+  const reduced = useReducedMotion();
   const [quick, setQuick] = useState(false);
   const [variantId, setVariantId] = useState(p.variants[0].id);
   const [previewWish, setPreviewWish] = useState(false);
+  const [canHoverVideo, setCanHoverVideo] = useState(false);
+  const [hoverActive, setHoverActive] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const hoverVideoRef = useRef<HTMLVideoElement>(null);
+
   const saved = previewOnly ? previewWish : store.wishlist.includes(p.id);
   const imgSrc = getProductImage(p);
   const editorial = isEditorialPhoto(imgSrc);
@@ -102,6 +112,32 @@ export function ProductCard({
   const displayCopy = lipBalm
     ? LIP_BALM_EDITORIAL.shortDescription
     : p.description;
+
+  useEffect(() => {
+    if (!lipBalm || !enableHoverVideo || reduced) return;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setCanHoverVideo(mq.matches);
+    const frame = requestAnimationFrame(sync);
+    mq.addEventListener('change', sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      mq.removeEventListener('change', sync);
+    };
+  }, [lipBalm, enableHoverVideo, reduced]);
+
+  const stopHoverPreview = () => {
+    const el = hoverVideoRef.current;
+    if (el) {
+      el.pause();
+      el.removeAttribute('src');
+      el.load();
+    }
+    setHoverActive(false);
+    setVideoReady(false);
+  };
+
+  const showHoverVideo =
+    lipBalm && enableHoverVideo && canHoverVideo && !reduced && hoverActive && !videoError;
 
   const handleQuickAdd = () => {
     if (previewOnly) {
@@ -132,8 +168,24 @@ export function ProductCard({
   return (
     <article
       id={cardId}
-      onMouseEnter={onInspect}
-      onFocus={onInspect}
+      onMouseEnter={() => {
+        onInspect?.();
+        if (lipBalm && enableHoverVideo && canHoverVideo && !reduced && !videoError) {
+          setHoverActive(true);
+        }
+      }}
+      onMouseLeave={lipBalm ? stopHoverPreview : undefined}
+      onFocus={() => {
+        onInspect?.();
+        if (lipBalm && enableHoverVideo && canHoverVideo && !reduced && !videoError) {
+          setHoverActive(true);
+        }
+      }}
+      onBlur={e => {
+        if (lipBalm && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          stopHoverPreview();
+        }
+      }}
       className={`product-card glass-plum${active ? ' is-active-ritual' : ''}`}
     >
       <div className={`product-visual${editorial ? ' is-editorial' : ''}`}>
@@ -161,6 +213,25 @@ export function ProductCard({
               height={editorial ? 1600 : 793}
               loading="lazy"
             />
+            {showHoverVideo && (
+              <video
+                ref={hoverVideoRef}
+                className={`lip-ritual-video lip-card-hover-video${videoReady ? ' is-ready' : ''}`}
+                src="/media/lip-balm-ritual.mp4"
+                poster="/images/lip-balm.webp"
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload="none"
+                aria-hidden="true"
+                onCanPlay={() => setVideoReady(true)}
+                onError={() => {
+                  setVideoError(true);
+                  stopHoverPreview();
+                }}
+              />
+            )}
           </Link>
         )}
         <span className="sample-badge">{p.family}</span>
@@ -407,6 +478,7 @@ export function DailyBotanicalRituals() {
             product={p}
             key={p.id}
             showDescription
+            enableHoverVideo
             previewOnly={!storeIds.has(p.id)}
             cardId={`ritual-card-${p.id}`}
             active={activeId === p.id}

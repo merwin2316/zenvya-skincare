@@ -1058,12 +1058,33 @@
 
 .product-visual > a,
 .visual-preview-trigger {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
   padding: 0;
   border: 0;
   background: transparent;
+}
+
+.lip-card-hover-video {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lip-card-hover-video {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.36s ease;
+  }
+
+  .lip-card-hover-video.is-ready {
+    opacity: 1;
+  }
 }
 
 .product-visual img {
@@ -2596,7 +2617,7 @@
   color: var(--foreground);
 }
 
-/* Lip Balm Application Motion Study Stage */
+/* Lip Balm Application Video Stage & Corner Crop */
 .lip-ritual-stage {
   position: relative;
   z-index: 2;
@@ -2605,16 +2626,51 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 24px;
-  background: radial-gradient(
-    circle at 50% 48%,
-    rgba(157, 47, 82, 0.24) 0%,
-    rgba(34, 18, 32, 0.92) 68%,
-    #180d18 100%
-  );
+  padding: 20px;
+  overflow: hidden;
+  background: #241422;
+}
+
+.lip-ritual-video-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #241422;
+}
+
+.lip-ritual-video-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 10, 20, 0.36) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(20, 10, 20, 0.72) 0%, rgba(20, 10, 20, 0.16) 24%, transparent 45%);
+}
+
+.lip-ritual-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.06);
+  transform-origin: center center;
+}
+
+.main-product-image.is-editorial .lip-ritual-fallback-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
 }
 
 .lip-ritual-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2624,6 +2680,8 @@
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(26, 15, 26, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(226, 179, 148, 0.35);
   color: var(--gold-light);
   font-size: 0.62rem;
@@ -2632,48 +2690,16 @@
   text-transform: uppercase;
 }
 
-.lip-ritual-svg {
-  width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
-  display: block;
-}
-
-.lip-tint-fill {
-  opacity: 0.72;
-}
-
-.lip-satin-sheen {
-  opacity: 0.65;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.balm-glide-group {
-  transform: translate3d(210px, 152px, 0);
-  opacity: 0.78;
-}
-
-.lip-ritual-stage.is-playing .lip-tint-fill {
-  animation: lipTintBloom 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-}
-
-.lip-ritual-stage.is-playing .lip-satin-sheen {
-  animation: lipSheenSweep 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-}
-
-.lip-ritual-stage.is-playing .balm-glide-group {
-  animation: balmOrbGlide 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-}
-
 .lip-ritual-footer {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 14px;
-  border-top: 1px solid rgba(226, 179, 148, 0.22);
+  border-top: 1px solid rgba(226, 179, 148, 0.28);
 }
 
 .lip-ritual-steps {
@@ -2683,7 +2709,7 @@
   font-size: 0.64rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ink-secondary);
+  color: var(--foreground);
 }
 
 .lip-ritual-play-btn {
@@ -2695,6 +2721,8 @@
   border-radius: 999px;
   border: 1px solid rgba(226, 179, 148, 0.45);
   background: rgba(26, 15, 26, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--gold-light);
   font-size: 0.66rem;
   font-weight: 600;
@@ -2705,55 +2733,6 @@
 .lip-ritual-play-btn:not(:disabled):hover {
   background: var(--gold);
   color: var(--plum-ink);
-}
-
-@keyframes balmOrbGlide {
-  0% {
-    transform: translate3d(114px, 146px, 0) scale(0.85);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.95;
-  }
-  48% {
-    transform: translate3d(210px, 156px, 0) scale(1);
-    opacity: 1;
-  }
-  82% {
-    transform: translate3d(306px, 146px, 0) scale(0.92);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(316px, 144px, 0) scale(0.8);
-    opacity: 0;
-  }
-}
-
-@keyframes lipTintBloom {
-  0%,
-  100% {
-    opacity: 0.44;
-  }
-  45%,
-  75% {
-    opacity: 0.92;
-  }
-}
-
-@keyframes lipSheenSweep {
-  0% {
-    opacity: 0.2;
-    transform: scaleX(0.45);
-  }
-  48% {
-    opacity: 0.85;
-    transform: scaleX(1.04);
-  }
-  85%,
-  100% {
-    opacity: 0.32;
-    transform: scaleX(0.65);
-  }
 }
 
 .product-details {
@@ -3636,22 +3615,7 @@
     will-change: auto;
   }
 
-  .lip-ritual-stage.is-playing .lip-tint-fill,
-  .lip-ritual-stage.is-playing .lip-satin-sheen,
-  .lip-ritual-stage.is-playing .balm-glide-group {
-    animation: none !important;
-  }
-
-  .lip-tint-fill {
-    opacity: 0.86;
-  }
-
-  .lip-satin-sheen {
-    opacity: 0.72;
-  }
-
-  .balm-glide-group {
-    transform: translate3d(210px, 154px, 0);
-    opacity: 0.85;
+  .lip-card-hover-video {
+    display: none !important;
   }
 }

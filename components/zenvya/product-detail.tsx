@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Heart,ZoomIn,ZoomOut,Sparkles,Play,Pause} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {useReducedMotion} from 'motion/react';
@@ -50,107 +50,51 @@ function LipBalmApplicationStudy({
   reduced: boolean;
   onTogglePlay: () => void;
 }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoError, setVideoError] = useState(false);
+  const showVideo = !reduced && !videoError;
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !showVideo) return;
+    if (playing) {
+      void el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [playing, showVideo]);
+
   return (
     <div
-      className={`lip-ritual-stage${playing ? ' is-playing' : ''}`}
+      className={`lip-ritual-stage${playing && showVideo ? ' is-playing' : ''}`}
       role="region"
       aria-label="Lip balm application ritual motion preview"
     >
+      <div className="lip-ritual-video-frame">
+        {showVideo ? (
+          <video
+            ref={videoRef}
+            className="lip-ritual-video"
+            src="/media/lip-balm-ritual.mp4"
+            poster="/images/lip-balm.webp"
+            muted
+            loop
+            playsInline
+            preload="none"
+            onError={() => setVideoError(true)}
+          />
+        ) : (
+          <img
+            className="lip-ritual-fallback-img"
+            src="/images/lip-balm.webp"
+            alt="ZENVYA Tinted Lip Balm jar with botanical leaves"
+          />
+        )}
+      </div>
+
       <div className="lip-ritual-header">
         <span className="lip-ritual-badge">BOTANICAL APPLICATION RITUAL</span>
       </div>
-
-      <svg
-        viewBox="0 0 420 260"
-        className="lip-ritual-svg"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id="berryVeilGrad" cx="50%" cy="54%" r="55%">
-            <stop offset="0%" stopColor="#d9678b" stopOpacity="0.92" />
-            <stop offset="55%" stopColor="#9d2f52" stopOpacity="0.88" />
-            <stop offset="100%" stopColor="#651a34" stopOpacity="0.82" />
-          </radialGradient>
-          <linearGradient id="lipStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#e2b394" stopOpacity="0.45" />
-            <stop offset="50%" stopColor="#f4d2bc" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#e2b394" stopOpacity="0.45" />
-          </linearGradient>
-          <radialGradient id="balmGlowOrb" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#fff3ed" stopOpacity="0.95" />
-            <stop offset="35%" stopColor="#f4b7c9" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#9d2f52" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="satinHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#fff6f2" stopOpacity="0" />
-            <stop offset="50%" stopColor="#fff6f2" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#fff6f2" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        {/* Soft ambient halo behind lip silhouette */}
-        <ellipse
-          cx="210"
-          cy="132"
-          rx="145"
-          ry="74"
-          fill="rgba(168, 92, 134, 0.14)"
-        />
-
-        {/* Lip tint base fill that softly blooms during glide */}
-        <path
-          className="lip-tint-fill"
-          d="M84,128 C122,94 166,80 194,95 C204,100 207,102 210,102 C213,102 216,100 226,95 C254,80 298,94 336,128 C302,168 258,186 210,186 C162,186 118,168 84,128 Z"
-          fill="url(#berryVeilGrad)"
-        />
-
-        {/* Architectural contour outlines */}
-        <path
-          d="M84,128 C122,94 166,80 194,95 C204,100 207,102 210,102 C213,102 216,100 226,95 C254,80 298,94 336,128"
-          fill="none"
-          stroke="url(#lipStrokeGrad)"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M84,128 C118,168 162,186 210,186 C258,186 302,168 336,128"
-          fill="none"
-          stroke="url(#lipStrokeGrad)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M90,128 C142,135 178,131 210,134 C242,131 278,135 330,128"
-          fill="none"
-          stroke="rgba(30, 16, 28, 0.55)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-
-        {/* Satin sheen seal across center lower lip */}
-        <ellipse
-          className="lip-satin-sheen"
-          cx="210"
-          cy="158"
-          rx="58"
-          ry="8"
-          fill="url(#satinHighlight)"
-        />
-
-        {/* Moving balm glaze applicator orb */}
-        <g className="balm-glide-group">
-          <circle cx="0" cy="0" r="24" fill="url(#balmGlowOrb)" />
-          <ellipse
-            cx="0"
-            cy="0"
-            rx="12"
-            ry="7"
-            fill="rgba(255, 244, 240, 0.58)"
-            stroke="rgba(226, 179, 148, 0.85)"
-            strokeWidth="1"
-          />
-        </g>
-      </svg>
 
       <div className="lip-ritual-footer">
         <div className="lip-ritual-steps">
@@ -160,13 +104,19 @@ function LipBalmApplicationStudy({
         <button
           type="button"
           className="lip-ritual-play-btn"
-          aria-pressed={playing}
-          disabled={reduced}
+          aria-pressed={playing && showVideo}
+          disabled={reduced || videoError}
           onClick={onTogglePlay}
         >
-          {playing ? <Pause size={15} /> : <Play size={15} />}
+          {playing && showVideo ? <Pause size={15} /> : <Play size={15} />}
           <span>
-            {reduced ? 'Reduced motion' : playing ? 'Pause preview' : 'Play preview'}
+            {reduced
+              ? 'Reduced motion'
+              : videoError
+                ? 'Editorial view'
+                : playing
+                  ? 'Pause preview'
+                  : 'Play preview'}
           </span>
         </button>
       </div>
