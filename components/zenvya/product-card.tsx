@@ -96,10 +96,12 @@ export function ProductCard({
   const [quick, setQuick] = useState(false);
   const [variantId, setVariantId] = useState(p.variants[0].id);
   const [previewWish, setPreviewWish] = useState(false);
-  const [canHoverVideo, setCanHoverVideo] = useState(false);
+  const [videoMode, setVideoMode] = useState<'none' | 'hover' | 'scroll'>('none');
   const [hoverActive, setHoverActive] = useState(false);
+  const [inView, setInView] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
   const hoverVideoRef = useRef<HTMLVideoElement>(null);
 
   const saved = previewOnly ? previewWish : store.wishlist.includes(p.id);
@@ -113,17 +115,62 @@ export function ProductCard({
     ? LIP_BALM_EDITORIAL.shortDescription
     : p.description;
 
+  const activeMode =
+    !lipBalm || !enableHoverVideo || reduced || videoError ? 'none' : videoMode;
+
   useEffect(() => {
     if (!lipBalm || !enableHoverVideo || reduced) return;
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const sync = () => setCanHoverVideo(mq.matches);
-    const frame = requestAnimationFrame(sync);
-    mq.addEventListener('change', sync);
+    const mqHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const mqNarrow = window.matchMedia('(max-width: 768px)');
+    const mqTouch = window.matchMedia('(hover: none)');
+
+    const syncMode = () => {
+      if (mqTouch.matches || mqNarrow.matches) {
+        setVideoMode('scroll');
+      } else if (mqHover.matches) {
+        setVideoMode('hover');
+      } else {
+        setVideoMode('none');
+      }
+    };
+
+    const frame = requestAnimationFrame(syncMode);
+    mqHover.addEventListener('change', syncMode);
+    mqNarrow.addEventListener('change', syncMode);
+    mqTouch.addEventListener('change', syncMode);
     return () => {
       cancelAnimationFrame(frame);
-      mq.removeEventListener('change', sync);
+      mqHover.removeEventListener('change', syncMode);
+      mqNarrow.removeEventListener('change', syncMode);
+      mqTouch.removeEventListener('change', syncMode);
     };
   }, [lipBalm, enableHoverVideo, reduced]);
+
+  useEffect(() => {
+    if (activeMode !== 'scroll') return;
+    const node = cardRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.65);
+      },
+      {threshold: [0.65]},
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [activeMode]);
+
+  useEffect(() => {
+    if (activeMode !== 'scroll') return;
+    const el = hoverVideoRef.current;
+    if (!el) return;
+    if (inView) {
+      void el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [activeMode, inView]);
 
   const stopHoverPreview = () => {
     const el = hoverVideoRef.current;
@@ -136,8 +183,11 @@ export function ProductCard({
     setVideoReady(false);
   };
 
-  const showHoverVideo =
-    lipBalm && enableHoverVideo && canHoverVideo && !reduced && hoverActive && !videoError;
+  const showCardVideo =
+    activeMode === 'scroll' || (activeMode === 'hover' && hoverActive);
+  const isVideoVisible =
+    videoReady &&
+    (activeMode === 'scroll' ? inView : activeMode === 'hover' && hoverActive);
 
   const handleQuickAdd = () => {
     if (previewOnly) {
@@ -167,22 +217,26 @@ export function ProductCard({
 
   return (
     <article
+      ref={cardRef}
       id={cardId}
       onMouseEnter={() => {
         onInspect?.();
-        if (lipBalm && enableHoverVideo && canHoverVideo && !reduced && !videoError) {
+        if (activeMode === 'hover') {
           setHoverActive(true);
         }
       }}
-      onMouseLeave={lipBalm ? stopHoverPreview : undefined}
+      onMouseLeave={activeMode === 'hover' ? stopHoverPreview : undefined}
       onFocus={() => {
         onInspect?.();
-        if (lipBalm && enableHoverVideo && canHoverVideo && !reduced && !videoError) {
+        if (activeMode === 'hover') {
           setHoverActive(true);
         }
       }}
       onBlur={e => {
-        if (lipBalm && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+        if (
+          activeMode === 'hover' &&
+          !e.currentTarget.contains(e.relatedTarget as Node | null)
+        ) {
           stopHoverPreview();
         }
       }}
@@ -213,17 +267,17 @@ export function ProductCard({
               height={editorial ? 1600 : 793}
               loading="lazy"
             />
-            {showHoverVideo && (
+            {showCardVideo && (
               <video
                 ref={hoverVideoRef}
-                className={`lip-ritual-video lip-card-hover-video${videoReady ? ' is-ready' : ''}`}
+                className={`lip-ritual-video lip-card-hover-video${isVideoVisible ? ' is-ready' : ''}`}
                 src="/media/lip-balm-ritual.mp4"
                 poster="/images/lip-balm.webp"
                 muted
                 loop
                 playsInline
-                autoPlay
-                preload="none"
+                autoPlay={activeMode === 'hover'}
+                preload={activeMode === 'scroll' ? 'metadata' : 'none'}
                 aria-hidden="true"
                 onCanPlay={() => setVideoReady(true)}
                 onError={() => {

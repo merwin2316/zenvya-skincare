@@ -202,14 +202,21 @@
 
 /* Reusable Smoked Plum Frosted Glass Surfaces */
 .glass-plum {
-  background: linear-gradient(155deg, rgba(255, 238, 246, 0.11) 0%, rgba(255, 238, 246, 0.06) 100%);
-  background-color: rgba(255, 238, 246, 0.08);
+  background: linear-gradient(
+    158deg,
+    rgba(246, 214, 224, 0.18) 0%,
+    rgba(176, 112, 146, 0.12) 48%,
+    rgba(72, 36, 66, 0.22) 100%
+  );
+  background-color: rgba(140, 84, 118, 0.14);
   backdrop-filter: blur(24px) saturate(145%);
   -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border: 1px solid rgba(235, 198, 210, 0.26);
+  border: 1px solid rgba(238, 202, 206, 0.34);
+  border-top-color: rgba(248, 222, 212, 0.48);
   box-shadow:
-    0 24px 60px rgba(8, 3, 10, 0.45),
-    inset 0 1px 0 rgba(255, 242, 246, 0.34);
+    0 22px 54px rgba(12, 5, 14, 0.36),
+    inset 0 1px 0 rgba(255, 238, 234, 0.32),
+    inset 0 18px 36px -22px rgba(246, 214, 220, 0.2);
 }
 
 .glass-plum-strong {
@@ -1009,10 +1016,11 @@
 .product-card:focus-within,
 .product-card.is-active-ritual {
   transform: translateY(-3px);
-  border-color: rgba(226, 179, 148, 0.52);
+  border-color: rgba(236, 198, 178, 0.56);
   box-shadow:
-    0 30px 70px rgba(8, 3, 10, 0.58),
-    inset 0 1px 0 rgba(255, 242, 246, 0.45);
+    0 28px 62px rgba(14, 6, 16, 0.44),
+    inset 0 1px 0 rgba(255, 240, 236, 0.44),
+    inset 0 20px 38px -22px rgba(246, 214, 220, 0.26);
 }
 
 .product-card:hover::before,
@@ -1068,23 +1076,17 @@
 }
 
 .lip-card-hover-video {
-  display: none;
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .lip-card-hover-video {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.36s ease;
-  }
-
-  .lip-card-hover-video.is-ready {
-    opacity: 1;
-  }
+.lip-card-hover-video.is-ready {
+  opacity: 1;
 }
 
 .product-visual img {
@@ -1097,20 +1099,20 @@
 }
 
 .product-visual.is-editorial {
-  background: #2b1828;
-  border-color: rgba(226, 179, 148, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 242, 246, 0.3);
+  background: #3a2135;
+  border-color: rgba(236, 200, 184, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 240, 0.32);
 }
 
 .product-visual.is-editorial::after {
   background: linear-gradient(
     180deg,
-    rgba(250, 236, 238, 0.06) 0%,
-    transparent 28%,
-    transparent 74%,
-    rgba(26, 15, 26, 0.28) 100%
+    rgba(255, 240, 236, 0.05) 0%,
+    transparent 26%,
+    transparent 80%,
+    rgba(36, 18, 34, 0.16) 100%
   );
-  box-shadow: inset 0 0 22px 2px rgba(26, 15, 26, 0.22);
+  box-shadow: inset 0 0 16px 1px rgba(36, 18, 34, 0.14);
 }
 
 .product-visual.is-editorial img {
@@ -1224,7 +1226,7 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-light);
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -1241,7 +1243,7 @@
 .lead-product-copy {
   font-size: 0.86rem;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: rgba(250, 242, 245, 0.82);
   text-align: left;
   text-wrap: pretty;
   margin-bottom: 14px;
@@ -1275,6 +1277,7 @@
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--foreground);
+  text-shadow: 0 1px 2px rgba(20, 10, 20, 0.22);
   white-space: nowrap;
 }
 
