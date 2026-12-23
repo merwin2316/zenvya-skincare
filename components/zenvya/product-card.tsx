@@ -24,6 +24,7 @@ export function getProductImage(p: Pick<Product, 'id' | 'slug' | 'image'>) {
   return UNIFIED_PACKSHOTS[p.id] || UNIFIED_PACKSHOTS[p.slug] || p.image;
 }
 
+export const RITUAL_VIDEO_SRC = '/media/lip-balm-ritual.mp4?v=2';
 const EDITORIAL_SRC_SET = new Set([
   ...Object.values(UNIFIED_PACKSHOTS),
   '/images/editorial.webp',
@@ -271,15 +272,17 @@ export function ProductCard({
               <video
                 ref={hoverVideoRef}
                 className={`lip-ritual-video lip-card-hover-video${isVideoVisible ? ' is-ready' : ''}`}
-                src="/media/lip-balm-ritual.mp4"
+                src={RITUAL_VIDEO_SRC}
                 poster="/images/lip-balm.webp"
                 muted
                 loop
                 playsInline
                 autoPlay={activeMode === 'hover'}
-                preload={activeMode === 'scroll' ? 'metadata' : 'none'}
+                preload={activeMode === 'scroll' ? 'metadata' : 'auto'}
                 aria-hidden="true"
+                onLoadedData={() => setVideoReady(true)}
                 onCanPlay={() => setVideoReady(true)}
+                onPlaying={() => setVideoReady(true)}
                 onError={() => {
                   setVideoError(true);
                   stopHoverPreview();

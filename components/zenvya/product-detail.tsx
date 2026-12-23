@@ -11,6 +11,7 @@ import {Quantity} from './chrome';
 import {
   LIP_BALM_EDITORIAL,
   ProductCard,
+  RITUAL_VIDEO_SRC,
   getProductImage,
   isEditorialPhoto,
   isLipBalmProduct,
@@ -75,12 +76,13 @@ function LipBalmApplicationStudy({
           <video
             ref={videoRef}
             className="lip-ritual-video"
-            src="/media/lip-balm-ritual.mp4"
+            src={RITUAL_VIDEO_SRC}
             poster="/images/lip-balm.webp"
             muted
             loop
             playsInline
-            preload="none"
+            autoPlay={playing}
+            preload="metadata"
             onError={() => setVideoError(true)}
           />
         ) : (
