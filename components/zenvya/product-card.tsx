@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {Heart} from 'lucide-react';
 import {toast} from 'sonner';
 import {useReducedMotion} from 'motion/react';
@@ -24,7 +24,50 @@ export function getProductImage(p: Pick<Product, 'id' | 'slug' | 'image'>) {
   return UNIFIED_PACKSHOTS[p.id] || UNIFIED_PACKSHOTS[p.slug] || p.image;
 }
 
-export const RITUAL_VIDEO_SRC = '/media/lip-balm-ritual.mp4?v=2';
+export type RitualVideoConfig = {
+  id: string;
+  src: string;
+  poster: string;
+  ariaLabel: string;
+  badge: string;
+  steps: readonly [string, string];
+  toggleLabel: string;
+  fallbackAlt: string;
+};
+
+export const RITUAL_VIDEOS: Record<'balm' | 'ubtan', RitualVideoConfig> = {
+  balm: {
+    id: 'balm',
+    src: '/media/lip-balm-ritual.mp4?v=2',
+    poster: '/images/lip-balm.webp',
+    ariaLabel: 'Lip balm application ritual motion preview',
+    badge: 'BOTANICAL APPLICATION RITUAL',
+    steps: ['GLIDE · BERRY VEIL', 'LOCK · 8H MOISTURE'],
+    toggleLabel: 'Preview lip application motion',
+    fallbackAlt: 'ZENVYA Tinted Lip Balm jar with botanical leaves',
+  },
+  ubtan: {
+    id: 'ubtan',
+    src: '/media/ubtan-ritual.mp4?v=1',
+    poster: '/images/ubtan.webp',
+    ariaLabel: 'The Ubtan mixing ritual motion preview',
+    badge: 'DAILY UBTAN RITUAL',
+    steps: ['SCOOP · SAFFRON PASTE', 'STEEP · RADIANT POLISH'],
+    toggleLabel: 'Preview ubtan mixing ritual',
+    fallbackAlt: 'ZENVYA The Ubtan frosted glass jar on sunlit travertine',
+  },
+};
+
+export const RITUAL_VIDEO_SRC = RITUAL_VIDEOS.balm.src;
+
+export function getRitualVideo(
+  p: Pick<Product, 'id' | 'slug'>,
+): RitualVideoConfig | null {
+  if (p.id === 'ubtan' || p.slug === 'ubtan') return RITUAL_VIDEOS.ubtan;
+  if (p.id === 'balm' || p.slug === 'lip-balm') return RITUAL_VIDEOS.balm;
+  return null;
+}
+
 const EDITORIAL_SRC_SET = new Set([
   ...Object.values(UNIFIED_PACKSHOTS),
   '/images/editorial.webp',
@@ -79,6 +122,8 @@ export function ProductCard({
   previewOnly = false,
   showDescription = false,
   enableHoverVideo = false,
+  allowScrollVideo = true,
+  onScrollScore,
   cardId,
   onInspect,
 }: {
@@ -89,6 +134,8 @@ export function ProductCard({
   previewOnly?: boolean;
   showDescription?: boolean;
   enableHoverVideo?: boolean;
+  allowScrollVideo?: boolean;
+  onScrollScore?: (productId: string, score: number) => void;
   cardId?: string;
   onInspect?: () => void;
 }) {
@@ -109,6 +156,7 @@ export function ProductCard({
   const imgSrc = getProductImage(p);
   const editorial = isEditorialPhoto(imgSrc);
   const lipBalm = isLipBalmProduct(p);
+  const ritualVideo = getRitualVideo(p);
   const activeVariant =
     p.variants.find(v => v.id === variantId) || p.variants[0];
   const displayName = lipBalm ? 'Tinted Lip Balm' : p.name;
@@ -117,10 +165,12 @@ export function ProductCard({
     : p.description;
 
   const activeMode =
-    !lipBalm || !enableHoverVideo || reduced || videoError ? 'none' : videoMode;
+    !ritualVideo || !enableHoverVideo || reduced || videoError
+      ? 'none'
+      : videoMode;
 
   useEffect(() => {
-    if (!lipBalm || !enableHoverVideo || reduced) return;
+    if (!ritualVideo || !enableHoverVideo || reduced) return;
     const mqHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     const mqNarrow = window.matchMedia('(max-width: 768px)');
     const mqTouch = window.matchMedia('(hover: none)');
@@ -145,7 +195,7 @@ export function ProductCard({
       mqNarrow.removeEventListener('change', syncMode);
       mqTouch.removeEventListener('change', syncMode);
     };
-  }, [lipBalm, enableHoverVideo, reduced]);
+  }, [ritualVideo, enableHoverVideo, reduced]);
 
   useEffect(() => {
     if (activeMode !== 'scroll') return;
@@ -154,29 +204,50 @@ export function ProductCard({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.65);
+        const visible = entry.isIntersecting && entry.intersectionRatio >= 0.45;
+        setInView(visible);
+        if (!visible) {
+          onScrollScore?.(p.id, 0);
+          return;
+        }
+        const rect = entry.boundingClientRect;
+        const viewportMid =
+          (entry.rootBounds?.height || window.innerHeight) / 2;
+        const cardMid = rect.top + rect.height / 2;
+        const maxDist = Math.max(viewportMid, 1);
+        const proximity = Math.max(
+          0.01,
+          1 - Math.abs(cardMid - viewportMid) / maxDist,
+        );
+        onScrollScore?.(p.id, proximity * entry.intersectionRatio);
       },
-      {threshold: [0.65]},
+      {threshold: [0, 0.45, 0.65, 0.85, 1]},
     );
     observer.observe(node);
-    return () => observer.disconnect();
-  }, [activeMode]);
+    return () => {
+      observer.disconnect();
+      onScrollScore?.(p.id, 0);
+    };
+  }, [activeMode, onScrollScore, p.id]);
+
+  const shouldPlayScroll = activeMode === 'scroll' && inView && allowScrollVideo;
 
   useEffect(() => {
     if (activeMode !== 'scroll') return;
     const el = hoverVideoRef.current;
     if (!el) return;
-    if (inView) {
+    if (shouldPlayScroll) {
       void el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [activeMode, inView]);
+  }, [activeMode, shouldPlayScroll]);
 
   const stopHoverPreview = () => {
     const el = hoverVideoRef.current;
     if (el) {
       el.pause();
+      el.currentTime = 0;
       el.removeAttribute('src');
       el.load();
     }
@@ -185,10 +256,13 @@ export function ProductCard({
   };
 
   const showCardVideo =
-    activeMode === 'scroll' || (activeMode === 'hover' && hoverActive);
+    !!ritualVideo &&
+    (activeMode === 'scroll' || (activeMode === 'hover' && hoverActive));
   const isVideoVisible =
     videoReady &&
-    (activeMode === 'scroll' ? inView : activeMode === 'hover' && hoverActive);
+    (activeMode === 'scroll'
+      ? shouldPlayScroll
+      : activeMode === 'hover' && hoverActive);
 
   const handleQuickAdd = () => {
     if (previewOnly) {
@@ -226,7 +300,7 @@ export function ProductCard({
           setHoverActive(true);
         }
       }}
-      onMouseLeave={activeMode === 'hover' ? stopHoverPreview : undefined}
+      onMouseLeave={ritualVideo && activeMode === 'hover' ? stopHoverPreview : undefined}
       onFocus={() => {
         onInspect?.();
         if (activeMode === 'hover') {
@@ -235,6 +309,7 @@ export function ProductCard({
       }}
       onBlur={e => {
         if (
+          ritualVideo &&
           activeMode === 'hover' &&
           !e.currentTarget.contains(e.relatedTarget as Node | null)
         ) {
@@ -268,12 +343,12 @@ export function ProductCard({
               height={editorial ? 1600 : 793}
               loading="lazy"
             />
-            {showCardVideo && (
+            {showCardVideo && ritualVideo && (
               <video
                 ref={hoverVideoRef}
                 className={`lip-ritual-video lip-card-hover-video${isVideoVisible ? ' is-ready' : ''}`}
-                src={RITUAL_VIDEO_SRC}
-                poster="/images/lip-balm.webp"
+                src={ritualVideo.src}
+                poster={ritualVideo.poster}
                 muted
                 loop
                 playsInline
@@ -462,6 +537,12 @@ export function DailyBotanicalRituals() {
         })
     : [];
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [scrollScores, setScrollScores] = useState<Record<string, number>>({});
+  const handleScrollScore = useCallback((id: string, score: number) => {
+    setScrollScores(prev =>
+      (prev[id] ?? 0) === score ? prev : {...prev, [id]: score},
+    );
+  }, []);
 
   if (!combinedProducts.length || !leadProduct) return null;
 
@@ -470,6 +551,15 @@ export function DailyBotanicalRituals() {
     selectedId && orderedProducts.some(p => p.id === selectedId)
       ? selectedId
       : leadProduct.id;
+  const activeScrollVideoId = orderedProducts.reduce<string | null>(
+    (bestId, prod) => {
+      const score = scrollScores[prod.id] ?? 0;
+      if (score <= 0) return bestId;
+      if (!bestId) return prod.id;
+      return score > (scrollScores[bestId] ?? 0) ? prod.id : bestId;
+    },
+    null,
+  );
 
   return (
     <section id="rituals" className="section wrap rituals-section">
@@ -536,6 +626,8 @@ export function DailyBotanicalRituals() {
             key={p.id}
             showDescription
             enableHoverVideo
+            allowScrollVideo={activeScrollVideoId === p.id}
+            onScrollScore={handleScrollScore}
             previewOnly={!storeIds.has(p.id)}
             cardId={`ritual-card-${p.id}`}
             active={activeId === p.id}

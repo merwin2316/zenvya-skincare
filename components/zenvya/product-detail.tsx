@@ -11,8 +11,9 @@ import {Quantity} from './chrome';
 import {
   LIP_BALM_EDITORIAL,
   ProductCard,
-  RITUAL_VIDEO_SRC,
+  type RitualVideoConfig,
   getProductImage,
+  getRitualVideo,
   isEditorialPhoto,
   isLipBalmProduct,
 } from './product-card';
@@ -42,11 +43,13 @@ export function ProductDetail({productId}: {productId: string}) {
   );
 }
 
-function LipBalmApplicationStudy({
+function RitualVideoStudy({
+  ritual,
   playing,
   reduced,
   onTogglePlay,
 }: {
+  ritual: RitualVideoConfig;
   playing: boolean;
   reduced: boolean;
   onTogglePlay: () => void;
@@ -69,15 +72,15 @@ function LipBalmApplicationStudy({
     <div
       className={`lip-ritual-stage${playing && showVideo ? ' is-playing' : ''}`}
       role="region"
-      aria-label="Lip balm application ritual motion preview"
+      aria-label={ritual.ariaLabel}
     >
       <div className="lip-ritual-video-frame">
         {showVideo ? (
           <video
             ref={videoRef}
             className="lip-ritual-video"
-            src={RITUAL_VIDEO_SRC}
-            poster="/images/lip-balm.webp"
+            src={ritual.src}
+            poster={ritual.poster}
             muted
             loop
             playsInline
@@ -88,20 +91,20 @@ function LipBalmApplicationStudy({
         ) : (
           <img
             className="lip-ritual-fallback-img"
-            src="/images/lip-balm.webp"
-            alt="ZENVYA Tinted Lip Balm jar with botanical leaves"
+            src={ritual.poster}
+            alt={ritual.fallbackAlt}
           />
         )}
       </div>
 
       <div className="lip-ritual-header">
-        <span className="lip-ritual-badge">BOTANICAL APPLICATION RITUAL</span>
+        <span className="lip-ritual-badge">{ritual.badge}</span>
       </div>
 
       <div className="lip-ritual-footer">
         <div className="lip-ritual-steps">
-          <span>GLIDE · BERRY VEIL</span>
-          <span>LOCK · 8H MOISTURE</span>
+          <span>{ritual.steps[0]}</span>
+          <span>{ritual.steps[1]}</span>
         </div>
         <button
           type="button"
@@ -143,6 +146,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
   const products = store.products;
   const related = products.filter(x => x.family === p.family && x.id !== p.id);
   const lipBalm = isLipBalmProduct(p);
+  const ritualVideo = getRitualVideo(p);
 
   const ingredientsAndCare = [
     p.ingredients ||
@@ -185,14 +189,15 @@ function ProductDetailContent({product: p}: {product: Product}) {
           <div
             className={
               'main-product-image' +
-              (zoom && !(lipBalm && gallery === 2) ? ' zoomed' : '') +
+              (zoom && !(ritualVideo && gallery === 2) ? ' zoomed' : '') +
               (gallery > 0 || isEditorialPhoto(galleryImages[gallery])
                 ? ' is-editorial'
                 : '')
             }
           >
-            {lipBalm && gallery === 2 ? (
-              <LipBalmApplicationStudy
+            {ritualVideo && gallery === 2 ? (
+              <RitualVideoStudy
+                ritual={ritualVideo}
                 playing={ritualPlaying && !reduced}
                 reduced={!!reduced}
                 onTogglePlay={() => setRitualPlaying(prev => !prev)}
@@ -240,11 +245,11 @@ function ProductDetailContent({product: p}: {product: Product}) {
                 <img src={src} alt="" width={76} height={85} />
               </button>
             ))}
-            {lipBalm && (
+            {ritualVideo && (
               <button
                 type="button"
                 className={`gallery-thumb-ritual${gallery === 2 ? ' selected' : ''}`}
-                aria-label="Preview lip balm application ritual motion"
+                aria-label={ritualVideo.ariaLabel}
                 aria-pressed={gallery === 2}
                 onClick={() => {
                   setGallery(2);
@@ -256,7 +261,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
               </button>
             )}
           </div>
-          {lipBalm && (
+          {ritualVideo && (
             <button
               type="button"
               className={`lip-motion-toggle-pill${gallery === 2 ? ' is-active' : ''}`}
@@ -270,7 +275,7 @@ function ProductDetailContent({product: p}: {product: Product}) {
               <span>
                 {gallery === 2
                   ? 'Return to bottle photography'
-                  : 'Preview lip application motion'}
+                  : ritualVideo.toggleLabel}
               </span>
             </button>
           )}
