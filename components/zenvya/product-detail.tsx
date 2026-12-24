@@ -17,11 +17,12 @@ import {
   isEditorialPhoto,
   isLipBalmProduct,
 } from './product-card';
+import {findProductBySlug} from './product-slugs';
 import {money,type Product} from '@/lib/zenvya/catalog';
 
 export function ProductDetail({productId}: {productId: string}) {
   const store = useStore();
-  const p = store.getProduct(productId);
+  const p = findProductBySlug(store.products, productId);
 
   if (!p) {
     return (

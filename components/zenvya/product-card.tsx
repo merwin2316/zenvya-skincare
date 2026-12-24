@@ -6,6 +6,7 @@ import {toast} from 'sonner';
 import {useReducedMotion} from 'motion/react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {useStore} from './store-provider';
+import {canonicalProductKey} from './product-slugs';
 import {money,type Product} from '@/lib/zenvya/catalog';
 
 export const UNIFIED_PACKSHOTS: Record<string, string> = {
@@ -21,7 +22,13 @@ export const UNIFIED_PACKSHOTS: Record<string, string> = {
 };
 
 export function getProductImage(p: Pick<Product, 'id' | 'slug' | 'image'>) {
-  return UNIFIED_PACKSHOTS[p.id] || UNIFIED_PACKSHOTS[p.slug] || p.image;
+  return (
+    UNIFIED_PACKSHOTS[p.id] ||
+    UNIFIED_PACKSHOTS[p.slug] ||
+    UNIFIED_PACKSHOTS[canonicalProductKey(p.id)] ||
+    UNIFIED_PACKSHOTS[canonicalProductKey(p.slug)] ||
+    p.image
+  );
 }
 
 export type RitualVideoConfig = {
@@ -35,7 +42,7 @@ export type RitualVideoConfig = {
   fallbackAlt: string;
 };
 
-export const RITUAL_VIDEOS: Record<'balm' | 'ubtan', RitualVideoConfig> = {
+export const RITUAL_VIDEOS: Record<'balm' | 'ubtan' | 'serum', RitualVideoConfig> = {
   balm: {
     id: 'balm',
     src: '/media/lip-balm-ritual.mp4?v=2',
@@ -56,16 +63,35 @@ export const RITUAL_VIDEOS: Record<'balm' | 'ubtan', RitualVideoConfig> = {
     toggleLabel: 'Preview ubtan mixing ritual',
     fallbackAlt: 'ZENVYA The Ubtan frosted glass jar on sunlit travertine',
   },
+  serum: {
+    id: 'serum',
+    src: '/media/hair-serum-ritual.mp4?v=1',
+    poster: '/images/hair-serum.webp',
+    ariaLabel: 'The Hair Serum scalp application ritual motion preview',
+    badge: 'DAILY SCALP RITUAL',
+    steps: ['DROP · PARTING LINES', 'MASSAGE · ROOT BALANCE'],
+    toggleLabel: 'Preview serum ritual motion',
+    fallbackAlt: 'ZENVYA The Hair Serum frosted dropper bottle on sunlit travertine',
+  },
 };
 
 export const RITUAL_VIDEO_SRC = RITUAL_VIDEOS.balm.src;
 
+const RITUAL_VIDEO_KEYS: Record<string, keyof typeof RITUAL_VIDEOS> = {
+  balm: 'balm',
+  'lip-balm': 'balm',
+  ubtan: 'ubtan',
+  serum: 'serum',
+  'hair-serum': 'serum',
+};
+
 export function getRitualVideo(
   p: Pick<Product, 'id' | 'slug'>,
 ): RitualVideoConfig | null {
-  if (p.id === 'ubtan' || p.slug === 'ubtan') return RITUAL_VIDEOS.ubtan;
-  if (p.id === 'balm' || p.slug === 'lip-balm') return RITUAL_VIDEOS.balm;
-  return null;
+  const key =
+    RITUAL_VIDEO_KEYS[canonicalProductKey(p.id)] ||
+    RITUAL_VIDEO_KEYS[canonicalProductKey(p.slug)];
+  return key ? RITUAL_VIDEOS[key] : null;
 }
 
 const EDITORIAL_SRC_SET = new Set([
@@ -111,7 +137,10 @@ export const MOISTURIZER_PREVIEW: Product = {
 };
 
 export function isLipBalmProduct(p: Pick<Product, 'id' | 'slug'>) {
-  return p.slug === 'lip-balm' || p.id === 'balm';
+  return (
+    canonicalProductKey(p.slug) === 'lip-balm' ||
+    canonicalProductKey(p.id) === 'balm'
+  );
 }
 
 const GALLERY_ORDER = ['serum', 'ubtan', 'shampoo', 'oil', 'moisturizer'];
