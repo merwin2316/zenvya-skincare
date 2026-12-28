@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Heart,ZoomIn,ZoomOut,Sparkles,Play,Pause} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {useReducedMotion} from 'motion/react';
+import {toast} from 'sonner';
 import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '@/components/ui/accordion';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
 import {useStore} from './store-provider';
@@ -17,12 +18,13 @@ import {
   isEditorialPhoto,
   isLipBalmProduct,
 } from './product-card';
-import {findProductBySlug} from './product-slugs';
+import {findProductBySlug,withCatalogPreviews} from './product-slugs';
 import {money,type Product} from '@/lib/zenvya/catalog';
 
 export function ProductDetail({productId}: {productId: string}) {
   const store = useStore();
-  const p = findProductBySlug(store.products, productId);
+  const catalog = withCatalogPreviews(store.products);
+  const p = findProductBySlug(catalog, productId);
 
   if (!p) {
     return (
@@ -40,6 +42,7 @@ export function ProductDetail({productId}: {productId: string}) {
     <ProductDetailContent
       key={p.id + ':' + p.variants.map(v => v.id).join(',')}
       product={p}
+      previewOnly={!store.products.some(item => item.id === p.id)}
     />
   );
 }
@@ -130,7 +133,13 @@ function RitualVideoStudy({
   );
 }
 
-function ProductDetailContent({product: p}: {product: Product}) {
+function ProductDetailContent({
+  product: p,
+  previewOnly = false,
+}: {
+  product: Product;
+  previewOnly?: boolean;
+}) {
   const store = useStore();
   const router = useRouter();
   const reduced = useReducedMotion();
@@ -139,7 +148,39 @@ function ProductDetailContent({product: p}: {product: Product}) {
   const [zoom, setZoom] = useState(false);
   const [gallery, setGallery] = useState(0);
   const [ritualPlaying, setRitualPlaying] = useState(true);
+  const [previewWish, setPreviewWish] = useState(false);
   const v = p.variants.find(x => x.id === variantId)!;
+  const saved = previewOnly ? previewWish : store.wishlist.includes(p.id);
+
+  const notifyPreviewRelease = () => {
+    toast.info(
+      `${p.name} (${money(v.pricePaise)} · ${v.label}) — joining the next Apothecary release.`,
+    );
+  };
+
+  const handleAdd = () => {
+    if (previewOnly) {
+      notifyPreviewRelease();
+      return;
+    }
+    store.add(p.id, v.id, quantity);
+  };
+
+  const handleWish = () => {
+    if (previewOnly) {
+      setPreviewWish(prev => {
+        const next = !prev;
+        toast(
+          next
+            ? `${p.name} saved to preview shortlist`
+            : `${p.name} removed from preview shortlist`,
+        );
+        return next;
+      });
+      return;
+    }
+    store.toggleWish(p.id);
+  };
   const galleryImages = [
     getProductImage(p),
     p.id === 'oil' ? '/images/editorial.webp' : '/images/hero.webp',
@@ -350,18 +391,18 @@ function ProductDetailContent({product: p}: {product: Product}) {
               />
               <button
                 className="btn"
-                onClick={() => store.add(p.id, v.id, quantity)}
+                onClick={handleAdd}
               >
                 Add to Bag
               </button>
               <button
-                className={`icon-btn buy-wish-btn${store.wishlist.includes(p.id) ? ' is-saved' : ''}`}
-                aria-label={`${store.wishlist.includes(p.id) ? 'Remove from' : 'Save to'} wishlist`}
-                aria-pressed={store.wishlist.includes(p.id)}
-                onClick={() => store.toggleWish(p.id)}
+                className={`icon-btn buy-wish-btn${saved ? ' is-saved' : ''}`}
+                aria-label={`${saved ? 'Remove from' : 'Save to'} wishlist`}
+                aria-pressed={saved}
+                onClick={handleWish}
               >
                 <Heart
-                  fill={store.wishlist.includes(p.id) ? 'currentColor' : 'none'}
+                  fill={saved ? 'currentColor' : 'none'}
                 />
               </button>
             </div>
@@ -369,6 +410,10 @@ function ProductDetailContent({product: p}: {product: Product}) {
             <button
               className="btn outline buy-now-btn"
               onClick={() => {
+                if (previewOnly) {
+                  notifyPreviewRelease();
+                  return;
+                }
                 store.add(p.id, v.id, quantity);
                 store.setBagOpen(false);
                 router.push('/checkout');

@@ -6,8 +6,10 @@ import {toast} from 'sonner';
 import {useReducedMotion} from 'motion/react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {useStore} from './store-provider';
-import {canonicalProductKey} from './product-slugs';
+import {MOISTURIZER_PREVIEW,canonicalProductKey,withCatalogPreviews} from './product-slugs';
 import {money,type Product} from '@/lib/zenvya/catalog';
+
+export {MOISTURIZER_PREVIEW};
 
 export const UNIFIED_PACKSHOTS: Record<string, string> = {
   serum: '/images/hair-serum.webp',
@@ -42,7 +44,10 @@ export type RitualVideoConfig = {
   fallbackAlt: string;
 };
 
-export const RITUAL_VIDEOS: Record<'balm' | 'ubtan' | 'serum', RitualVideoConfig> = {
+export const RITUAL_VIDEOS: Record<
+  'balm' | 'ubtan' | 'serum' | 'oil' | 'shampoo' | 'moisturizer',
+  RitualVideoConfig
+> = {
   balm: {
     id: 'balm',
     src: '/media/lip-balm-ritual.mp4?v=2',
@@ -73,6 +78,36 @@ export const RITUAL_VIDEOS: Record<'balm' | 'ubtan' | 'serum', RitualVideoConfig
     toggleLabel: 'Preview serum ritual motion',
     fallbackAlt: 'ZENVYA The Hair Serum frosted dropper bottle on sunlit travertine',
   },
+  oil: {
+    id: 'oil',
+    src: '/media/hair-oil-ritual.mp4?v=1',
+    poster: '/images/hair-oil.webp',
+    ariaLabel: 'The Hair Oil pouring ritual motion preview',
+    badge: 'EVENING OIL RITUAL',
+    steps: ['POUR · GOLDEN BOTANICALS', 'MASSAGE · WARM SCALP CARE'],
+    toggleLabel: 'Preview hair oil ritual motion',
+    fallbackAlt: 'ZENVYA The Hair Oil amber glass bottle on sunlit travertine',
+  },
+  shampoo: {
+    id: 'shampoo',
+    src: '/media/shampoo-ritual.mp4?v=1',
+    poster: '/images/shampoo.webp',
+    ariaLabel: 'The Shampoo wash-day ritual motion preview',
+    badge: 'WASH-DAY BOTANICAL RITUAL',
+    steps: ['DISPENSE · CREAMY CLEANSER', 'MASSAGE · GENTLE SCALP LATHER'],
+    toggleLabel: 'Preview shampoo ritual motion',
+    fallbackAlt: 'ZENVYA The Shampoo ivory pump bottle on sunlit stone',
+  },
+  moisturizer: {
+    id: 'moisturizer',
+    src: '/media/moisturizer-ritual.mp4?v=1',
+    poster: '/images/moisturizer.webp',
+    ariaLabel: 'The Moisturizer barrier application ritual motion preview',
+    badge: 'DAILY BARRIER RITUAL',
+    steps: ['PRESS · CUSHIONY CREAM', 'GLIDE · DEWY BARRIER SEAL'],
+    toggleLabel: 'Preview moisturizer ritual motion',
+    fallbackAlt: 'ZENVYA The Moisturizer ivory tube in botanical light',
+  },
 };
 
 export const RITUAL_VIDEO_SRC = RITUAL_VIDEOS.balm.src;
@@ -83,6 +118,10 @@ const RITUAL_VIDEO_KEYS: Record<string, keyof typeof RITUAL_VIDEOS> = {
   ubtan: 'ubtan',
   serum: 'serum',
   'hair-serum': 'serum',
+  oil: 'oil',
+  'hair-oil': 'oil',
+  shampoo: 'shampoo',
+  moisturizer: 'moisturizer',
 };
 
 export function getRitualVideo(
@@ -117,24 +156,6 @@ export const LIP_BALM_EDITORIAL = {
   ingredientsCareText:
     'Botanical spotlight: Licorice Extract. Full approved INCI breakdown, storage care, and patch-test guidance will be published prior to launch. Store in a cool, dry place away from direct sunlight.',
 } as const;
-
-export const MOISTURIZER_PREVIEW: Product = {
-  id: 'moisturizer',
-  slug: 'moisturizer',
-  name: 'The Moisturizer',
-  category: 'Barrier Cream',
-  family: 'Skincare',
-  image: '/images/moisturizer.webp',
-  description:
-    'A calm rose-ceramide barrier moisturizer infused with soothing Indian botanicals for cushiony, dewy daily hydration.',
-  variants: [{id: 'moisturizer-50', label: '50 g', pricePaise: 54900, demoLimit: 10}],
-  isSample: true,
-  ingredients: null,
-  benefits: null,
-  directions: null,
-  precautions: null,
-  reviews: [],
-};
 
 export function isLipBalmProduct(p: Pick<Product, 'id' | 'slug'>) {
   return (
@@ -319,6 +340,39 @@ export function ProductCard({
     store.toggleWish(p.id);
   };
 
+  const mediaContent = (
+    <>
+      <img
+        src={imgSrc}
+        alt={`${displayName} — ZENVYA botanical packaging`}
+        width={editorial ? 1200 : 397}
+        height={editorial ? 1600 : 793}
+        loading="lazy"
+      />
+      {showCardVideo && ritualVideo && (
+        <video
+          ref={hoverVideoRef}
+          className={`lip-ritual-video lip-card-hover-video${isVideoVisible ? ' is-ready' : ''}`}
+          src={ritualVideo.src}
+          poster={ritualVideo.poster}
+          muted
+          loop
+          playsInline
+          autoPlay={activeMode === 'hover'}
+          preload={activeMode === 'scroll' ? 'metadata' : 'auto'}
+          aria-hidden="true"
+          onLoadedData={() => setVideoReady(true)}
+          onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          onError={() => {
+            setVideoError(true);
+            stopHoverPreview();
+          }}
+        />
+      )}
+    </>
+  );
+
   return (
     <article
       ref={cardRef}
@@ -348,53 +402,7 @@ export function ProductCard({
       className={`product-card glass-plum${active ? ' is-active-ritual' : ''}`}
     >
       <div className={`product-visual${editorial ? ' is-editorial' : ''}`}>
-        {previewOnly ? (
-          <button
-            type="button"
-            className="visual-preview-trigger"
-            aria-label={`Preview ${displayName}`}
-            onClick={() => setQuick(true)}
-          >
-            <img
-              src={imgSrc}
-              alt={`${displayName} — ZENVYA botanical packaging`}
-              width={editorial ? 1200 : 397}
-              height={editorial ? 1600 : 793}
-              loading="lazy"
-            />
-          </button>
-        ) : (
-          <Link href={'/products/' + p.slug}>
-            <img
-              src={imgSrc}
-              alt={`${displayName} — ZENVYA botanical packaging`}
-              width={editorial ? 1200 : 397}
-              height={editorial ? 1600 : 793}
-              loading="lazy"
-            />
-            {showCardVideo && ritualVideo && (
-              <video
-                ref={hoverVideoRef}
-                className={`lip-ritual-video lip-card-hover-video${isVideoVisible ? ' is-ready' : ''}`}
-                src={ritualVideo.src}
-                poster={ritualVideo.poster}
-                muted
-                loop
-                playsInline
-                autoPlay={activeMode === 'hover'}
-                preload={activeMode === 'scroll' ? 'metadata' : 'auto'}
-                aria-hidden="true"
-                onLoadedData={() => setVideoReady(true)}
-                onCanPlay={() => setVideoReady(true)}
-                onPlaying={() => setVideoReady(true)}
-                onError={() => {
-                  setVideoError(true);
-                  stopHoverPreview();
-                }}
-              />
-            )}
-          </Link>
-        )}
+        <Link href={'/products/' + p.slug}>{mediaContent}</Link>
         <span className="sample-badge">{p.family}</span>
         <button
           className={`icon-btn wishlist-pill${saved ? ' is-saved' : ''}`}
@@ -417,19 +425,9 @@ export function ProductCard({
           <span className="price">{money(activeVariant.pricePaise)}</span>
         </div>
 
-        {previewOnly ? (
-          <button
-            type="button"
-            className="card-title-trigger"
-            onClick={() => setQuick(true)}
-          >
-            <h3>{displayName}</h3>
-          </button>
-        ) : (
-          <Link href={'/products/' + p.slug}>
-            <h3>{displayName}</h3>
-          </Link>
-        )}
+        <Link href={'/products/' + p.slug}>
+          <h3>{displayName}</h3>
+        </Link>
 
         {showDescription && <p className="product-card-desc">{displayCopy}</p>}
 
@@ -520,23 +518,13 @@ export function ProductCard({
             >
               QUICK ADD +
             </button>
-            {previewOnly ? (
-              <Link
-                className="text-link"
-                href="/shop"
-                onClick={() => setQuick(false)}
-              >
-                Explore full collection
-              </Link>
-            ) : (
-              <Link
-                className="text-link"
-                href={'/products/' + p.slug}
-                onClick={() => setQuick(false)}
-              >
-                Discover this product
-              </Link>
-            )}
+            <Link
+              className="text-link"
+              href={'/products/' + p.slug}
+              onClick={() => setQuick(false)}
+            >
+              Discover this product
+            </Link>
           </div>
         </DialogContent>
       </Dialog>
@@ -546,13 +534,8 @@ export function ProductCard({
 
 export function DailyBotanicalRituals() {
   const {products} = useStore();
-  const hasMoisturizer = products.some(
-    p => p.id === 'moisturizer' || p.slug === 'moisturizer',
-  );
   const storeIds = new Set(products.map(p => p.id));
-  const combinedProducts = hasMoisturizer
-    ? products
-    : [...products, MOISTURIZER_PREVIEW];
+  const combinedProducts = withCatalogPreviews(products);
 
   const leadProduct =
     combinedProducts.find(p => isLipBalmProduct(p)) || combinedProducts[0];

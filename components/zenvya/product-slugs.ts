@@ -4,6 +4,34 @@ const EDITORIAL_ALIASES: Record<string, string> = {
   'tinted-lip-balm': 'lip-balm',
 };
 
+export const MOISTURIZER_PREVIEW: Product = {
+  id: 'moisturizer',
+  slug: 'moisturizer',
+  name: 'The Moisturizer',
+  category: 'Barrier Cream',
+  family: 'Skincare',
+  image: '/images/moisturizer.webp',
+  description:
+    'A calm rose-ceramide barrier moisturizer infused with soothing Indian botanicals for cushiony, dewy daily hydration.',
+  variants: [{id: 'moisturizer-50', label: '50 g', pricePaise: 54900, demoLimit: 10}],
+  isSample: true,
+  ingredients: null,
+  benefits: null,
+  directions: null,
+  precautions: null,
+  reviews: [],
+};
+
+/** Include storefront preview items that are not yet seeded in the backend catalog. */
+export function withCatalogPreviews(catalog: readonly Product[]): Product[] {
+  const hasMoisturizer = catalog.some(
+    p =>
+      canonicalProductKey(p.id) === 'moisturizer' ||
+      canonicalProductKey(p.slug) === 'moisturizer',
+  );
+  return hasMoisturizer ? [...catalog] : [...catalog, MOISTURIZER_PREVIEW];
+}
+
 /** Normalize a URL segment, product ID, or slug for resilient comparisons. */
 export function normalizeSlugToken(value: string): string {
   let decoded = value;
