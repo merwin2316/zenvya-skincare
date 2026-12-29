@@ -484,13 +484,13 @@
 }
 
 .site-header.is-over-hero .header-capsule {
-  background: rgba(246, 236, 232, 0.44);
+  background: rgba(248, 240, 236, 0.74);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.68);
   box-shadow:
     0 12px 36px rgba(26, 15, 26, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 .site-header.is-over-hero .header-brand-wordmark,
@@ -499,7 +499,7 @@
 }
 
 .site-header.is-over-hero .desktop-nav {
-  color: rgba(30, 16, 28, 0.88);
+  color: var(--plum-ink);
 }
 
 .site-header.is-over-hero .desktop-nav a:hover,
@@ -662,13 +662,22 @@
 /* Full-Bleed Sunlit Hero Banner with Floating Frosted Card */
 .hero {
   position: relative;
-  min-height: clamp(680px, 95vh, 960px);
+  min-height: clamp(860px, 145vh, 1320px);
+  display: block;
+  background-color: #dfd0c0;
+  overflow-x: clip;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hero-sticky-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: clamp(640px, 100svh, 920px);
   display: flex;
   align-items: flex-end;
-  padding: 120px 0 clamp(44px, 7vh, 84px);
-  background-color: #dfd0c0;
+  padding: 104px 0 clamp(32px, 5vh, 64px);
   overflow: hidden;
-  border-bottom: 1px solid var(--hairline);
 }
 
 .hero-backdrop {
@@ -678,7 +687,8 @@
   overflow: hidden;
 }
 
-.hero-photo {
+.hero-photo,
+.hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -686,8 +696,21 @@
   object-fit: cover;
   object-position: center center;
   filter: none;
+}
+
+.hero-photo {
   opacity: 1;
   will-change: transform;
+}
+
+.hero-video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.48s ease;
+}
+
+.hero-video.is-ready {
+  opacity: 1;
 }
 
 .hero-scrim {
@@ -710,7 +733,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 620px) 1fr;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
   align-items: end;
   gap: 28px;
 }
@@ -718,13 +741,25 @@
 .hero-card {
   padding: clamp(30px, 4.2vw, 52px);
   border-radius: 26px;
-  background: rgba(246, 236, 232, 0.36);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(248, 240, 236, 0.62);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.64);
   box-shadow:
-    0 18px 42px rgba(46, 28, 36, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    0 18px 42px rgba(46, 28, 36, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.hero-card.is-scrolled-stage {
+  background: rgba(248, 240, 236, 0.78);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 22px 48px rgba(30, 16, 28, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
 }
 
 .hero-card .eyebrow {
@@ -793,21 +828,146 @@
   color: rgba(30, 16, 28, 0.72);
 }
 
-.hero-caption-pill {
+.hero-showcase-dock {
   justify-self: end;
   align-self: end;
-  padding: 9px 16px;
+  width: min(100%, 510px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-caption-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 16px 8px 8px;
   border-radius: 999px;
-  background: rgba(246, 236, 232, 0.74);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  background: rgba(248, 240, 236, 0.84);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   color: var(--plum-ink);
-  box-shadow: 0 10px 26px rgba(26, 15, 26, 0.14);
+  box-shadow: 0 14px 32px rgba(26, 15, 26, 0.16);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.hero-caption-pill:hover,
+.hero-caption-pill:focus-visible {
+  background: #faf3ef;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.hero-caption-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(30, 16, 28, 0.12);
+}
+
+.hero-caption-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-caption-meta {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #61342b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-caption-title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--plum-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-caption-arrow {
+  font-size: 0.95rem;
+  color: #732e3e;
+  flex-shrink: 0;
+}
+
+.hero-indicator-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+}
+
+.hero-indicator-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(30, 16, 28, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: rgba(250, 242, 245, 0.84);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.hero-indicator-tab:hover,
+.hero-indicator-tab:focus-visible {
+  background: rgba(30, 16, 28, 0.72);
+  border-color: rgba(226, 179, 148, 0.72);
+  color: #ffffff;
+}
+
+.hero-indicator-tab.active {
+  background: linear-gradient(135deg, #e2b394 0%, #d6a98a 100%);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: var(--plum-ink);
+  font-weight: 600;
+}
+
+.hero-indicator-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  opacity: 0.82;
+}
+
+.hero-indicator-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Frosted Hairline Ticker / Trust Strip */
@@ -3297,16 +3457,25 @@
   }
 
   .hero {
-    min-height: clamp(620px, 88vh, 840px);
-    padding: 116px 0 40px;
+    min-height: clamp(780px, 136vh, 1180px);
+  }
+
+  .hero-sticky-stage {
+    height: 100svh;
+    min-height: 600px;
+    max-height: 860px;
+    padding: 96px 0 28px;
   }
 
   .hero-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
-  .hero-caption-pill {
-    justify-self: start;
+  .hero-showcase-dock {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 560px;
   }
 
   .science-split {
@@ -3448,23 +3617,51 @@
   }
 
   .hero {
-    min-height: 600px;
-    padding: 92px 0 28px;
+    min-height: clamp(720px, 128vh, 1060px);
+  }
+
+  .hero-sticky-stage {
+    height: 100svh;
+    min-height: 580px;
+    padding: 74px 0 18px;
   }
 
   .hero-card {
-    padding: 24px 20px;
+    padding: 20px 18px;
     border-radius: 22px;
-    background: rgba(246, 236, 232, 0.56);
+    background: rgba(248, 240, 236, 0.72);
   }
 
   .hero-card h1 {
-    font-size: clamp(2.8rem, 11vw, 3.8rem);
-    line-height: 0.98;
+    font-size: clamp(2.55rem, 10.5vw, 3.5rem);
+    line-height: 0.96;
+    margin-bottom: 14px;
+  }
+
+  .hero-card p {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    margin-bottom: 18px;
   }
 
   .hero-actions {
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .hero-footnote {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .hero-showcase-dock {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .hero-indicator-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
   }
 
   .hero-actions .btn,
@@ -3674,6 +3871,16 @@
     transition: none;
   }
 
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-sticky-stage {
+    position: relative;
+    height: auto;
+    min-height: clamp(620px, 92vh, 880px);
+  }
+
   .hero-photo,
   .product-card:hover,
   .product-card:focus-within,
@@ -3684,6 +3891,7 @@
     will-change: auto;
   }
 
+  .hero-video,
   .lip-card-hover-video {
     display: none !important;
   }

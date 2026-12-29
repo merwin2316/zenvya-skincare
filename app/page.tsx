@@ -1,52 +1,13 @@
 import Link from 'next/link';
 import {DailyBotanicalRituals} from '@/components/zenvya/product-card';
 import {BotanicalScienceBand} from '@/components/zenvya/botanical-science';
-import {HeroMediaMotion} from '@/components/zenvya/hero-motion';
+import {HeroShowcase} from '@/components/zenvya/hero-motion';
 import {Reveal} from '@/components/zenvya/reveal';
 
 export default function Home() {
   return (
     <main>
-      <section className="hero">
-        <HeroMediaMotion
-          src="/images/hero.webp"
-          alt="ZENVYA emerald botanical formulations resting on sunlit travertine"
-        />
-
-        <div className="wrap hero-content">
-          <div className="hero-card">
-            <span className="eyebrow hero-stagger hero-stagger-1">
-              SMALL-BATCH INDIAN APOTHECARY
-            </span>
-            <h1 className="hero-stagger hero-stagger-2">
-              Where Beauty
-              <br />
-              Meets <em>Balance.</em>
-            </h1>
-            <p className="hero-stagger hero-stagger-3">
-              Thoughtful skincare and haircare rituals rooted in Indian
-              botanicals—composed for calm, unhurried daily care.
-            </p>
-            <div className="hero-actions hero-stagger hero-stagger-4">
-              <Link className="btn" href="/shop">
-                EXPLORE THE COLLECTION <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="btn-frosted-pill" href="/our-story">
-                OUR PHILOSOPHY
-              </Link>
-            </div>
-            {process.env.NODE_ENV !== 'production' && (
-              <div className="hero-footnote hero-stagger hero-stagger-4">
-                <span>PRIVATE PREVIEW · SAMPLE COLLECTION</span>
-              </div>
-            )}
-          </div>
-
-          <span className="hero-caption-pill hero-stagger hero-stagger-4">
-            TINTED LIP BALM · BOTANICAL CARE
-          </span>
-        </div>
-      </section>
+      <HeroShowcase isDev={process.env.NODE_ENV !== 'production'} />
 
       <div className="trust-band" role="note" aria-label="Brand promises">
         <div className="wrap trust-band-inner">
