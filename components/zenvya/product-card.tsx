@@ -80,7 +80,7 @@ export const RITUAL_VIDEOS: Record<
   },
   oil: {
     id: 'oil',
-    src: '/media/hair-oil-ritual.mp4?v=1',
+    src: '/media/hair-oil-ritual.mp4?v=2',
     poster: '/images/hair-oil.webp',
     ariaLabel: 'The Hair Oil pouring ritual motion preview',
     badge: 'EVENING OIL RITUAL',
@@ -90,7 +90,7 @@ export const RITUAL_VIDEOS: Record<
   },
   shampoo: {
     id: 'shampoo',
-    src: '/media/shampoo-ritual.mp4?v=1',
+    src: '/media/shampoo-ritual.mp4?v=2',
     poster: '/images/shampoo.webp',
     ariaLabel: 'The Shampoo wash-day ritual motion preview',
     badge: 'WASH-DAY BOTANICAL RITUAL',
@@ -100,7 +100,7 @@ export const RITUAL_VIDEOS: Record<
   },
   moisturizer: {
     id: 'moisturizer',
-    src: '/media/moisturizer-ritual.mp4?v=1',
+    src: '/media/moisturizer-ritual.mp4?v=2',
     poster: '/images/moisturizer.webp',
     ariaLabel: 'The Moisturizer barrier application ritual motion preview',
     badge: 'DAILY BARRIER RITUAL',
