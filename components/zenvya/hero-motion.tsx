@@ -13,7 +13,7 @@ import {useStore} from './store-provider';
 import {findProductBySlug,withCatalogPreviews} from './product-slugs';
 import {money} from '@/lib/zenvya/catalog';
 
-export const HERO_BACKDROP_VIDEO_SRC = '/media/hero-botanical-ritual.mp4?v=1';
+export const HERO_BACKDROP_VIDEO_SRC = '/media/hero-botanical-ritual.mp4?v=2';
 
 const HERO_SHOWCASE_ITEMS = [
   {
@@ -94,7 +94,7 @@ export function HeroMediaMotion({
         }
       />
       {showBackdropVideo && (
-        <video
+        <motion.video
           className={`hero-video${videoReady ? ' is-ready' : ''}`}
           src={resolvedVideoSrc}
           poster={src}
@@ -104,6 +104,11 @@ export function HeroMediaMotion({
           autoPlay
           preload="metadata"
           aria-hidden="true"
+          style={
+            reduced
+              ? undefined
+              : {scale: externalScale ?? ownScale, y: externalY ?? ownY}
+          }
           onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}

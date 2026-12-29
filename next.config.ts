@@ -12,7 +12,7 @@ const heroVideoPath = join(
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_HERO_VIDEO_SRC: existsSync(heroVideoPath)
-      ? "/media/hero-botanical-ritual.mp4?v=1"
+      ? "/media/hero-botanical-ritual.mp4?v=2"
       : "",
   },
   async headers() {
