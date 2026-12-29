@@ -307,12 +307,9 @@ export function ProductCard({
 
   const showCardVideo =
     !!ritualVideo &&
-    (activeMode === 'scroll' || (activeMode === 'hover' && hoverActive));
-  const isVideoVisible =
-    videoReady &&
-    (activeMode === 'scroll'
-      ? shouldPlayScroll
-      : activeMode === 'hover' && hoverActive);
+    ((activeMode === 'scroll' && shouldPlayScroll) ||
+      (activeMode === 'hover' && hoverActive));
+  const isVideoVisible = videoReady && showCardVideo;
 
   const handleQuickAdd = () => {
     if (previewOnly) {
@@ -359,8 +356,9 @@ export function ProductCard({
           loop
           playsInline
           autoPlay={activeMode === 'hover'}
-          preload={activeMode === 'scroll' ? 'metadata' : 'auto'}
+          preload="auto"
           aria-hidden="true"
+          onLoadStart={() => setVideoReady(false)}
           onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}
@@ -559,10 +557,6 @@ export function DailyBotanicalRituals() {
   if (!combinedProducts.length || !leadProduct) return null;
 
   const orderedProducts = [leadProduct, ...secondaryProducts];
-  const activeId =
-    selectedId && orderedProducts.some(p => p.id === selectedId)
-      ? selectedId
-      : leadProduct.id;
   const activeScrollVideoId = orderedProducts.reduce<string | null>(
     (bestId, prod) => {
       const score = scrollScores[prod.id] ?? 0;
@@ -572,6 +566,13 @@ export function DailyBotanicalRituals() {
     },
     null,
   );
+  const activeId =
+    selectedId && orderedProducts.some(p => p.id === selectedId)
+      ? selectedId
+      : activeScrollVideoId &&
+          orderedProducts.some(p => p.id === activeScrollVideoId)
+        ? activeScrollVideoId
+        : leadProduct.id;
 
   return (
     <section id="rituals" className="section wrap rituals-section">

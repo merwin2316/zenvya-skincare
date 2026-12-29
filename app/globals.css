@@ -373,8 +373,13 @@
 }
 
 .text-link {
-  border-bottom: 1px solid rgba(226, 179, 148, 0.58);
-  padding-bottom: 4px;
+  border-bottom: 0;
+  padding-block: 10px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 179, 148, 0.58);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
   font-family: var(--sans);
   font-size: 0.74rem;
   font-weight: 500;
@@ -384,12 +389,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: color 0.22s ease, border-color 0.22s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.22s ease, text-decoration-color 0.22s ease;
 }
 
 .text-link:hover {
   color: var(--foreground);
-  border-color: var(--foreground);
+  text-decoration-color: var(--foreground);
 }
 
 .icon-btn {
@@ -1212,6 +1219,15 @@
   background: transparent;
   text-align: left;
   width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.product-info > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .product-head-row {
@@ -1782,7 +1798,7 @@
 .footer-newsletter-form input {
   width: 100%;
   min-width: 0;
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--foreground);
@@ -1797,7 +1813,7 @@
 
 .footer-newsletter-form button {
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
   border: 1px solid rgba(226, 179, 148, 0.45);
@@ -2740,6 +2756,7 @@
 
 .product-details {
   padding-top: 0;
+  min-width: 0;
 }
 
 .product-buy-box {
@@ -3353,23 +3370,23 @@
 
   .site-header {
     top: 12px;
-    padding-inline: 12px;
+    padding-inline: 10px;
   }
 
   .header-capsule {
     min-height: 52px;
-    padding: 4px 10px;
-    gap: 4px;
+    padding: 4px 8px;
+    gap: 2px;
   }
 
   .header-brand-wordmark {
-    padding: 2px 6px;
+    padding: 2px 4px;
     min-height: 44px;
   }
 
   .header-brand-logo {
-    max-height: 30px;
-    max-width: 120px;
+    max-height: 28px;
+    max-width: 112px;
   }
 
   .brand-wordmark-fallback {
@@ -3378,9 +3395,13 @@
     text-indent: 0.2em;
   }
 
+  .header-actions {
+    gap: 0;
+  }
+
   .icon-btn {
-    min-width: 40px;
-    width: 42px;
+    min-width: 44px;
+    width: 44px;
     height: 44px;
   }
 
@@ -3390,7 +3411,28 @@
   }
 
   .rituals-section {
-    padding: 56px 0 64px;
+    padding: 36px 0 56px;
+  }
+
+  .section-head {
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 2px;
   }
 
   .product-page {
@@ -3456,10 +3498,12 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     gap: 16px;
-    padding: 6px 16px;
+    padding: 6px 28px 6px 16px;
     border-radius: 20px;
     margin-bottom: 24px;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
   }
 
   .rituals-index-rail::-webkit-scrollbar {
@@ -3549,12 +3593,34 @@
     width: 100%;
   }
 
+  .buy-box-head {
+    gap: 8px 10px;
+  }
+
+  .buy-box-tag {
+    padding: 4px 10px;
+    font-size: 0.6rem;
+    letter-spacing: 0.11em;
+  }
+
   .purchase-row {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .purchase-row .btn {
-    min-width: 150px;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 14px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .icon-btn.buy-wish-btn {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
   }
 
   .footer-main {
