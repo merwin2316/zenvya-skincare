@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import {AnimatePresence,motion,useReducedMotion} from 'motion/react';
+import {AnimatePresence,motion} from 'motion/react';
 import {LIP_BALM_EDITORIAL} from './product-card';
+import {useSafeReducedMotion} from './use-reduced-motion';
 
 const BOTANICALS = [
   {
@@ -68,7 +69,7 @@ const LIP_BALM_BENEFITS = [
 
 export function BotanicalScienceBand() {
   const [activeId, setActiveId] = useState<string>(BOTANICALS[0].id);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const current =
     BOTANICALS.find(item => item.id === activeId) || BOTANICALS[0];
 

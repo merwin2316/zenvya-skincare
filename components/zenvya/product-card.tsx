@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {Heart} from 'lucide-react';
 import {toast} from 'sonner';
-import {useReducedMotion} from 'motion/react';
+import {useSafeReducedMotion} from './use-reduced-motion';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {useStore} from './store-provider';
 import {MOISTURIZER_PREVIEW,canonicalProductKey,withCatalogPreviews} from './product-slugs';
@@ -190,7 +190,7 @@ export function ProductCard({
   onInspect?: () => void;
 }) {
   const store = useStore();
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const [quick, setQuick] = useState(false);
   const [variantId, setVariantId] = useState(p.variants[0].id);
   const [previewWish, setPreviewWish] = useState(false);

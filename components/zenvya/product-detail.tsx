@@ -3,8 +3,8 @@ import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {Heart,ZoomIn,ZoomOut,Sparkles,Play,Pause} from 'lucide-react';
 import {useRouter} from 'next/navigation';
-import {useReducedMotion} from 'motion/react';
 import {toast} from 'sonner';
+import {useSafeReducedMotion} from './use-reduced-motion';
 import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '@/components/ui/accordion';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
 import {useStore} from './store-provider';
@@ -142,7 +142,7 @@ function ProductDetailContent({
 }) {
   const store = useStore();
   const router = useRouter();
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const [variantId, setVariantId] = useState(p.variants[0].id);
   const [quantity, setQuantity] = useState(1);
   const [zoom, setZoom] = useState(false);

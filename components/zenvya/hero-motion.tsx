@@ -4,13 +4,13 @@ import {useRef,useState} from 'react';
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from 'motion/react';
 import {useStore} from './store-provider';
 import {findProductBySlug,withCatalogPreviews} from './product-slugs';
+import {useSafeReducedMotion} from './use-reduced-motion';
 import {money} from '@/lib/zenvya/catalog';
 
 export const HERO_BACKDROP_VIDEO_SRC = '/media/hero-botanical-ritual.mp4?v=2';
@@ -64,7 +64,7 @@ export function HeroMediaMotion({
   y?: MotionValue<string>;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const {scrollYProgress} = useScroll({
@@ -129,7 +129,7 @@ export function HeroShowcase({
 }) {
   const store = useStore();
   const heroRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const [scrollIndex, setScrollIndex] = useState(0);
   const [manualIndex, setManualIndex] = useState<number | null>(null);
   const [hasScrolled, setHasScrolled] = useState(false);
