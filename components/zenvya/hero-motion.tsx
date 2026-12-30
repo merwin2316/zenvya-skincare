@@ -9,7 +9,7 @@ export const HERO_BACKDROP_VIDEO_SRC = '/media/hero-botanical-ritual.mp4?v=2';
 export function HeroMediaMotion({
   src,
   alt,
-  videoSrc = HERO_BACKDROP_VIDEO_SRC,
+  videoSrc,
 }: {
   src: string;
   alt: string;
@@ -21,19 +21,58 @@ export function HeroMediaMotion({
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
+  const envVideoSrc = process.env.NEXT_PUBLIC_HERO_VIDEO_SRC?.trim();
   const resolvedVideoSrc =
-    videoSrc?.trim() || process.env.NEXT_PUBLIC_HERO_VIDEO_SRC || '';
+    videoSrc !== undefined
+      ? videoSrc.trim()
+      : envVideoSrc || HERO_BACKDROP_VIDEO_SRC;
   const showBackdropVideo = !!resolvedVideoSrc && !reduced && !videoError;
   const isActivelyPlaying = showBackdropVideo && playing;
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !showBackdropVideo) return;
+
+    el.defaultMuted = true;
+    el.muted = true;
+
+    let frame = 0;
+    if (el.error) {
+      frame = requestAnimationFrame(() => setVideoError(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    if (el.readyState >= 2) {
+      frame = requestAnimationFrame(() => {
+        setVideoReady(true);
+        setVideoError(false);
+      });
+    }
+
     if (playing) {
-      void el.play().catch(() => {});
+      const attempt = el.play();
+      if (attempt !== undefined) {
+        void attempt.catch(err => {
+          const name =
+            err && typeof err === 'object' && 'name' in err
+              ? String((err as {name?: unknown}).name)
+              : '';
+          if (name === 'NotAllowedError') {
+            setPlaying(false);
+            return;
+          }
+          if (name === 'NotSupportedError' || el.error) {
+            setVideoError(true);
+          }
+        });
+      }
     } else {
       el.pause();
     }
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [playing, showBackdropVideo]);
 
   return (
@@ -57,14 +96,30 @@ export function HeroMediaMotion({
             loop
             playsInline
             autoPlay={playing}
-            preload="metadata"
+            preload="auto"
             aria-hidden="true"
-            onLoadedData={() => setVideoReady(true)}
-            onCanPlay={() => setVideoReady(true)}
-            onPlaying={() => setVideoReady(true)}
-            onError={() => setVideoError(true)}
+            onLoadedMetadata={() => setVideoError(false)}
+            onLoadedData={() => {
+              setVideoReady(true);
+              setVideoError(false);
+            }}
+            onCanPlay={() => {
+              setVideoReady(true);
+              setVideoError(false);
+            }}
+            onPlaying={() => {
+              setVideoReady(true);
+              setVideoError(false);
+            }}
+            onError={e => {
+              const mediaError = e.currentTarget.error;
+              if (mediaError && mediaError.code !== 1) {
+                setVideoError(true);
+              }
+            }}
           />
         )}
+        <div className="hero-left-scrim" aria-hidden="true" />
       </div>
       <button
         type="button"
@@ -103,7 +158,12 @@ export function HeroMediaMotion({
 export function HeroShowcase({videoSrc}: {videoSrc?: string}) {
   return (
     <section className="hero" aria-label="Featured botanical collection">
-      <div className="wrap hero-grid">
+      <HeroMediaMotion
+        src="/images/hero.webp"
+        alt="ZENVYA skincare and haircare botanical collection on sunlit travertine"
+        videoSrc={videoSrc}
+      />
+      <div className="hero-content-layer wrap">
         <div className="hero-editorial">
           <span className="hero-eyebrow hero-stagger hero-stagger-1">
             SMALL-BATCH INDIAN APOTHECARY
@@ -126,12 +186,6 @@ export function HeroShowcase({videoSrc}: {videoSrc?: string}) {
             </Link>
           </div>
         </div>
-
-        <HeroMediaMotion
-          src="/images/hero.webp"
-          alt="ZENVYA skincare and haircare botanical collection on sunlit travertine"
-          videoSrc={videoSrc}
-        />
       </div>
     </section>
   );

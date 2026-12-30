@@ -8,15 +8,20 @@
 
 - **ZV-01 catalog consistency checkpoint (`4722673`)**: unified `withCatalogPreviews(...)` across `/shop`, collections, global search, PDP related rituals, `/our-story`, and `/sitemap.xml` + added `tests/catalog.test.ts`.
 - **ZV-02 header and hero redesign checkpoint (`cb88dfe`)**: simplified top bar to prioritize `Shop` and `Our Story`, switched to an unboxed split hero layout clear of packaging, and added an accessible `Pause motion` / `Play motion` hero video toggle.
+- **ZV-03 homepage and shop simplification checkpoint (`3a07d2d`)**: simplified homepage section flow, decluttered cards with keyboard/mobile image Quick View triggers, moved Lip Balm 4-benefit block to `/products/lip-balm`, and consolidated `/shop` filters to 3 collection tabs without price slider.
 
 ### Rollback Instructions
-- To undo `ZV-03` while keeping `ZV-02` (`cb88dfe`) on `feat/zenvya-premium-refinement`:
+- To undo the **Full-Bleed Hero Update** while keeping `ZV-03` (`3a07d2d`) on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard cb88dfe
+  git reset --hard 3a07d2d
   ```
-- Or revert only `ZV-03`:
+- Or revert only the latest commit:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to `ZV-02` (`cb88dfe`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard cb88dfe
   ```
 - To undo back to `ZV-01` (`4722673`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -143,3 +148,27 @@
 - **Production build**: `pnpm run build:next` (`next build`) -> compiled cleanly in `20.1s`, TypeScript in `7.2s`, `9/9` static pages built.
 - **HTTP SSR verification (`http://127.0.0.1:4010`)**: `/`, `/shop`, `/shop?collection=Skincare`, `/products/lip-balm`, `/products/moisturizer`, and `/our-story` all returned `HTTP 200` with verified SSR counts (`6 rituals to discover` on `/shop`, `3 rituals to discover · Skincare`), visible `OUR STORY`, `All Products` / `Haircare` / `Skincare` tabs, and all 4 moved benefits on `/products/lip-balm`.
 - **Browser note**: Full-page `1440x900` capture before `<Reveal>` removal verified hero, 6 simplified cards, and Botanical Ingredients visually; subsequent browser pass hit a Chrome DevTools remote-debugging timeout (`list_pages` timed out awaiting approval), so post-`<Reveal>` visual inspection relied on HTTP SSR verification and unit/build checks.
+
+---
+
+## Full-Bleed Edge-to-Edge Hero Update (`2026-12-30`)
+
+### 1. Summary of Changes
+- **Full-Bleed Hero Backdrop & Scrim (`components/zenvya/hero-motion.tsx`, `app/page.tsx`, `app/globals.css`)**:
+  - Converted `.hero-media-stage` to a full-bleed edge-to-edge backdrop (`min-height: clamp(560px, 82svh, 820px)` on desktop, `aspect-ratio: 16 / 10` stacked cleanly above copy on `<= 640px` mobile) pairing `/images/hero.webp` and `/media/hero-botanical-ritual.mp4?v=2`.
+  - Applied a soft left smoked-plum gradient scrim (`linear-gradient(90deg, rgba(26,15,26,0.92) 0%, rgba(26,15,26,0.68) 34%, transparent 62%)`) alongside a 10% left dissolve mask (`left: clamp(200px, 22.5vw, 330px)` on desktop) so the unboxed left editorial copy (`SMALL-BATCH INDIAN APOTHECARY`, `Where Beauty Meets Balance.`, supporting sentence, and single warm-sand `Explore Collection →` CTA) achieves high contrast while keeping all 6 product bottles and logos crisp and completely unobstructed.
+  - Positioned `PAUSE MOTION` / `PLAY MOTION` in the upper-right foliage zone on desktop and cleanly below `.hero-media-stage` on mobile (`<= 640px`), preserving `prefers-reduced-motion: reduce` static `/images/hero.webp` fallback and keeping floating white cards, product cards, and `01–04` selector pills removed.
+- **`"STATIC VIEW"` Diagnosis & Video Availability Wiring (`components/zenvya/hero-motion.tsx`, `app/page.tsx`)**:
+  - Wired `NEXT_PUBLIC_HERO_VIDEO_SRC` cleanly (`app/page.tsx` passes `process.env.NEXT_PUBLIC_HERO_VIDEO_SRC || HERO_BACKDROP_VIDEO_SRC`, and `HeroMediaMotion` checks explicit prop → `NEXT_PUBLIC_HERO_VIDEO_SRC` → `HERO_BACKDROP_VIDEO_SRC`) instead of letting a default parameter bypass the env variable.
+  - Switched hero video `<video>` to `preload="auto"` with `el.defaultMuted = true`, hydrated `el.readyState >= 2` sync via `requestAnimationFrame`, reset `videoError(false)` on metadata/data/play events, handled `NotAllowedError` by flipping honestly to `Play motion`, and ignored transient `MEDIA_ERR_ABORTED` (`error.code === 1`) so cancelled/remounted loads on localhost no longer latch the pill on `"STATIC VIEW"`.
+
+### 2. Verification
+- **Lint**: `pnpm exec eslint components/zenvya/hero-motion.tsx app/page.tsx tests/catalog.test.ts` -> `0 errors` (2 pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck**: `pnpm run typecheck` (`tsc --noEmit`) -> `0 errors`.
+- **Unit & regression tests**: `pnpm run test:catalog` (`node --experimental-strip-types --test tests/catalog.test.ts`) -> `10/10 passed` (`0 failed`, `0 skipped`, `327.1ms`).
+- **Production build**: `pnpm run build:next` (`next build`) -> compiled cleanly in `17.3s`, TypeScript in `8.8s`, `9/9` static pages built.
+- **Live Chrome DevTools verification (`http://localhost:4010/`)**:
+  - `1440x900`: full-bleed `1424.8px × 738px` hero stage, all 6 bottles/logos crisp and unobstructed, zero floating cards/pills, `0px` horizontal overflow, `PAUSE MOTION` ↔ `PLAY MOTION` verified cleanly.
+  - `390x844` mobile: edge-to-edge `390px × 243.75px` hero frame stacked above copy, `PAUSE MOTION` (`44px`) positioned cleanly below `.hero-media-stage`, full-width `EXPLORE COLLECTION →` CTA (`362px × 48px`), zero horizontal overflow, stable through clean desktop→mobile resize.
+  - `prefers-reduced-motion: reduce`: `<video>` omitted, zero `.mp4` network requests, static `/images/hero.webp` active, disabled `REDUCED MOTION` state displayed.
+  - **Screenshots saved**: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv02-hero-fullbleed-1440x900.png` and `zv02-hero-fullbleed-390x844.png`.

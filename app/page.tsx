@@ -1,12 +1,18 @@
 import Link from 'next/link';
 import {DailyBotanicalRituals} from '@/components/zenvya/product-card';
 import {BotanicalScienceBand} from '@/components/zenvya/botanical-science';
-import {HeroShowcase} from '@/components/zenvya/hero-motion';
+import {
+  HERO_BACKDROP_VIDEO_SRC,
+  HeroShowcase,
+} from '@/components/zenvya/hero-motion';
 
 export default function Home() {
+  const heroVideoSrc =
+    process.env.NEXT_PUBLIC_HERO_VIDEO_SRC || HERO_BACKDROP_VIDEO_SRC;
+
   return (
     <main>
-      <HeroShowcase />
+      <HeroShowcase videoSrc={heroVideoSrc} />
 
       <DailyBotanicalRituals />
 
