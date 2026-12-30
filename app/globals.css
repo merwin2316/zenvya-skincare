@@ -818,95 +818,8 @@
   margin-top: 12px;
 }
 
-.gallery-head {
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: 24px;
-}
-
-.gallery-head-meta {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-}
-
 .rituals-section {
   padding: 78px 0 84px;
-}
-
-.rituals-index-rail {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-  padding: 8px 20px;
-  border-radius: 28px;
-  margin-bottom: 32px;
-  width: 100%;
-}
-
-.rituals-index-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: color 0.22s ease;
-}
-
-.rituals-index-item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 4px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rituals-index-item:hover,
-.rituals-index-item:focus-visible,
-.rituals-index-item.active {
-  color: var(--foreground);
-}
-
-.rituals-index-item.active::after {
-  transform: scaleX(1);
-}
-
-.rituals-index-num,
-.pillar-num {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
-  letter-spacing: 0.04em;
-}
-
-.rituals-index-num {
-  font-size: 0.96rem;
-}
-
-.pillar-num {
-  font-size: 1.05rem;
-  line-height: 1;
 }
 
 /* Responsive Auto-Sizing #rituals Grid */
@@ -992,10 +905,6 @@
     rgba(206, 166, 172, 0.52) 48%,
     rgba(40, 21, 38, 0.72) 100%
   );
-  border: 1px solid rgba(226, 179, 148, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 246, 0.24),
-    inset 0 0 34px rgba(26, 15, 26, 0.56);
   overflow: hidden;
   aspect-ratio: 4 / 4.2;
 }
@@ -1009,10 +918,9 @@
   pointer-events: none;
   background: radial-gradient(
     circle at 50% 42%,
-    rgba(250, 236, 238, 0.08) 38%,
-    rgba(26, 15, 26, 0.56) 100%
+    rgba(250, 236, 238, 0.06) 44%,
+    rgba(26, 15, 26, 0.42) 100%
   );
-  box-shadow: inset 0 0 32px 10px rgba(26, 15, 26, 0.62);
 }
 
 .product-visual > a,
@@ -1024,6 +932,12 @@
   padding: 0;
   border: 0;
   background: transparent;
+  cursor: zoom-in;
+}
+
+.visual-preview-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
 }
 
 .lip-card-hover-video {
@@ -1051,19 +965,16 @@
 
 .product-visual.is-editorial {
   background: #3a2135;
-  border-color: rgba(236, 200, 184, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 242, 240, 0.32);
 }
 
 .product-visual.is-editorial::after {
   background: linear-gradient(
     180deg,
-    rgba(255, 240, 236, 0.05) 0%,
+    rgba(255, 240, 236, 0.04) 0%,
     transparent 26%,
-    transparent 80%,
-    rgba(36, 18, 34, 0.16) 100%
+    transparent 82%,
+    rgba(36, 18, 34, 0.14) 100%
   );
-  box-shadow: inset 0 0 16px 1px rgba(36, 18, 34, 0.14);
 }
 
 .product-visual.is-editorial img {
@@ -1077,24 +988,6 @@
   transform: scale(1.03);
 }
 
-.sample-badge {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  z-index: 2;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(26, 15, 26, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 179, 148, 0.34);
-  color: var(--gold-light);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .product-visual > .wishlist-pill {
   position: absolute;
   right: 10px;
@@ -1103,10 +996,10 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  background: rgba(26, 15, 26, 0.7);
+  background: rgba(20, 11, 20, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(235, 198, 210, 0.32);
+  border: 1px solid rgba(235, 198, 210, 0.34);
   color: var(--foreground);
 }
 
@@ -1115,102 +1008,34 @@
   border-color: var(--gold);
 }
 
-.quick-view {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  z-index: 2;
-  min-height: 44px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(26, 15, 26, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 179, 148, 0.36);
-  color: var(--foreground);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.22s ease;
-}
-
-.quick-view:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.product-visual:hover .quick-view,
-.product-visual:focus-within .quick-view {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .product-info {
   padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
   flex: 1;
   text-align: left;
 }
 
-.card-title-trigger {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  width: 100%;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.product-info > a {
+.product-card-title {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 0;
 }
 
 .product-head-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.product-category {
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  align-items: center;
+  gap: 12px;
 }
 
 .product-info h3 {
-  font-size: 1.54rem;
-  margin: 6px 0 6px;
+  font-size: 1.48rem;
+  line-height: 1.15;
+  margin: 0;
   color: var(--foreground);
-}
-
-.product-card-desc,
-.lead-product-copy {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: rgba(250, 242, 245, 0.82);
-  text-align: left;
-  text-wrap: pretty;
-  margin-bottom: 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .benefit-pills {
@@ -1250,8 +1075,7 @@
 
 .product-card-footer {
   margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--hairline);
+  padding-top: 4px;
 }
 
 .card-inline-action {
@@ -1345,48 +1169,38 @@
   margin-top: 24px;
 }
 
-/* Smoked Plum Strong Glass Botanical Dossier Split */
+/* Botanical Ingredients Glass Showcase */
 .science-band-wrap {
-  padding: 16px 0 88px;
+  padding: 16px 0 72px;
 }
 
-.science-split {
+.science-showcase {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: stretch;
-}
-
-.science-dossier,
-.science-benefits {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
   border-radius: 24px;
-  border: 1px solid rgba(226, 179, 148, 0.24);
-  padding: clamp(32px, 4vw, 48px);
+  border: 1px solid rgba(226, 179, 148, 0.22);
+  padding: clamp(28px, 4vw, 48px);
 }
 
-.science-inner {
-  max-width: 560px;
+.science-overview {
+  min-width: 0;
 }
 
-.science-sticky {
-  position: sticky;
-  top: 104px;
+.science-showcase h2 {
+  font-size: clamp(2.4rem, 3.9vw, 3.6rem);
+  line-height: 1.02;
 }
 
-.science-dossier h2,
-.science-benefits h2 {
-  font-size: clamp(2.45rem, 4vw, 3.7rem);
-  line-height: 1;
-}
-
-.science-dossier h2 em,
-.science-benefits h2 em {
+.science-showcase h2 em {
   color: var(--gold);
 }
 
 .science-lead {
   color: var(--ink-secondary);
-  margin: 18px 0 30px;
+  margin: 18px 0 28px;
+  max-width: 46ch;
   font-size: 0.96rem;
   line-height: 1.75;
 }
@@ -1395,7 +1209,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 26px;
+  margin-bottom: 0;
 }
 
 .ingredient-tab {
@@ -1437,9 +1251,9 @@
 }
 
 .ingredient-panel {
-  border-top: 1px solid rgba(226, 179, 148, 0.34);
-  padding-top: 24px;
-  min-height: 200px;
+  border-left: 1px solid rgba(226, 179, 148, 0.22);
+  padding: 6px 0 6px clamp(24px, 3vw, 40px);
+  min-height: 210px;
 }
 
 .ingredient-panel-meta {
@@ -1474,54 +1288,9 @@
   color: var(--gold-light);
 }
 
-.numbered-benefits {
-  margin: 24px 0 28px;
-}
-
-.numbered-benefit {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 16px;
-  padding: 20px 0;
-  border-top: 1px solid rgba(226, 179, 148, 0.2);
-  transition: border-color 0.25s ease;
-}
-
-.numbered-benefit:hover {
-  border-top-color: var(--gold);
-}
-
-.numbered-benefit:last-child {
-  border-bottom: 1px solid rgba(226, 179, 148, 0.2);
-}
-
-.benefit-num {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.55rem;
-  color: var(--gold);
-  line-height: 1.1;
-}
-
-.numbered-benefit h3 {
-  font-size: 1.35rem;
-  margin-bottom: 4px;
-  color: var(--foreground);
-}
-
-.numbered-benefit p {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-}
-
-.science-cta {
-  margin-top: 4px;
-}
-
-/* Editorial Story Section */
+/* Concise Homepage Brand Story */
 .story-band {
-  padding: 16px 0 96px;
+  padding: 0 0 88px;
 }
 
 .story-grid {
@@ -1558,31 +1327,23 @@
   max-width: 520px;
   font-size: 0.96rem;
   line-height: 1.78;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .story-pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
   margin-bottom: 34px;
 }
 
 .story-pillar {
-  border-top: 1px solid var(--hairline-gold);
-  padding-top: 16px;
-}
-
-.story-pillar-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 8px;
+  padding-top: 2px;
 }
 
 .story-pillar h3 {
   font-size: 1.3rem;
-  margin-bottom: 0;
+  margin-bottom: 8px;
   color: var(--foreground);
 }
 
@@ -1965,25 +1726,6 @@
 
 .catalog-search input::placeholder {
   color: rgba(250, 242, 245, 0.52);
-}
-
-.filter-panel {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin-bottom: 24px;
-  max-width: 500px;
-  font-size: 0.78rem;
-  color: var(--ink-secondary);
-}
-
-.filter-panel > div {
-  width: 200px;
-}
-
-.catalog-grid {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px 24px;
 }
 
 .catalog-count {
@@ -2867,8 +2609,55 @@
   color: var(--ink-secondary);
 }
 
+.catalog-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+}
+
 .related {
   padding-top: 84px;
+}
+
+/* Lip Balm Product Benefits Section */
+.lip-benefits-section {
+  padding-top: 56px;
+}
+
+.lip-benefits-panel {
+  border-radius: 24px;
+  border: 1px solid rgba(226, 179, 148, 0.22);
+  padding: clamp(28px, 4vw, 44px);
+}
+
+.lip-benefits-head {
+  margin-bottom: 28px;
+}
+
+.lip-benefits-head h2 {
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  line-height: 1.05;
+}
+
+.lip-benefits-head h2 em {
+  color: var(--gold);
+}
+
+.lip-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+}
+
+.lip-benefit-item h3 {
+  font-size: 1.38rem;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.lip-benefit-item p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
 }
 
 .formulation {
@@ -3268,16 +3057,16 @@
     max-width: none;
   }
 
-  .science-split {
+  .science-showcase {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 
-  .science-sticky {
-    position: static;
-  }
-
-  .numbered-benefit {
-    padding: 22px 0;
+  .ingredient-panel {
+    border-left: 0;
+    border-top: 1px solid rgba(226, 179, 148, 0.22);
+    padding: 24px 0 0;
+    min-height: 0;
   }
 
   .story-grid,
@@ -3453,44 +3242,20 @@
     justify-content: space-between;
   }
 
-  .rituals-index-rail {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 16px;
-    padding: 6px 28px 6px 16px;
-    border-radius: 20px;
-    margin-bottom: 24px;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
-  }
-
-  .rituals-index-rail::-webkit-scrollbar {
-    display: none;
-  }
-
-  .rituals-index-item {
-    flex-shrink: 0;
-  }
-
   .rituals-grid,
   .product-grid,
+  .catalog-grid,
   .story-pillars,
+  .lip-benefits-grid,
   .journal-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
-  .science-dossier,
-  .science-benefits {
-    padding: 26px 20px;
+  .science-showcase,
+  .lip-benefits-panel {
+    padding: 24px 20px;
     border-radius: 20px;
-  }
-
-  .quick-view {
-    opacity: 1;
-    transform: none;
-    min-height: 44px;
   }
 
   .card-inline-action {

@@ -7,15 +7,20 @@
 - **ZV-00 baseline checkpoint (`c2006ac`)**: snapshots carried-over working-tree hero/header edits (`app/globals.css`, `app/page.tsx`, `components/zenvya/header.tsx`, `components/zenvya/hero-motion.tsx`) onto `feat/zenvya-premium-refinement` while leaving `main` at `0a85240` (untracked `public/images/heroold.webp` left untouched).
 
 - **ZV-01 catalog consistency checkpoint (`4722673`)**: unified `withCatalogPreviews(...)` across `/shop`, collections, global search, PDP related rituals, `/our-story`, and `/sitemap.xml` + added `tests/catalog.test.ts`.
+- **ZV-02 header and hero redesign checkpoint (`cb88dfe`)**: simplified top bar to prioritize `Shop` and `Our Story`, switched to an unboxed split hero layout clear of packaging, and added an accessible `Pause motion` / `Play motion` hero video toggle.
 
 ### Rollback Instructions
-- To undo `ZV-02` while keeping `ZV-01` (`4722673`) on `feat/zenvya-premium-refinement`:
+- To undo `ZV-03` while keeping `ZV-02` (`cb88dfe`) on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard 4722673
+  git reset --hard cb88dfe
   ```
-- Or revert only `ZV-02`:
+- Or revert only `ZV-03`:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to `ZV-01` (`4722673`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard 4722673
   ```
 - To undo back to the `ZV-00` baseline (`c2006ac`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -111,3 +116,30 @@
   - `390x844` mobile: `0px` horizontal overflow, media stage stacked cleanly above copy, `PAUSE MOTION` (`44px`) positioned cleanly below `.hero-media-stage`, primary CTA `48px` tall, header controls `44x44px`, and all secondary links verified inside the mobile drawer.
   - `prefers-reduced-motion: reduce`: `<video>` omitted, zero `.mp4` network requests, static `/images/hero.webp` active, disabled `REDUCED MOTION` state displayed.
   - Verified screenshots: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv02-hero-1440x900.png` and `zv02-hero-390x844.png`.
+
+---
+
+## ZV-03 — Homepage and Shop Simplification (`2026-12-30`)
+
+### 1. Summary of Changes
+- **Homepage Flow & Section Cleanup (`app/page.tsx`, `components/zenvya/product-card.tsx`, `components/zenvya/botanical-science.tsx`, `app/globals.css`)**:
+  - Preserved the clean progression: Navigation -> Hero -> Six-product collection (`Daily Botanical Rituals.`) -> Botanical ingredients (`Botanicals, Quietly Sourced.`) -> Concise brand story (`OUR STORY`) -> Footer.
+  - Removed decorative section numbering (`01 / SECTION 01`, `02 / SECTION 02`, `03 / SECTION 03`, `01 — 04`, and `01`–`03` story pillar numerals), removed the duplicated `.rituals-index-rail`, removed redundant header borders/meta clutter, and removed `<Reveal>` `whileInView` `opacity: 0` gating and lazy-load deferral from `OUR STORY` (`editorial.webp`) so the bottom story section is always visible without scroll-timing glitches.
+- **Simplified Product Cards & Accessible Quick View (`components/zenvya/product-card.tsx`, `app/globals.css`)**:
+  - Simplified cards to image + existing hover/scroll ritual video, title (`<h3>`), dynamic price, variant size chips / static size, wishlist heart toggle, and context-appropriate CTA (`Add to bag` for seeded items, `Next release` for preview-only `The Moisturizer`).
+  - Removed floating `QUICK VIEW` overlay buttons, card `.sample-badge` chips, `.product-category` labels, card descriptions, and card benefit pills; made Quick View keyboard and mobile accessible via `.visual-preview-trigger` (`<button type="button" aria-label="Quick view ...">` wrapping the card visual).
+- **Lip Balm Benefits Moved to Product Page (`components/zenvya/product-card.tsx`, `components/zenvya/botanical-science.tsx`, `components/zenvya/product-detail.tsx`)**:
+  - Removed the `Inside the Tinted Lip Balm.` 4-benefit block from `BotanicalScienceBand` on `/`, leaving `BotanicalScienceBand` focused solely on the interactive Botanical Ingredients showcase (`Kashmiri Saffron`, `Bhringraj Leaf`, `Licorice Root`, `Crimson Hibiscus`).
+  - Added `.lip-benefits-section` (`Inside the Formulation.` displaying `Intense Hydration`, `Subtle Berry Tint`, `De-Pigmentation`, and `Heals Chapped Lips`) cleanly on `/products/lip-balm` in `components/zenvya/product-detail.tsx`, and removed the `.buy-box-tag` promo chip.
+- **Simplified `/shop` Filters (`components/zenvya/catalog.tsx`, `app/globals.css`)**:
+  - Reduced filter tabs to **All Products**, **Haircare**, and **Skincare**, removed the `<Slider>` / `.filter-panel` sample-price slider, kept search and sorting, and included `.catalog-grid` inside the `<= 640px` 1-column responsive rule.
+- **Regression Tests (`tests/catalog.test.ts`)**:
+  - Added ZV-03 assertions verifying homepage cleanup, simplified product cards & context CTAs, Lip Balm benefits relocation to `product-detail.tsx`, and `/shop` 3-tab collection filtering without a price slider (`10` tests total).
+
+### 2. Verification
+- **Lint**: `pnpm exec eslint app/page.tsx components/zenvya/product-card.tsx components/zenvya/botanical-science.tsx components/zenvya/product-detail.tsx components/zenvya/catalog.tsx tests/catalog.test.ts` -> `0 errors` (6 pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck**: `pnpm run typecheck` (`tsc --noEmit`) -> `0 errors`.
+- **Unit & regression tests**: `pnpm run test:catalog` (`node --experimental-strip-types --test tests/catalog.test.ts`) -> `10/10 passed` (`0 failed`, `0 skipped`, `239.6ms`).
+- **Production build**: `pnpm run build:next` (`next build`) -> compiled cleanly in `20.1s`, TypeScript in `7.2s`, `9/9` static pages built.
+- **HTTP SSR verification (`http://127.0.0.1:4010`)**: `/`, `/shop`, `/shop?collection=Skincare`, `/products/lip-balm`, `/products/moisturizer`, and `/our-story` all returned `HTTP 200` with verified SSR counts (`6 rituals to discover` on `/shop`, `3 rituals to discover · Skincare`), visible `OUR STORY`, `All Products` / `Haircare` / `Skincare` tabs, and all 4 moved benefits on `/products/lip-balm`.
+- **Browser note**: Full-page `1440x900` capture before `<Reveal>` removal verified hero, 6 simplified cards, and Botanical Ingredients visually; subsequent browser pass hit a Chrome DevTools remote-debugging timeout (`list_pages` timed out awaiting approval), so post-`<Reveal>` visual inspection relied on HTTP SSR verification and unit/build checks.

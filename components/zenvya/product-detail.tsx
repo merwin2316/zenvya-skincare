@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
-import {Heart,ZoomIn,ZoomOut,Sparkles,Play,Pause} from 'lucide-react';
+import {Heart,ZoomIn,ZoomOut,Play,Pause} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {toast} from 'sonner';
 import {useSafeReducedMotion} from './use-reduced-motion';
@@ -10,6 +10,7 @@ import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
 import {useStore} from './store-provider';
 import {Quantity} from './chrome';
 import {
+  LIP_BALM_BENEFITS,
   LIP_BALM_EDITORIAL,
   ProductCard,
   type RitualVideoConfig,
@@ -331,10 +332,6 @@ function ProductDetailContent({
           <div className="product-buy-box glass-plum-strong">
             <div className="buy-box-head">
               <span className="eyebrow">ZENVYA · {p.family}</span>
-              <span className="buy-box-tag">
-                <Sparkles size={12} />
-                Small-Batch Ritual
-              </span>
             </div>
             <h1>{p.name}</h1>
             {lipBalm && (
@@ -391,12 +388,14 @@ function ProductDetailContent({
                 max={v.demoLimit}
               />
               <button
+                type="button"
                 className="btn"
                 onClick={handleAdd}
               >
-                Add to Bag
+                {previewOnly ? 'Next release' : 'Add to Bag'}
               </button>
               <button
+                type="button"
                 className={`icon-btn buy-wish-btn${saved ? ' is-saved' : ''}`}
                 aria-label={`${saved ? 'Remove from' : 'Save to'} wishlist`}
                 aria-pressed={saved}
@@ -408,24 +407,25 @@ function ProductDetailContent({
               </button>
             </div>
 
-            <button
-              className="btn outline buy-now-btn"
-              onClick={() => {
-                if (previewOnly) {
-                  notifyPreviewRelease();
-                  return;
-                }
-                store.add(p.id, v.id, quantity);
-                store.setBagOpen(false);
-                router.push('/checkout');
-              }}
-            >
-              Preview Buy Now
-            </button>
+            {!previewOnly && (
+              <button
+                type="button"
+                className="btn outline buy-now-btn"
+                onClick={() => {
+                  store.add(p.id, v.id, quantity);
+                  store.setBagOpen(false);
+                  router.push('/checkout');
+                }}
+              >
+                Preview Buy Now
+              </button>
+            )}
 
             {process.env.NODE_ENV !== 'production' && (
               <div className="demo-availability">
-                Available in your local bag · Storefront preview
+                {previewOnly
+                  ? 'Upcoming release preview · Join the waitlist notice above'
+                  : 'Available in your local bag · Storefront preview'}
               </div>
             )}
 
@@ -445,6 +445,30 @@ function ProductDetailContent({
           </div>
         </div>
       </div>
+
+      {lipBalm && (
+        <section
+          className="lip-benefits-section"
+          aria-label="Tinted Lip Balm formulation benefits"
+        >
+          <div className="lip-benefits-panel glass-plum-strong">
+            <div className="lip-benefits-head">
+              <span className="eyebrow">{LIP_BALM_EDITORIAL.subtitle}</span>
+              <h2>
+                Inside the <em>Formulation.</em>
+              </h2>
+            </div>
+            <div className="lip-benefits-grid">
+              {LIP_BALM_BENEFITS.map(item => (
+                <div className="lip-benefit-item" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="related">
         <div className="section-head">

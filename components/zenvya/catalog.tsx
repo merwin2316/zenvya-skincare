@@ -1,14 +1,25 @@
 'use client';
 import {useMemo,useState} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {Search,SlidersHorizontal} from 'lucide-react';
+import {Search} from 'lucide-react';
 import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/components/ui/select';
-import {Slider} from '@/components/ui/slider';
 import {ProductCard} from './product-card';
 import {EmptyState} from './chrome';
 import {useStore} from './store-provider';
 import {filterCatalogProducts,withCatalogPreviews} from './product-slugs';
-import {money} from '@/lib/zenvya/catalog';
+
+const COLLECTION_TABS = [
+  {label: 'All Products', value: ''},
+  {label: 'Haircare', value: 'Haircare'},
+  {label: 'Skincare', value: 'Skincare'},
+] as const;
+
+function normalizeCollectionParam(raw: string | null): string {
+  const token = (raw || '').trim().toLowerCase();
+  if (token === 'haircare') return 'Haircare';
+  if (token === 'skincare') return 'Skincare';
+  return '';
+}
 
 export function Catalog() {
   const params = useSearchParams();
@@ -19,33 +30,21 @@ function CatalogView() {
   const {products} = useStore();
   const storeIds = new Set(products.map(p => p.id));
   const catalog = useMemo(() => withCatalogPreviews(products), [products]);
-  const categories = [...new Set(catalog.map(p => p.category))];
-  const priceCeiling = Math.max(
-    1000,
-    Math.ceil(
-      Math.max(0, ...catalog.map(p => p.variants[0].pricePaise)) / 10000,
-    ) * 100,
-  );
   const params = useSearchParams();
-  const [category, setCategory] = useState(params.get('category') || 'All');
-  const [family, setFamily] = useState(params.get('collection') || '');
+  const [family, setFamily] = useState(() =>
+    normalizeCollectionParam(params.get('collection')),
+  );
   const [query, setQuery] = useState(params.get('q') || '');
   const [sort, setSort] = useState('featured');
-  const [selectedPrice, setPrice] = useState<number | null>(null);
-  const [limit, setLimit] = useState(6);
-  const price =
-    selectedPrice === null ? priceCeiling : Math.min(selectedPrice, priceCeiling);
 
   const filtered = useMemo(
     () =>
       filterCatalogProducts(catalog, {
-        category,
         family,
         query,
-        maxPriceRupees: price,
         sort,
       }),
-    [catalog, category, family, query, sort, price],
+    [catalog, family, query, sort],
   );
 
   return (
@@ -72,21 +71,21 @@ function CatalogView() {
       </div>
 
       <div className="shop-toolbar">
-        <div className="filter-tabs" aria-label="Filter by product category">
-          {['All', ...categories].map(c => (
-            <button
-              key={c}
-              className={category === c ? 'active' : ''}
-              aria-pressed={category === c}
-              onClick={() => {
-                setCategory(c);
-                setFamily('');
-                setLimit(6);
-              }}
-            >
-              {c === 'All' ? 'All products' : c}
-            </button>
-          ))}
+        <div className="filter-tabs" aria-label="Filter by collection">
+          {COLLECTION_TABS.map(tab => {
+            const active = family === tab.value;
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                className={active ? 'active' : ''}
+                aria-pressed={active}
+                onClick={() => setFamily(tab.value)}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
         <div className="catalog-tools">
           <label className="catalog-search">
@@ -115,21 +114,6 @@ function CatalogView() {
         </div>
       </div>
 
-      <div className="filter-panel">
-        <SlidersHorizontal size={16} />
-        <span>Sample price up to {money(price * 100)}</span>
-        <div>
-          <Slider
-            min={0}
-            max={priceCeiling}
-            step={50}
-            value={[price]}
-            onValueChange={v => setPrice(v[0])}
-            aria-label="Maximum sample price"
-          />
-        </div>
-      </div>
-
       <div className="catalog-count" aria-live="polite">
         {filtered.length} {filtered.length === 1 ? 'ritual' : 'rituals'} to
         discover{family ? ' · ' + family : ''}
@@ -138,7 +122,7 @@ function CatalogView() {
       {filtered.length ? (
         <>
           <div className="product-grid catalog-grid">
-            {filtered.slice(0, limit).map(p => (
+            {filtered.map(p => (
               <ProductCard
                 product={p}
                 key={p.id}
@@ -146,14 +130,6 @@ function CatalogView() {
               />
             ))}
           </div>
-          {filtered.length > limit && (
-            <button
-              className="btn outline mt-10"
-              onClick={() => setLimit(l => l + 6)}
-            >
-              Discover more
-            </button>
-          )}
           <p className="sample-note mb-20">
             All displayed prices, sizes, and packaging are samples. Final
             ingredients and product information will be confirmed before launch.
@@ -162,14 +138,13 @@ function CatalogView() {
       ) : (
         <div className="empty-state">
           <h2>No rituals found.</h2>
-          <p>Try a different category, price, or search.</p>
+          <p>Try a different collection or search.</p>
           <button
+            type="button"
             className="btn"
             onClick={() => {
-              setCategory('All');
               setFamily('');
               setQuery('');
-              setPrice(null);
             }}
           >
             Reset filters

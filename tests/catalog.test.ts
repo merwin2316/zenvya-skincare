@@ -153,4 +153,49 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
     assert.ok(!hero.includes('hero-product-rail'));
     assert.ok(!hero.includes('Our Philosophy'));
   });
+
+  test('ZV-03 simplifies homepage sections, cards, lip balm details, and shop filters', () => {
+    const home = readFileSync(join(repoRoot, 'app/page.tsx'), 'utf8');
+    assert.ok(!home.includes('SECTION 0'));
+    assert.ok(!home.includes('pillar-num'));
+    assert.ok(!home.includes('<Reveal>'));
+    assert.ok(!home.includes('loading="lazy"'));
+
+    const card = readFileSync(
+      join(repoRoot, 'components/zenvya/product-card.tsx'),
+      'utf8',
+    );
+    assert.ok(!card.includes('rituals-index-rail'));
+    assert.ok(!card.includes('sample-badge'));
+    assert.ok(!card.includes('SECTION 01'));
+    assert.ok(!card.includes('className="quick-view"'));
+    assert.ok(card.includes('visual-preview-trigger'));
+    assert.ok(card.includes('Quick view'));
+    assert.ok(card.includes("previewOnly ? 'Next release' : 'Add to bag'"));
+
+    const science = readFileSync(
+      join(repoRoot, 'components/zenvya/botanical-science.tsx'),
+      'utf8',
+    );
+    assert.ok(!science.includes('SECTION 02'));
+    assert.ok(!science.includes('Inside the'));
+    assert.ok(!science.includes('Intense Hydration'));
+
+    const detail = readFileSync(
+      join(repoRoot, 'components/zenvya/product-detail.tsx'),
+      'utf8',
+    );
+    assert.ok(detail.includes('LIP_BALM_BENEFITS'));
+    assert.ok(detail.includes('lip-benefits-section'));
+
+    const catalog = readFileSync(
+      join(repoRoot, 'components/zenvya/catalog.tsx'),
+      'utf8',
+    );
+    assert.ok(catalog.includes("'All Products'"));
+    assert.ok(catalog.includes("'Haircare'"));
+    assert.ok(catalog.includes("'Skincare'"));
+    assert.ok(!catalog.includes('ui/slider'));
+    assert.ok(!catalog.includes('filter-panel'));
+  });
 });

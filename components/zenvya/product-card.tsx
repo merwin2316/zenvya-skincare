@@ -157,6 +157,25 @@ export const LIP_BALM_EDITORIAL = {
     'Botanical spotlight: Licorice Extract. Full approved INCI breakdown, storage care, and patch-test guidance will be published prior to launch. Store in a cool, dry place away from direct sunlight.',
 } as const;
 
+export const LIP_BALM_BENEFITS = [
+  {
+    title: 'Intense Hydration',
+    text: 'Cushiony balm texture that seals in lasting moisture without heavy waxiness.',
+  },
+  {
+    title: 'Subtle Berry Tint',
+    text: 'Sheer crimson wash engineered to flatter bare skin and build softly in two coats.',
+  },
+  {
+    title: 'De-Pigmentation',
+    text: 'Enriched with licorice root extract to gently support even-toned, luminous lips.',
+  },
+  {
+    title: 'Heals Chapped Lips',
+    text: 'Restorative barrier comfort that softens dry, flaky lips from morning to night.',
+  },
+] as const;
+
 export function isLipBalmProduct(p: Pick<Product, 'id' | 'slug'>) {
   return (
     canonicalProductKey(p.slug) === 'lip-balm' ||
@@ -170,7 +189,6 @@ export function ProductCard({
   product: p,
   active = false,
   previewOnly = false,
-  showDescription = false,
   enableHoverVideo = false,
   allowScrollVideo = true,
   onScrollScore,
@@ -182,7 +200,6 @@ export function ProductCard({
   featuredPair?: boolean;
   active?: boolean;
   previewOnly?: boolean;
-  showDescription?: boolean;
   enableHoverVideo?: boolean;
   allowScrollVideo?: boolean;
   onScrollScore?: (productId: string, score: number) => void;
@@ -210,9 +227,6 @@ export function ProductCard({
   const activeVariant =
     p.variants.find(v => v.id === variantId) || p.variants[0];
   const displayName = lipBalm ? 'Tinted Lip Balm' : p.name;
-  const displayCopy = lipBalm
-    ? LIP_BALM_EDITORIAL.shortDescription
-    : p.description;
 
   const activeMode =
     !ritualVideo || !enableHoverVideo || reduced || videoError
@@ -400,9 +414,17 @@ export function ProductCard({
       className={`product-card glass-plum${active ? ' is-active-ritual' : ''}`}
     >
       <div className={`product-visual${editorial ? ' is-editorial' : ''}`}>
-        <Link href={'/products/' + p.slug}>{mediaContent}</Link>
-        <span className="sample-badge">{p.family}</span>
         <button
+          type="button"
+          className="visual-preview-trigger"
+          aria-label={`Quick view ${displayName}`}
+          title={`Quick view ${displayName}`}
+          onClick={() => setQuick(true)}
+        >
+          {mediaContent}
+        </button>
+        <button
+          type="button"
           className={`icon-btn wishlist-pill${saved ? ' is-saved' : ''}`}
           aria-label={`${saved ? 'Remove' : 'Save'} ${displayName} ${saved ? 'from' : 'to'} wishlist`}
           aria-pressed={saved}
@@ -410,34 +432,15 @@ export function ProductCard({
         >
           <Heart fill={saved ? 'currentColor' : 'none'} />
         </button>
-        <button className="quick-view" onClick={() => setQuick(true)}>
-          QUICK VIEW
-        </button>
       </div>
 
       <div className="product-info">
         <div className="product-head-row">
-          <div className="product-category">
-            {lipBalm ? 'Skincare · Licorice Extract' : `${p.family} · ${p.category}`}
-          </div>
+          <Link href={'/products/' + p.slug} className="product-card-title">
+            <h3>{displayName}</h3>
+          </Link>
           <span className="price">{money(activeVariant.pricePaise)}</span>
         </div>
-
-        <Link href={'/products/' + p.slug}>
-          <h3>{displayName}</h3>
-        </Link>
-
-        {showDescription && <p className="product-card-desc">{displayCopy}</p>}
-
-        {showDescription && lipBalm && (
-          <div className="benefit-pills" aria-label="Lip balm highlights">
-            {LIP_BALM_EDITORIAL.shortTags.map(tag => (
-              <span className="benefit-pill" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
 
         <div className="product-card-footer">
           <div className="card-inline-action">
@@ -463,11 +466,12 @@ export function ProductCard({
               )}
             </div>
             <button
+              type="button"
               className="add-button"
               disabled={!previewOnly && !store.ready}
               onClick={handleQuickAdd}
             >
-              QUICK ADD +
+              {previewOnly ? 'Next release' : 'Add to bag'}
             </button>
           </div>
         </div>
@@ -488,12 +492,22 @@ export function ProductCard({
             <DialogDescription>
               {lipBalm ? LIP_BALM_EDITORIAL.description : p.description}
             </DialogDescription>
-            {lipBalm && (
-              <div className="benefit-pills" aria-label="Key highlights">
-                {LIP_BALM_EDITORIAL.shortTags.map(tag => (
-                  <span className="benefit-pill" key={tag}>
-                    {tag}
-                  </span>
+            {p.variants.length > 1 && (
+              <div
+                className="card-variants mb-4"
+                role="group"
+                aria-label={`Quick view size for ${displayName}`}
+              >
+                {p.variants.map(v => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    className={`variant-chip${v.id === activeVariant.id ? ' active' : ''}`}
+                    aria-pressed={v.id === activeVariant.id}
+                    onClick={() => setVariantId(v.id)}
+                  >
+                    {v.label}
+                  </button>
                 ))}
               </div>
             )}
@@ -508,20 +522,21 @@ export function ProductCard({
               </p>
             )}
             <button
+              type="button"
               className="btn"
               onClick={() => {
                 setQuick(false);
                 handleQuickAdd();
               }}
             >
-              QUICK ADD +
+              {previewOnly ? 'Join next release' : 'Add to bag'}
             </button>
             <Link
               className="text-link"
               href={'/products/' + p.slug}
               onClick={() => setQuick(false)}
             >
-              Discover this product
+              View formulation
             </Link>
           </div>
         </DialogContent>
@@ -546,7 +561,6 @@ export function DailyBotanicalRituals() {
           return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
         })
     : [];
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [scrollScores, setScrollScores] = useState<Record<string, number>>({});
   const handleScrollScore = useCallback((id: string, score: number) => {
     setScrollScores(prev =>
@@ -566,68 +580,19 @@ export function DailyBotanicalRituals() {
     },
     null,
   );
-  const activeId =
-    selectedId && orderedProducts.some(p => p.id === selectedId)
-      ? selectedId
-      : activeScrollVideoId &&
-          orderedProducts.some(p => p.id === activeScrollVideoId)
-        ? activeScrollVideoId
-        : leadProduct.id;
 
   return (
     <section id="rituals" className="section wrap rituals-section">
-      <div className="section-head gallery-head">
+      <div className="section-head">
         <div>
-          <span className="eyebrow">01 / SECTION 01 · THE RITUALS</span>
+          <span className="eyebrow">THE COLLECTION</span>
           <h2 className="section-display">
             Daily Botanical <em>Rituals.</em>
           </h2>
         </div>
-        <div className="gallery-head-meta">
-          <span>{orderedProducts.length} FORMULATIONS</span>
-          <Link className="text-link" href="/shop">
-            VIEW ALL
-          </Link>
-        </div>
-      </div>
-
-      <div
-        className="rituals-index-rail glass-plum"
-        role="navigation"
-        aria-label="Rituals formulation index"
-      >
-        {orderedProducts.map((p, index) => {
-          const isActive = activeId === p.id;
-          const label = isLipBalmProduct(p) ? 'Tinted Lip Balm' : p.name;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              className={`rituals-index-item${isActive ? ' active' : ''}`}
-              aria-pressed={isActive}
-              onMouseEnter={() => setSelectedId(p.id)}
-              onFocus={() => setSelectedId(p.id)}
-              onClick={() => {
-                setSelectedId(p.id);
-                const el = document.getElementById(`ritual-card-${p.id}`);
-                if (el) {
-                  const reduced = window.matchMedia(
-                    '(prefers-reduced-motion: reduce)',
-                  ).matches;
-                  el.scrollIntoView({
-                    behavior: reduced ? 'auto' : 'smooth',
-                    block: 'nearest',
-                  });
-                }
-              }}
-            >
-              <span className="rituals-index-num">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="rituals-index-name">{label}</span>
-            </button>
-          );
-        })}
+        <Link className="text-link" href="/shop">
+          View all <span aria-hidden="true">→</span>
+        </Link>
       </div>
 
       <div
@@ -637,14 +602,11 @@ export function DailyBotanicalRituals() {
           <ProductCard
             product={p}
             key={p.id}
-            showDescription
             enableHoverVideo
             allowScrollVideo={activeScrollVideoId === p.id}
             onScrollScore={handleScrollScore}
             previewOnly={!storeIds.has(p.id)}
             cardId={`ritual-card-${p.id}`}
-            active={activeId === p.id}
-            onInspect={() => setSelectedId(p.id)}
           />
         ))}
       </div>
