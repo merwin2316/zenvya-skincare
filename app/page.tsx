@@ -9,20 +9,6 @@ export default function Home() {
     <main>
       <HeroShowcase isDev={process.env.NODE_ENV !== 'production'} />
 
-      <div className="trust-band" role="note" aria-label="Brand promises">
-        <div className="wrap trust-band-inner">
-          <span>SMALL-BATCH FORMULATED</span>
-          <span className="trust-sep" aria-hidden="true">
-            ·
-          </span>
-          <span>GENTLE DAILY RITUALS</span>
-          <span className="trust-sep" aria-hidden="true">
-            ·
-          </span>
-          <span>TRANSPARENT INGREDIENTS</span>
-        </div>
-      </div>
-
       <Reveal>
         <DailyBotanicalRituals />
       </Reveal>

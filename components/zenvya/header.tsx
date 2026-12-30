@@ -10,14 +10,11 @@ import {BrandLogo} from './brand-logo';
 import {getProductImage,isEditorialPhoto} from './product-card';
 import {money} from '@/lib/zenvya/catalog';
 
-const leftNavLinks = [
-  ['RITUALS', '/#rituals'],
-  ['BOTANICALS', '/#botanicals'],
-] as const;
-
-const rightNavLinks = [
-  ['OUR STORY', '/our-story'],
-  ['THE JOURNAL', '/journal'],
+const primaryNavLinks = [
+  ['Rituals', '/#rituals'],
+  ['Botanicals', '/#botanicals'],
+  ['Our Story', '/our-story'],
+  ['The Journal', '/journal'],
 ] as const;
 
 const mobileLinks = [
@@ -50,59 +47,37 @@ export function Header() {
     (p.name + ' ' + p.category).toLowerCase().includes(query.toLowerCase()),
   );
 
-  const overHero = path === '/' && !scrolled;
-
   return (
     <>
-      <header
-        className={`site-header${scrolled ? ' is-scrolled' : ''}${overHero ? ' is-over-hero' : ''}`}
-      >
-        <div
-          className={`header-capsule${scrolled || path !== '/' ? ' glass-plum-strong' : ''}`}
-        >
-          <div className="header-left">
-            <button
-              className="icon-btn mobile-menu-btn"
-              aria-label="Open navigation"
-              onClick={() => setMenu(true)}
-            >
-              <Menu />
-            </button>
-          </div>
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="header-bar-inner wrap">
+          <button
+            className="icon-btn mobile-menu-btn"
+            aria-label="Open navigation"
+            onClick={() => setMenu(true)}
+          >
+            <Menu />
+          </button>
 
-          <div className="header-center-nav">
-            <nav className="desktop-nav" aria-label="Primary collection links">
-              {leftNavLinks.map(([label, url]) => (
-                <Link
-                  key={label}
-                  href={url}
-                  aria-current={path === url ? 'page' : undefined}
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
+          <Link
+            className="header-brand-wordmark shrink-0"
+            href="/"
+            aria-label="ZENVYA home"
+          >
+            <BrandLogo variant="header" />
+          </Link>
 
-            <Link
-              className="header-brand-wordmark shrink-0"
-              href="/"
-              aria-label="ZENVYA home"
-            >
-              <BrandLogo variant="header" />
-            </Link>
-
-            <nav className="desktop-nav" aria-label="Brand story and journal">
-              {rightNavLinks.map(([label, url]) => (
-                <Link
-                  key={label}
-                  href={url}
-                  aria-current={path === url ? 'page' : undefined}
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          </div>
+          <nav className="desktop-nav" aria-label="Primary collection links">
+            {primaryNavLinks.map(([label, url]) => (
+              <Link
+                key={label}
+                href={url}
+                aria-current={path === url ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
 
           <div className="header-actions">
             <button
