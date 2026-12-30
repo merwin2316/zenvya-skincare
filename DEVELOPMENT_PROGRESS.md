@@ -10,15 +10,20 @@
 - **ZV-02 header and hero redesign checkpoint (`cb88dfe`)**: simplified top bar to prioritize `Shop` and `Our Story`, switched to an unboxed split hero layout clear of packaging, and added an accessible `Pause motion` / `Play motion` hero video toggle.
 - **ZV-03 homepage and shop simplification checkpoint (`3a07d2d`)**: simplified homepage section flow, decluttered cards with keyboard/mobile image Quick View triggers, moved Lip Balm 4-benefit block to `/products/lip-balm`, and consolidated `/shop` filters to 3 collection tabs without price slider.
 - **Full-Bleed Edge-to-Edge Hero checkpoint (`8894949`)**: converted `.hero-media-stage` to full-bleed backdrop with soft smoked-plum scrim & 10% dissolve mask, wired `NEXT_PUBLIC_HERO_VIDEO_SRC` + `readyState`/abort handling so `"STATIC VIEW"` does not false-trigger.
+- **ZV-04 product detail and secondary pages checkpoint (`12b6f38`)**: refined PDP size hierarchy (plain text for single-size vs `RadioGroup` for multi-variant, `previewOnly` release flow, explicit unapproved-details disclosures) and streamlined `/our-story`, `/journal`, `/wishlist`, `/account`, `/contact`, and `/policies/[slug]`.
 
 ### Rollback Instructions
-- To undo `ZV-04` while keeping `8894949` on `feat/zenvya-premium-refinement`:
+- To undo `ZV-05` while keeping `ZV-04` (`12b6f38`) on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard 8894949
+  git reset --hard 12b6f38
   ```
-- Or revert only `ZV-04`:
+- Or revert only `ZV-05`:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to `8894949` on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard 8894949
   ```
 - To undo back to `ZV-03` (`3a07d2d`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -203,3 +208,42 @@
   - `/products/lip-balm` (`1440x900` & `390x844` mobile): `10 g · Single sample size` plain text, `Inside the Formulation.` 4 benefits + disclaimer, and `RITUAL` video (`lip-balm-ritual.mp4?v=2` `206`) with zero horizontal overflow.
   - `/our-story` (`1440x900` & `390x844`), `/journal`, `/journal/a-moment-for-yourself`, `/wishlist`, `/account` (`390x844`), `/contact`, `/policies/privacy`: all verified cleanly with zero app console/network errors and zero horizontal overflow.
   - **Screenshots saved**: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv04-moisturizer-1440x900.png`, `zv04-lipbalm-390x844.png`, and `zv04-account-390x844.png`.
+
+---
+
+## ZV-05 — Mobile and Accessibility Audit & Fixes (`2026-12-30`)
+
+### 1. Defects Found in Baseline (`320x568` & Source Audit)
+- **`320x568` `/shop` search & tap targets**: `.catalog-search input` was squeezed beside Sort (`65.69px × 37.77px`, clipping `"Find your"`), Sort trigger was `36px` (`h-9`), filter tabs were `40px` (`< 44px`), and `#shop-search-input` lacked explicit `id`/`name`.
+- **`320x568` `/products/hair-serum` CTA clipping**: `.purchase-row` crushed `"ADD TO BAG"` to `68.8px` wide (`"DD TO BA"`) between `<Quantity>` and the wishlist button.
+- **`320x568` `/cart` horizontal overflow**: `.cart-layout .bag-line` (`112px` image + padding + non-wrapping stepper/price) overflowed horizontally off-screen, clipping `₹649` (`"₹64"`) and `Remove ×`.
+- **Bag Drawer & Modals (`Dialog` / `Sheet`)**:
+  - `[data-slot="dialog-close"]` and `[data-slot="sheet-close"]` measured `16px × 16px` (`< 44px` touch target) with low-contrast styling over bright stacked Quick View imagery.
+  - Opening `BagDrawer` auto-focused `"Remove The Hair Serum"` (a destructive action) instead of a non-destructive control.
+  - Sonner bottom-center toast overlapped `"CONTINUE EXPLORING"` in `BagDrawer` on short mobile viewports (`568px` height).
+- **Accessibility & Contrast**:
+  - `.hero-motion-control` visible text (`"Pause motion"` / `"Play motion"`) did not match its `aria-label` (`"Pause ambient hero video"` — WCAG 2.5.3 Label-in-Name mismatch).
+  - Orphan `<label id="size-label">` inside `ProductDetailContent` did not pair with a native input; footer newsletter input lacked `autoComplete="email"` / explicit `aria-label`; `--ink-secondary` (`0.72`) and placeholder (`0.5`–`0.52`) opacity needed higher contrast.
+- **Tablet / Small Desktop (`1024x768`)**: Side-by-side desktop hero shifted `The Ubtan` close to `.hero-editorial` under `1080px` width; `.catalog-grid` stayed 3 columns until `960px` instead of `1024px`.
+
+### 2. Fixes Implemented
+- **`components/ui/dialog.tsx` & `components/ui/sheet.tsx`**: Upgraded close controls (`[data-slot="dialog-close"]`, `[data-slot="sheet-close"]`) to `min-h-11 min-w-11` (`44×44px`), high-contrast dark obsidian circular backdrop (`bg-[#140b14]/80`, `border-[#e2b394]/35`), and visible `--gold` focus-visible rings.
+- **`components/zenvya/chrome.tsx`**: Added `onOpenAutoFocus` on `BagDrawer` `SheetContent` to direct initial focus safely to `[data-slot="sheet-close"]`, and increased `.bag-heading` right clearance (`64px`).
+- **`components/zenvya/hero-motion.tsx` & `components/zenvya/product-detail.tsx` & `components/zenvya/footer.tsx` & `components/zenvya/catalog.tsx`**:
+  - Fixed WCAG 2.5.3 `aria-label` strings (`Pause motion — ambient hero video`, `Play motion — ambient hero video`, `Reduced motion — static botanical collection image`, `Static view — ambient video unavailable`).
+  - Changed `#size-label` from orphaned `<label>` to `<span id="size-label">`, added `id="shop-search-input"` + `name="q"` + `min-h-11` on `/shop` controls, and added `name="email"` + `autoComplete="email"` + `aria-label` on newsletter inputs.
+- **`app/globals.css`**:
+  - Boosted `--ink-secondary` to `rgba(250, 242, 245, 0.8)` and input placeholders to `0.64–0.66`.
+  - Stacked hero cleanly above copy at `@media (max-width: 1080px)` (`1024x768` & `768x1024`) and set `.catalog-grid` + `.rituals-grid` to 2 columns at `<= 1024px`.
+  - Stacked `/shop` search/sort cleanly full-width (`>= 44px`) on `<= 640px`, docked `[data-sonner-toaster]` at `top: 64px` on `<= 640px`, shrunk `.bag-line` cart layout to `76px` photo + `minmax(0, 1fr)`, and added `@media (max-width: 375px)` wrapping for `.purchase-row` (`ADD TO BAG` full width) and `.line-bottom` (`320px` cart/drawer price wrapping).
+- **`tests/catalog.test.ts`**: Added ZV-05 regression checks (`12` tests total).
+
+### 3. Verification
+- **Lint**: `pnpm exec eslint components/ui/dialog.tsx components/ui/sheet.tsx components/zenvya/chrome.tsx components/zenvya/hero-motion.tsx components/zenvya/catalog.tsx components/zenvya/footer.tsx components/zenvya/product-detail.tsx tests/catalog.test.ts` -> `0 errors` (5 pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck**: `pnpm run typecheck` (`tsc --noEmit`) -> `0 errors`.
+- **Unit & regression tests**: `pnpm run test:catalog` (`node --experimental-strip-types --test tests/catalog.test.ts`) -> `12/12 passed` (`0 failed`, `0 skipped`, `1358.6ms`).
+- **Production build**: `pnpm run build:next` (`next build`) -> compiled cleanly in `56s`, TypeScript in `18.5s`, `9/9` static pages built.
+- **Before / After Browser Audit (`http://localhost:4010`)**:
+  - Verified fixes live across `320x568` (`/shop`, `/products/hair-serum`, `BagDrawer`, `/cart`), `360x800` (`/` + Quick View modal `Escape` close & `44px` close button), `430x932` (`/`), `390x844` (`Search` modal auto-focus + `MobileMenu` `44px` close buttons), `768x1024` (`/`), `1024x768` (`/`), and initial `1440x900` `/` Tab check (before subagent stopped at step 314 on external API quota `429`; desktop `1440x900` `reduced-motion` was covered by prior `Full-Bleed Hero` run and `tests/catalog.test.ts`).
+  - **Before captures**: `zv05-before-shop-320x568.png`, `zv05-before-pdp-320x568.png`, `zv05-before-cart-320x568.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+  - **After captures**: `zv05-after-shop-320x568.png`, `zv05-after-pdp-320x568.png`, `zv05-after-bagdrawer-320x568.png`, `zv05-after-cart-320x568.png`, `zv05-after-hero-1024x768.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.

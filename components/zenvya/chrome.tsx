@@ -128,7 +128,16 @@ export function BagDrawer() {
       open={store.bagOpen && store.available}
       onOpenChange={store.setBagOpen}
     >
-      <SheetContent className="bag-sheet">
+      <SheetContent
+        className="bag-sheet"
+        onOpenAutoFocus={e => {
+          e.preventDefault();
+          const target = e.currentTarget as HTMLElement | null;
+          target
+            ?.querySelector<HTMLElement>('[data-slot="sheet-close"]')
+            ?.focus();
+        }}
+      >
         <SheetHeader className="bag-heading">
           <SheetTitle>
             Your beauty bag <span className="text-xl">({store.count})</span>

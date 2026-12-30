@@ -238,4 +238,27 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
     );
     assert.ok(contact.includes('Preview form only'));
   });
+
+  test('ZV-05 enforces 44px dialog close targets, bag focus safety, label association, and WCAG Label-in-Name', () => {
+    const dialog = readFileSync(join(repoRoot, 'components/ui/dialog.tsx'), 'utf8');
+    const sheet = readFileSync(join(repoRoot, 'components/ui/sheet.tsx'), 'utf8');
+    assert.ok(dialog.includes('min-h-11 min-w-11'));
+    assert.ok(sheet.includes('min-h-11 min-w-11'));
+
+    const chrome = readFileSync(join(repoRoot, 'components/zenvya/chrome.tsx'), 'utf8');
+    assert.ok(chrome.includes('onOpenAutoFocus'));
+
+    const catalog = readFileSync(join(repoRoot, 'components/zenvya/catalog.tsx'), 'utf8');
+    assert.ok(catalog.includes('id="shop-search-input"'));
+    assert.ok(catalog.includes('min-h-11'));
+
+    const hero = readFileSync(join(repoRoot, 'components/zenvya/hero-motion.tsx'), 'utf8');
+    assert.ok(hero.includes('Pause motion —'));
+    assert.ok(hero.includes('Play motion —'));
+
+    const css = readFileSync(join(repoRoot, 'app/globals.css'), 'utf8');
+    assert.ok(css.includes('@media (max-width: 1080px)'));
+    assert.ok(css.includes('@media (max-width: 375px)'));
+    assert.ok(css.includes('[data-sonner-toaster]'));
+  });
 });

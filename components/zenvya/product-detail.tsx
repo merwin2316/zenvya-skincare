@@ -371,9 +371,9 @@ function ProductDetailContent({
 
             {hasMultipleSizes ? (
               <div className="detail-size-block">
-                <label className="field-label" id="size-label">
+                <span className="field-label" id="size-label">
                   Choose size · Sample options
-                </label>
+                </span>
                 <RadioGroup
                   aria-labelledby="size-label"
                   value={variantId}

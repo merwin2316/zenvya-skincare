@@ -35,7 +35,9 @@ export function Newsletter() {
             </label>
             <input
               id="newsletter-email"
+              name="email"
               type="email"
+              autoComplete="email"
               placeholder="Your email address"
               required
               value={email}
@@ -118,7 +120,10 @@ export function Footer() {
             >
               <input
                 id="footer-newsletter-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                aria-label="Join the preview list"
                 placeholder="you@example.com"
                 required
                 value={email}

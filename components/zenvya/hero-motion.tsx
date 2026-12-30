@@ -127,12 +127,12 @@ export function HeroMediaMotion({
         disabled={!showBackdropVideo}
         aria-label={
           reduced
-            ? 'Reduced motion active: static botanical collection image'
+            ? 'Reduced motion — static botanical collection image'
             : videoError
-              ? 'Static botanical collection image'
+              ? 'Static view — ambient video unavailable'
               : playing
-                ? 'Pause ambient hero video'
-                : 'Play ambient hero video'
+                ? 'Pause motion — ambient hero video'
+                : 'Play motion — ambient hero video'
         }
         onClick={() => setPlaying(prev => !prev)}
       >

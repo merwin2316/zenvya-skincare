@@ -88,10 +88,12 @@ function CatalogView() {
           })}
         </div>
         <div className="catalog-tools">
-          <label className="catalog-search">
-            <Search size={17} />
+          <label className="catalog-search" htmlFor="shop-search-input">
+            <Search size={17} aria-hidden="true" />
             <span className="sr-only">Search products</span>
             <input
+              id="shop-search-input"
+              name="q"
               placeholder="Find your ritual"
               value={query}
               onChange={e => setQuery(e.target.value)}
@@ -100,7 +102,7 @@ function CatalogView() {
           <Select value={sort} onValueChange={setSort}>
             <SelectTrigger
               aria-label="Sort products"
-              className="rounded-full border border-[#ebc6d2]/28 bg-[#221220]/75 px-4 text-[#faf2f5] shadow-none backdrop-blur-md"
+              className="!h-11 min-h-11 rounded-full border border-[#ebc6d2]/28 bg-[#221220]/75 px-4 text-[#faf2f5] shadow-none backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2b394]"
             >
               <SelectValue />
             </SelectTrigger>
