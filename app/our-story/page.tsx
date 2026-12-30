@@ -22,7 +22,7 @@ export default async function Page() {
         </div>
         <div className="story-copy">
           <span className="eyebrow">WELCOME TO OUR WORLD</span>
-          <h1 className="!text-6xl">
+          <h1>
             Where Beauty
             <br />
             Meets <em>Balance.</em>
@@ -40,7 +40,7 @@ export default async function Page() {
           </Link>
         </div>
       </section>
-      <article className="reading-page">
+      <article className="story-essay">
         <span className="eyebrow">OUR PHILOSOPHY</span>
         <h2>Care is personal.</h2>
         <p>

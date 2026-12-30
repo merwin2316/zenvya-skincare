@@ -9,15 +9,20 @@
 - **ZV-01 catalog consistency checkpoint (`4722673`)**: unified `withCatalogPreviews(...)` across `/shop`, collections, global search, PDP related rituals, `/our-story`, and `/sitemap.xml` + added `tests/catalog.test.ts`.
 - **ZV-02 header and hero redesign checkpoint (`cb88dfe`)**: simplified top bar to prioritize `Shop` and `Our Story`, switched to an unboxed split hero layout clear of packaging, and added an accessible `Pause motion` / `Play motion` hero video toggle.
 - **ZV-03 homepage and shop simplification checkpoint (`3a07d2d`)**: simplified homepage section flow, decluttered cards with keyboard/mobile image Quick View triggers, moved Lip Balm 4-benefit block to `/products/lip-balm`, and consolidated `/shop` filters to 3 collection tabs without price slider.
+- **Full-Bleed Edge-to-Edge Hero checkpoint (`8894949`)**: converted `.hero-media-stage` to full-bleed backdrop with soft smoked-plum scrim & 10% dissolve mask, wired `NEXT_PUBLIC_HERO_VIDEO_SRC` + `readyState`/abort handling so `"STATIC VIEW"` does not false-trigger.
 
 ### Rollback Instructions
-- To undo the **Full-Bleed Hero Update** while keeping `ZV-03` (`3a07d2d`) on `feat/zenvya-premium-refinement`:
+- To undo `ZV-04` while keeping `8894949` on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard 3a07d2d
+  git reset --hard 8894949
   ```
-- Or revert only the latest commit:
+- Or revert only `ZV-04`:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to `ZV-03` (`3a07d2d`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard 3a07d2d
   ```
 - To undo back to `ZV-02` (`cb88dfe`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -172,3 +177,29 @@
   - `390x844` mobile: edge-to-edge `390px × 243.75px` hero frame stacked above copy, `PAUSE MOTION` (`44px`) positioned cleanly below `.hero-media-stage`, full-width `EXPLORE COLLECTION →` CTA (`362px × 48px`), zero horizontal overflow, stable through clean desktop→mobile resize.
   - `prefers-reduced-motion: reduce`: `<video>` omitted, zero `.mp4` network requests, static `/images/hero.webp` active, disabled `REDUCED MOTION` state displayed.
   - **Screenshots saved**: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv02-hero-fullbleed-1440x900.png` and `zv02-hero-fullbleed-390x844.png`.
+
+---
+
+## ZV-04 — Product Detail and Secondary Pages (`2026-12-30`)
+
+### 1. Summary of Changes
+- **Product Detail Refinement (`components/zenvya/product-detail.tsx`, `app/globals.css`)**:
+  - Updated variant handling so fixed single-size formulations (`The Lip Balm 10 g`, `The Ubtan 100 g`, `The Hair Oil 100 ml`, `The Moisturizer 50 g`) display plain text (`Size · <label> · Single sample size`) with zero radio selector chrome, while multi-variant formulations (`The Hair Serum`, `The Shampoo`) retain the interactive `<RadioGroup>` selector and price updates.
+  - Refined `previewOnly` purchase hierarchy (e.g., `The Moisturizer`): displays `UPCOMING PREVIEW`, omits quantity stepper and `Preview Buy Now`, shows `Join Next Release` + Wishlist heart, and clearly displays `"Upcoming release preview · Not yet available in the sample bag."`
+  - Added clear `.detail-unapproved-note` disclosure in `.product-buy-box` and concept-profile disclaimers across unapproved accordion entries and `.lip-benefits-section` on `/products/lip-balm`, while preserving galleries, zoom, and all approved ritual videos.
+- **Secondary Page Simplification (`app/our-story/page.tsx`, `app/journal/page.tsx`, `app/journal/[slug]/page.tsx`, `components/zenvya/catalog.tsx`, `app/account/page.tsx`, `app/contact/page.tsx`, `components/zenvya/contact.tsx`, `app/policies/[slug]/page.tsx`, `app/globals.css`)**:
+  - Unified page top offset and typography under `.secondary-page`, removed fixed `!text-6xl` on `/our-story` (scaling `<h1>` fluidly from `40.8px` mobile), added `.story-essay` spacing, aligned `.journal-card` flex columns cleanly, centered `.account-panel` & `.account-actions` (eliminating mobile `ml-6` offset), refined `/wishlist` device-storage count & spacing, streamlined `/contact` & `/policies/[slug]` `.reading-page` actions, and kept every preview/demo notice intact.
+- **Regression Tests (`tests/catalog.test.ts`)**:
+  - Added ZV-04 assertions covering single-size plain text vs multi-size `RadioGroup`, `previewOnly` PDP hierarchy, `.detail-unapproved-note`, and secondary page notices/layout fixes (`11` tests total).
+
+### 2. Verification
+- **Lint**: `pnpm exec eslint components/zenvya/product-detail.tsx components/zenvya/catalog.tsx components/zenvya/contact.tsx app/our-story/page.tsx app/journal/page.tsx "app/journal/[slug]/page.tsx" app/account/page.tsx app/contact/page.tsx "app/policies/[slug]/page.tsx" tests/catalog.test.ts` -> `0 errors` (4 pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck**: `pnpm run typecheck` (`tsc --noEmit`) -> `0 errors`.
+- **Unit & regression tests**: `pnpm run test:catalog` (`node --experimental-strip-types --test tests/catalog.test.ts`) -> `11/11 passed` (`0 failed`, `0 skipped`, `241.7ms`).
+- **Production build**: `pnpm run build:next` (`next build`) -> compiled cleanly in `14.1s`, TypeScript in `8.0s`, `9/9` static pages built.
+- **Live Chrome DevTools verification (`http://localhost:4010/`)**:
+  - `/products/hair-serum`: `30 ml` / `50 ml` RadioGroup (`₹649` -> `₹949`), quantity stepper, `ADD TO BAG`, `PREVIEW BUY NOW`, `RITUAL` video (`hair-serum-ritual.mp4?v=1` `206`/`304`), and unapproved disclosure verified cleanly.
+  - `/products/moisturizer`: `50 g · Single sample size` plain text, no quantity stepper or `Preview Buy Now`, `JOIN NEXT RELEASE`, and upcoming-release notice verified cleanly.
+  - `/products/lip-balm` (`1440x900` & `390x844` mobile): `10 g · Single sample size` plain text, `Inside the Formulation.` 4 benefits + disclaimer, and `RITUAL` video (`lip-balm-ritual.mp4?v=2` `206`) with zero horizontal overflow.
+  - `/our-story` (`1440x900` & `390x844`), `/journal`, `/journal/a-moment-for-yourself`, `/wishlist`, `/account` (`390x844`), `/contact`, `/policies/privacy`: all verified cleanly with zero app console/network errors and zero horizontal overflow.
+  - **Screenshots saved**: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv04-moisturizer-1440x900.png`, `zv04-lipbalm-390x844.png`, and `zv04-account-390x844.png`.

@@ -195,8 +195,8 @@ function ProductDetailContent({
   const ingredientsAndCare = [
     p.ingredients ||
       (lipBalm
-        ? LIP_BALM_EDITORIAL.ingredientsCareText
-        : `The complete ingredient list for this ${p.category.toLowerCase()} is awaiting confirmation. No ingredient or formulation claims are made in this preview.`),
+        ? `${LIP_BALM_EDITORIAL.ingredientsCareText}`
+        : `Pending confirmation: the complete ingredient list and safety guidance for this ${p.category.toLowerCase()} are not yet approved. No ingredient or clinical claims are made in this preview.`),
     p.precautions,
   ]
     .filter(Boolean)
@@ -207,18 +207,21 @@ function ProductDetailContent({
       'Key Benefits',
       p.benefits ||
         (lipBalm
-          ? LIP_BALM_EDITORIAL.keyBenefitsText
-          : 'Verified, product-specific benefits will be added after the final formulation and supporting information are approved.'),
+          ? `Concept preview (pending final approval): ${LIP_BALM_EDITORIAL.keyBenefitsText}`
+          : 'Pending confirmation: verified product benefits will be published once the final formulation and supporting information are approved.'),
     ],
     [
       'How to Use',
       p.directions ||
         (lipBalm
-          ? LIP_BALM_EDITORIAL.howToUseText
-          : `Directions, frequency, and suitable application for the ${p.category.toLowerCase()} will be provided with the final product details.`),
+          ? `Concept guide (pending final approval): ${LIP_BALM_EDITORIAL.howToUseText}`
+          : `Pending confirmation: usage directions, frequency, and care guidance for this ${p.category.toLowerCase()} will be published before launch.`),
     ],
     ['Ingredients & Care', ingredientsAndCare],
   ];
+
+  const hasMultipleSizes = p.variants.length > 1;
+  const hasUnapprovedDetails = !p.ingredients || !p.benefits || !p.directions;
 
   return (
     <main className="wrap product-page page-reveal">
@@ -331,7 +334,10 @@ function ProductDetailContent({
         <div className="product-details">
           <div className="product-buy-box glass-plum-strong">
             <div className="buy-box-head">
-              <span className="eyebrow">ZENVYA · {p.family}</span>
+              <span className="eyebrow">
+                ZENVYA · {p.family}
+                {previewOnly ? ' · UPCOMING PREVIEW' : ''}
+              </span>
             </div>
             <h1>{p.name}</h1>
             {lipBalm && (
@@ -339,7 +345,7 @@ function ProductDetailContent({
             )}
             <div className="detail-price">
               {money(v.pricePaise)}
-              <small>{v.label}</small>
+              {hasMultipleSizes && <small>{v.label}</small>}
             </div>
             <p className="product-summary">
               {lipBalm ? LIP_BALM_EDITORIAL.description : p.description}
@@ -354,45 +360,67 @@ function ProductDetailContent({
               </div>
             )}
 
+            {(p.isSample || hasUnapprovedDetails) && (
+              <p className="detail-unapproved-note" role="note">
+                Sample preview · Final approved prices, sizes, ingredients, and
+                usage details are pending launch confirmation.
+              </p>
+            )}
+
             <div className="buy-box-divider" />
 
-            <label className="field-label" id="size-label">
-              Choose your size · Sample variants
-            </label>
-            <RadioGroup
-              aria-labelledby="size-label"
-              value={variantId}
-              onValueChange={id => {
-                setVariantId(id);
-                setQuantity(1);
-              }}
-              className="flex flex-wrap gap-3"
-            >
-              {p.variants.map(x => (
-                <label
-                  key={x.id}
-                  className={
-                    'variant-radio ' + (v.id === x.id ? 'selected' : '')
-                  }
-                >
-                  <RadioGroupItem value={x.id} id={x.id} className="sr-only" />
-                  {x.label}
+            {hasMultipleSizes ? (
+              <div className="detail-size-block">
+                <label className="field-label" id="size-label">
+                  Choose size · Sample options
                 </label>
-              ))}
-            </RadioGroup>
+                <RadioGroup
+                  aria-labelledby="size-label"
+                  value={variantId}
+                  onValueChange={id => {
+                    setVariantId(id);
+                    setQuantity(1);
+                  }}
+                  className="flex flex-wrap gap-3"
+                >
+                  {p.variants.map(x => (
+                    <label
+                      key={x.id}
+                      className={
+                        'variant-radio ' + (v.id === x.id ? 'selected' : '')
+                      }
+                    >
+                      <RadioGroupItem
+                        value={x.id}
+                        id={x.id}
+                        className="sr-only"
+                      />
+                      {x.label}
+                    </label>
+                  ))}
+                </RadioGroup>
+              </div>
+            ) : (
+              <p className="detail-fixed-size">
+                <span className="detail-fixed-label">Size</span>
+                <span className="detail-fixed-value">
+                  {v.label} · Single sample size
+                </span>
+              </p>
+            )}
 
-            <div className="purchase-row">
-              <Quantity
-                value={quantity}
-                onChange={setQuantity}
-                max={v.demoLimit}
-              />
-              <button
-                type="button"
-                className="btn"
-                onClick={handleAdd}
-              >
-                {previewOnly ? 'Next release' : 'Add to Bag'}
+            <div
+              className={`purchase-row${previewOnly ? ' is-preview-only' : ''}`}
+            >
+              {!previewOnly && (
+                <Quantity
+                  value={quantity}
+                  onChange={setQuantity}
+                  max={v.demoLimit}
+                />
+              )}
+              <button type="button" className="btn" onClick={handleAdd}>
+                {previewOnly ? 'Join Next Release' : 'Add to Bag'}
               </button>
               <button
                 type="button"
@@ -401,9 +429,7 @@ function ProductDetailContent({
                 aria-pressed={saved}
                 onClick={handleWish}
               >
-                <Heart
-                  fill={saved ? 'currentColor' : 'none'}
-                />
+                <Heart fill={saved ? 'currentColor' : 'none'} />
               </button>
             </div>
 
@@ -421,13 +447,11 @@ function ProductDetailContent({
               </button>
             )}
 
-            {process.env.NODE_ENV !== 'production' && (
-              <div className="demo-availability">
-                {previewOnly
-                  ? 'Upcoming release preview · Join the waitlist notice above'
-                  : 'Available in your local bag · Storefront preview'}
-              </div>
-            )}
+            <div className="demo-availability">
+              {previewOnly
+                ? 'Upcoming release preview · Not yet available in the sample bag.'
+                : 'Available in your local preview bag · Non-transactional demo.'}
+            </div>
 
             <Accordion
               type="single"
@@ -453,10 +477,16 @@ function ProductDetailContent({
         >
           <div className="lip-benefits-panel glass-plum-strong">
             <div className="lip-benefits-head">
-              <span className="eyebrow">{LIP_BALM_EDITORIAL.subtitle}</span>
+              <span className="eyebrow">
+                {LIP_BALM_EDITORIAL.subtitle} · CONCEPT PROFILE
+              </span>
               <h2>
                 Inside the <em>Formulation.</em>
               </h2>
+              <p className="lip-benefits-disclaimer">
+                Illustrative concept highlights — verified ingredient claims and
+                approved INCI disclosures will be published prior to launch.
+              </p>
             </div>
             <div className="lip-benefits-grid">
               {LIP_BALM_BENEFITS.map(item => (

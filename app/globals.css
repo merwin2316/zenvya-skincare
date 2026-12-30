@@ -1371,14 +1371,14 @@
 .story-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding-top: 84px;
+  padding-top: 64px;
   border-bottom: 1px solid var(--hairline);
   background: rgba(34, 18, 32, 0.42);
 }
 
 .story-image {
   position: relative;
-  min-height: 560px;
+  min-height: 520px;
 }
 
 .story-image img {
@@ -1389,13 +1389,39 @@
 }
 
 .story-copy {
-  padding: 72px max(50px, calc((100vw - 1360px) / 2)) 72px 72px;
+  padding: 64px max(50px, calc((100vw - 1360px) / 2)) 64px 72px;
   align-self: center;
+}
+
+.story-copy h1 {
+  font-size: clamp(2.55rem, 4.4vw, 3.9rem);
+  line-height: 1.02;
 }
 
 .story-copy p {
   margin: 22px 0 28px;
+  max-width: 48ch;
   line-height: 1.82;
+}
+
+.story-essay {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 68px 28px 80px;
+}
+
+.story-essay h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.35rem);
+  margin: 34px 0 14px;
+}
+
+.story-essay p {
+  margin: 16px 0;
+  line-height: 1.84;
+}
+
+.story-essay .btn {
+  margin-top: 26px;
 }
 
 /* Deep Plum-Obsidian Glass Footer */
@@ -1634,7 +1660,21 @@
   margin-top: 10px;
 }
 
-/* Catalog / Shop */
+.secondary-page {
+  padding: 120px 0 84px;
+}
+
+.secondary-page > .page-intro:first-child {
+  padding-top: 0;
+}
+
+.secondary-page > .empty-state {
+  padding: 48px 20px 24px;
+}
+
+.wishlist-grid {
+  margin-bottom: 24px;
+}
 .page-intro {
   padding: 124px 0 38px;
 }
@@ -2463,7 +2503,7 @@
 .product-buy-box {
   position: sticky;
   top: 104px;
-  padding: 34px 32px;
+  padding: 32px 30px;
   border-radius: 24px;
 }
 
@@ -2473,36 +2513,21 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .buy-box-head .eyebrow {
   margin-bottom: 0;
 }
 
-.buy-box-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline-gold);
-  background: rgba(226, 179, 148, 0.08);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
 .product-details h1 {
-  font-size: clamp(2.6rem, 4vw, 3.6rem);
-  margin: 4px 0 10px;
+  font-size: clamp(2.35rem, 3.6vw, 3.25rem);
+  margin: 2px 0 10px;
 }
 
 .product-subtitle {
-  margin: 0 0 14px;
-  font-size: 0.78rem;
+  margin: 0 0 12px;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2510,28 +2535,63 @@
 }
 
 .detail-price {
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   font-weight: 600;
   color: var(--foreground);
 }
 
 .detail-price small {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 400;
   color: var(--ink-secondary);
   margin-left: 12px;
 }
 
 .product-summary {
-  margin: 16px 0 18px;
+  margin: 14px 0 16px;
   font-size: 0.95rem;
   line-height: 1.72;
 }
 
+.detail-unapproved-note {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--gold-light);
+  border-left: 2px solid rgba(226, 179, 148, 0.55);
+  padding: 2px 0 2px 12px;
+}
+
 .buy-box-divider {
   height: 1px;
-  margin: 20px 0 18px;
+  margin: 18px 0;
   background: var(--hairline);
+}
+
+.detail-fixed-size {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+}
+
+.detail-fixed-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.detail-fixed-value {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.detail-size-block {
+  margin-bottom: 4px;
 }
 
 .field-label {
@@ -2648,6 +2708,12 @@
   margin-bottom: 28px;
 }
 
+.lip-benefits-disclaimer {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--gold-light);
+}
+
 .lip-benefits-head h2 {
   font-size: clamp(2.1rem, 3.4vw, 3rem);
   line-height: 1.05;
@@ -2676,14 +2742,14 @@
 }
 
 .formulation {
-  padding: 64px 20px;
+  padding: 48px 0 0;
   text-align: center;
   max-width: 780px;
-  margin: 40px auto;
+  margin: 28px auto 0;
 }
 
 .formulation-card {
-  padding: 40px 32px;
+  padding: 36px 32px;
   border-radius: 24px;
   border: 1px solid var(--hairline);
   background: rgba(255, 238, 246, 0.06);
@@ -2815,9 +2881,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  align-items: stretch;
 }
 
 .journal-card {
+  display: flex;
+  flex-direction: column;
   border-radius: 20px;
   border: 1px solid var(--hairline);
   background: rgba(255, 238, 246, 0.06);
@@ -2829,10 +2898,11 @@
   font-size: 0.65rem;
 }
 
+.journal-card h2,
 .journal-card h3 {
-  font-size: 1.85rem;
-  line-height: 1.15;
-  margin-bottom: 16px;
+  font-size: 1.75rem;
+  line-height: 1.16;
+  margin-bottom: 14px;
 }
 
 .journal-card p {
@@ -2840,69 +2910,116 @@
   margin-bottom: 22px;
 }
 
+.journal-card .text-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
 .reading-page {
-  max-width: 800px;
+  max-width: 740px;
   margin: 0 auto;
-  padding: 132px 28px 96px;
+  padding: 120px 28px 88px;
 }
 
 .reading-page h1 {
-  font-size: clamp(2.8rem, 4.4vw, 3.8rem);
-  margin-bottom: 26px;
+  font-size: clamp(2.5rem, 4.2vw, 3.6rem);
+  margin-bottom: 22px;
 }
 
 .reading-page p {
   margin: 18px 0;
-  line-height: 1.88;
+  line-height: 1.84;
 }
 
 .reading-page h2 {
-  font-size: 2.1rem;
-  margin-top: 38px;
+  font-size: 2rem;
+  margin-top: 34px;
 }
 
 .reading-page .btn {
   margin-top: 24px;
 }
 
+.reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin-top: 30px;
+}
+
 .draft-note {
   border-left: 2px solid var(--gold);
   border-radius: 0 12px 12px 0;
-  padding: 15px 20px;
+  padding: 14px 18px;
   background: rgba(255, 238, 246, 0.06);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
+  line-height: 1.62;
+  color: var(--gold-light);
 }
 
-.account-empty {
-  max-width: 640px;
-  margin: auto;
-  padding: 136px 28px 82px;
+.account-panel {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 50px) clamp(24px, 4vw, 44px);
+  border-radius: 24px;
   text-align: center;
 }
 
-.account-empty > svg {
+.account-panel > svg {
+  margin: 0 auto 18px;
+  color: var(--gold);
+}
+
+.account-panel h1 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  margin-bottom: 16px;
+}
+
+.account-panel h1 em {
+  color: var(--gold);
+}
+
+.account-lead {
   margin: 0 auto 22px;
-  color: var(--gold);
+  max-width: 44ch;
 }
 
-.account-empty h1 {
-  font-size: clamp(2.8rem, 4.4vw, 3.8rem);
+.account-panel .draft-note {
+  text-align: left;
+  margin-bottom: 26px;
 }
 
-.account-empty h1 em {
-  color: var(--gold);
-}
-
-.account-empty p {
-  margin: 20px 0 26px;
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 24px;
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 54px;
+  gap: clamp(28px, 4.5vw, 56px);
   align-items: start;
-  padding-top: 36px;
+}
+
+.contact-intro p + p {
+  margin-top: 16px;
+}
+
+.contact-intro > p {
+  max-width: 44ch;
+}
+
+.contact-intro h1 {
+  font-size: clamp(2.5rem, 4.2vw, 3.7rem);
+  margin-bottom: 20px;
+}
+
+.contact-intro h1 em {
+  color: var(--gold);
 }
 
 .contact-form {
@@ -2910,9 +3027,6 @@
   gap: 16px;
   padding: 32px;
   border-radius: 24px;
-  border: 1px solid var(--hairline);
-  background: rgba(255, 238, 246, 0.06);
-  backdrop-filter: blur(22px);
 }
 
 .contact-form input,
@@ -2942,6 +3056,12 @@
 .contact-form textarea {
   resize: vertical;
   min-height: 130px;
+}
+
+.contact-form-status {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--gold-light);
 }
 
 .page-reveal {
@@ -3111,12 +3231,16 @@
     grid-template-columns: 1fr;
   }
 
+  .story-section {
+    padding-top: 56px;
+  }
+
   .story-image {
-    min-height: 380px;
+    min-height: 360px;
   }
 
   .story-copy {
-    padding: 36px 28px;
+    padding: 32px 24px;
   }
 
   .product-layout {
@@ -3207,6 +3331,22 @@
     align-items: center;
     min-height: 44px;
     padding-inline: 2px;
+  }
+
+  .secondary-page {
+    padding: 96px 0 64px;
+  }
+
+  .reading-page {
+    padding: 96px 16px 64px;
+  }
+
+  .story-essay {
+    padding: 48px 16px 56px;
+  }
+
+  .contact-form {
+    padding: 24px 18px;
   }
 
   .product-page {

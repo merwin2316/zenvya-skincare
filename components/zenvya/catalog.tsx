@@ -163,27 +163,37 @@ export function Wishlist() {
   );
 
   return (
-    <main className="wrap page-reveal">
+    <main className="wrap secondary-page page-reveal">
       <div className="page-intro">
         <span className="eyebrow">SAVED JUST FOR YOU</span>
         <h1>
           Your little <em>wishlist.</em>
         </h1>
         <p>
-          A place for the rituals you want to come back to. Saved on this
-          device.
+          A place for the rituals you want to come back to. Saved in browser
+          storage on this device for preview.
         </p>
       </div>
       {list.length ? (
-        <div className="product-grid mb-24">
-          {list.map(p => (
-            <ProductCard
-              product={p}
-              key={p.id}
-              previewOnly={!storeIds.has(p.id)}
-            />
-          ))}
-        </div>
+        <>
+          <div className="catalog-count">
+            {list.length} saved {list.length === 1 ? 'ritual' : 'rituals'} ·
+            Local preview list
+          </div>
+          <div className="product-grid wishlist-grid">
+            {list.map(p => (
+              <ProductCard
+                product={p}
+                key={p.id}
+                previewOnly={!storeIds.has(p.id)}
+              />
+            ))}
+          </div>
+          <p className="sample-note">
+            Saved items use local browser storage only. Pricing and packaging
+            remain provisional until launch.
+          </p>
+        </>
       ) : (
         <EmptyState
           title="Something to look forward to."

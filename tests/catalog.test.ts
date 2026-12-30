@@ -198,4 +198,44 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
     assert.ok(!catalog.includes('ui/slider'));
     assert.ok(!catalog.includes('filter-panel'));
   });
+
+  test('ZV-04 handles single-size text vs multi-size selector, previewOnly hierarchy, and secondary pages', () => {
+    const detail = readFileSync(
+      join(repoRoot, 'components/zenvya/product-detail.tsx'),
+      'utf8',
+    );
+    assert.ok(detail.includes('hasMultipleSizes = p.variants.length > 1'));
+    assert.ok(detail.includes('detail-fixed-size'));
+    assert.ok(detail.includes('detail-unapproved-note'));
+    assert.ok(detail.includes("previewOnly ? 'Join Next Release' : 'Add to Bag'"));
+    assert.ok(detail.includes('{!previewOnly && ('));
+
+    const story = readFileSync(
+      join(repoRoot, 'app/our-story/page.tsx'),
+      'utf8',
+    );
+    assert.ok(!story.includes('!text-6xl'));
+    assert.ok(story.includes('Clarity before claims.'));
+
+    const account = readFileSync(
+      join(repoRoot, 'app/account/page.tsx'),
+      'utf8',
+    );
+    assert.ok(!account.includes('ml-6'));
+    assert.ok(account.includes('account-actions'));
+    assert.ok(account.includes('Prototype preview'));
+
+    const journal = readFileSync(
+      join(repoRoot, 'app/journal/page.tsx'),
+      'utf8',
+    );
+    assert.ok(journal.includes('page-intro'));
+    assert.ok(journal.includes('Editorial preview notes'));
+
+    const contact = readFileSync(
+      join(repoRoot, 'components/zenvya/contact.tsx'),
+      'utf8',
+    );
+    assert.ok(contact.includes('Preview form only'));
+  });
 });
