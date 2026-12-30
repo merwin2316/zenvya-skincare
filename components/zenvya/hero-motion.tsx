@@ -71,31 +71,34 @@ export function HeroMediaMotion({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
-  const ownScale = useTransform(scrollYProgress, [0, 1], [1.05, 1]);
-  const ownY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
+  const ownScale = useTransform(scrollYProgress, [0, 1], [1.02, 1]);
+  const ownY = useTransform(scrollYProgress, [0, 1], ['0%', '3%']);
 
   const resolvedVideoSrc =
     videoSrc?.trim() || process.env.NEXT_PUBLIC_HERO_VIDEO_SRC || '';
   const showBackdropVideo = !!resolvedVideoSrc && !reduced && !videoError;
+  const mediaStyle = reduced
+    ? undefined
+    : {
+        scale: externalScale ?? ownScale,
+        y: externalY ?? ownY,
+        transformOrigin: 'center top',
+      };
 
   return (
     <div ref={containerRef} className="hero-backdrop" aria-hidden="true">
       <motion.img
-        className="hero-photo"
+        className="hero-photo object-[68%_center]"
         src={src}
         alt={alt}
         width={1920}
         height={1080}
         fetchPriority="high"
-        style={
-          reduced
-            ? undefined
-            : {scale: externalScale ?? ownScale, y: externalY ?? ownY}
-        }
+        style={mediaStyle}
       />
       {showBackdropVideo && (
         <motion.video
-          className={`hero-video${videoReady ? ' is-ready' : ''}`}
+          className={`hero-video object-[68%_center]${videoReady ? ' is-ready' : ''}`}
           src={resolvedVideoSrc}
           poster={src}
           muted
@@ -104,11 +107,7 @@ export function HeroMediaMotion({
           autoPlay
           preload="metadata"
           aria-hidden="true"
-          style={
-            reduced
-              ? undefined
-              : {scale: externalScale ?? ownScale, y: externalY ?? ownY}
-          }
+          style={mediaStyle}
           onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}
@@ -139,8 +138,8 @@ export function HeroShowcase({
     target: heroRef,
     offset: ['start start', 'end end'],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.05, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.02, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '3%']);
 
   useMotionValueEvent(scrollYProgress, 'change', latest => {
     const nextScrolled = latest > 0.03;
@@ -184,7 +183,7 @@ export function HeroShowcase({
         />
 
         <div className="wrap hero-content">
-          <div className={`hero-card${hasScrolled ? ' is-scrolled-stage' : ''}`}>
+          <div className={`hero-card hero-copy-card${hasScrolled ? ' is-scrolled-stage' : ''}`}>
             <span className="eyebrow hero-stagger hero-stagger-1">
               SMALL-BATCH INDIAN APOTHECARY
             </span>

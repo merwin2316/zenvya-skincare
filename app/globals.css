@@ -662,6 +662,8 @@
 /* Full-Bleed Sunlit Hero Banner with Floating Frosted Card */
 .hero {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   min-height: clamp(860px, 145vh, 1320px);
   display: block;
   background-color: #dfd0c0;
@@ -673,11 +675,13 @@
   position: sticky;
   top: 0;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: clamp(640px, 100svh, 920px);
   display: flex;
   align-items: flex-end;
-  padding: 104px 0 clamp(32px, 5vh, 64px);
-  overflow: hidden;
+  padding: 96px 0 clamp(12px, 1.8vh, 18px);
+  overflow-x: clip;
 }
 
 .hero-backdrop {
@@ -694,7 +698,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: 68% center;
   filter: none;
 }
 
@@ -733,30 +737,42 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
   align-items: end;
-  gap: 28px;
+  gap: 24px;
 }
 
-.hero-card {
-  padding: clamp(30px, 4.2vw, 52px);
+.hero-card,
+.hero-copy-card {
+  width: min(35rem, 39vw);
+  max-width: calc(100% - 2rem);
+  padding: clamp(22px, 2.8vw, 36px);
   border-radius: 26px;
-  background: rgba(248, 240, 236, 0.62);
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.64);
+  background: linear-gradient(
+    130deg,
+    rgba(248, 240, 236, 0.8) 0%,
+    rgba(248, 240, 236, 0.64) 100%
+  );
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.66);
   box-shadow:
     0 18px 42px rgba(46, 28, 36, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.78);
   transition:
-    background-color 0.28s ease,
+    background 0.28s ease,
     border-color 0.28s ease,
     box-shadow 0.28s ease;
 }
 
-.hero-card.is-scrolled-stage {
-  background: rgba(248, 240, 236, 0.78);
-  border-color: rgba(255, 255, 255, 0.82);
+.hero-card.is-scrolled-stage,
+.hero-copy-card.is-scrolled-stage {
+  background: linear-gradient(
+    130deg,
+    rgba(248, 240, 236, 0.88) 0%,
+    rgba(248, 240, 236, 0.76) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.84);
   box-shadow:
     0 22px 48px rgba(30, 16, 28, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.88);
@@ -764,14 +780,15 @@
 
 .hero-card .eyebrow {
   color: #61342b;
+  margin-bottom: 10px;
 }
 
 .hero-card h1 {
-  font-size: clamp(3.8rem, 6.4vw, 6rem);
+  font-size: clamp(2.85rem, 4.4vw, 4.35rem);
   line-height: 0.96;
   letter-spacing: -0.025em;
   color: var(--plum-ink);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .hero-card h1 em {
@@ -779,21 +796,22 @@
 }
 
 .hero-card p {
-  max-width: 440px;
-  font-size: 1rem;
-  line-height: 1.72;
+  max-width: 400px;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: #362033;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .hero-card .btn {
+  padding: 13px 22px;
   border-color: rgba(255, 255, 255, 0.65);
   background: linear-gradient(135deg, #e2b394 0%, #d6a98a 100%);
   color: var(--plum-ink);
@@ -803,6 +821,7 @@
 }
 
 .hero-card .btn-frosted-pill {
+  padding: 13px 20px;
   background: rgba(246, 236, 232, 0.84);
   border-color: rgba(255, 255, 255, 0.78);
   color: var(--plum-ink);
@@ -819,38 +838,52 @@
 }
 
 .hero-footnote {
-  margin-top: 28px;
-  padding-top: 16px;
+  margin-top: 18px;
+  padding-top: 12px;
   border-top: 1px solid rgba(30, 16, 28, 0.14);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(30, 16, 28, 0.72);
 }
 
 .hero-showcase-dock {
+  position: relative;
+  z-index: 4;
   justify-self: end;
   align-self: end;
-  width: min(100%, 510px);
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-end;
+  gap: 0.32rem;
+  width: 100%;
+  max-width: min(31.5rem, calc(100% - 2rem));
+  margin-left: auto;
+  min-width: 0;
+}
+
+.hero-caption-pill,
+.hero-indicator-tabs {
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hero-caption-pill {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 8px 16px 8px 8px;
+  gap: 10px;
+  width: fit-content;
+  min-width: min(19.5rem, 100%);
+  align-self: flex-end;
+  min-height: 46px;
+  padding: 4px 14px 4px 5px;
   border-radius: 999px;
-  background: rgba(248, 240, 236, 0.84);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(248, 240, 236, 0.9);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   color: var(--plum-ink);
-  box-shadow: 0 14px 32px rgba(26, 15, 26, 0.16);
+  box-shadow: 0 14px 32px rgba(26, 15, 26, 0.18);
   transition:
     transform 0.22s ease,
     border-color 0.22s ease,
@@ -865,12 +898,12 @@
 }
 
 .hero-caption-thumb {
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid rgba(30, 16, 28, 0.12);
+  border: 1px solid rgba(30, 16, 28, 0.14);
 }
 
 .hero-caption-copy {
@@ -884,7 +917,7 @@
 .hero-caption-meta {
   font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #61342b;
   white-space: nowrap;
@@ -894,7 +927,7 @@
 
 .hero-caption-title {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 500;
   line-height: 1.1;
   color: var(--plum-ink);
@@ -910,31 +943,35 @@
 }
 
 .hero-indicator-tabs {
-  display: flex;
-  align-items: stretch;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
   width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(24, 12, 22, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 179, 148, 0.28);
+  box-shadow: 0 12px 28px rgba(14, 6, 16, 0.34);
 }
 
 .hero-indicator-tab {
   position: relative;
-  flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 8px 10px;
+  padding: 6px 6px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(30, 16, 28, 0.52);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: rgba(250, 242, 245, 0.84);
+  border: 1px solid rgba(235, 198, 210, 0.22);
+  background: rgba(34, 18, 32, 0.72);
+  color: #faf2f5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 0.62rem;
+  gap: 4px;
+  font-size: 0.58rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
@@ -3403,6 +3440,16 @@
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1440px) {
+  .header-center-nav {
+    gap: 18px;
+  }
+
+  .desktop-nav {
+    gap: 16px;
+  }
+}
+
 @media (max-width: 1120px) {
   .wrap {
     width: calc(100% - 48px);
@@ -3464,18 +3511,41 @@
     height: 100svh;
     min-height: 600px;
     max-height: 860px;
-    padding: 96px 0 28px;
+    padding: 96px 0 24px;
+  }
+
+  .hero-photo,
+  .hero-video {
+    object-position: center center;
   }
 
   .hero-content {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .hero-card,
+  .hero-copy-card {
+    width: 100%;
+    max-width: none;
   }
 
   .hero-showcase-dock {
+    align-items: stretch;
     justify-self: stretch;
     width: 100%;
-    max-width: 560px;
+    max-width: 100%;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .hero-caption-pill {
+    width: 100%;
+  }
+
+  .hero-indicator-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 22px;
   }
 
   .science-split {
@@ -3656,12 +3726,6 @@
   .hero-showcase-dock {
     max-width: 100%;
     gap: 8px;
-  }
-
-  .hero-indicator-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
   }
 
   .hero-actions .btn,

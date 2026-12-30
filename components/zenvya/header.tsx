@@ -84,7 +84,7 @@ export function Header() {
             </nav>
 
             <Link
-              className="header-brand-wordmark"
+              className="header-brand-wordmark shrink-0"
               href="/"
               aria-label="ZENVYA home"
             >
