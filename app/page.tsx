@@ -7,7 +7,7 @@ import {Reveal} from '@/components/zenvya/reveal';
 export default function Home() {
   return (
     <main>
-      <HeroShowcase isDev={process.env.NODE_ENV !== 'production'} />
+      <HeroShowcase />
 
       <Reveal>
         <DailyBotanicalRituals />

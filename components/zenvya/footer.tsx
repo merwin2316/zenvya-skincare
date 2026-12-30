@@ -78,6 +78,7 @@ export function Footer() {
           <div className="footer-column">
             <h3>SHOP</h3>
             <Link href="/shop">All Formulations</Link>
+            <Link href="/#rituals">Daily Rituals</Link>
             <Link href="/products/lip-balm">Tinted Lip Balm</Link>
             <Link href="/shop?collection=Haircare">Haircare</Link>
             <Link href="/shop?collection=Skincare">Skincare</Link>
@@ -86,6 +87,7 @@ export function Footer() {
           <div className="footer-column">
             <h3>HOUSE</h3>
             <Link href="/our-story">Our Story</Link>
+            <Link href="/#botanicals">Botanical Dossier</Link>
             <Link href="/journal">The Journal</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/account">Account</Link>

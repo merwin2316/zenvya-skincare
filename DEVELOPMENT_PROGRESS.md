@@ -6,14 +6,20 @@
 - **Feature branch**: `feat/zenvya-premium-refinement`
 - **ZV-00 baseline checkpoint (`c2006ac`)**: snapshots carried-over working-tree hero/header edits (`app/globals.css`, `app/page.tsx`, `components/zenvya/header.tsx`, `components/zenvya/hero-motion.tsx`) onto `feat/zenvya-premium-refinement` while leaving `main` at `0a85240` (untracked `public/images/heroold.webp` left untouched).
 
+- **ZV-01 catalog consistency checkpoint (`4722673`)**: unified `withCatalogPreviews(...)` across `/shop`, collections, global search, PDP related rituals, `/our-story`, and `/sitemap.xml` + added `tests/catalog.test.ts`.
+
 ### Rollback Instructions
-- To undo `ZV-01` while keeping the `ZV-00` baseline on `feat/zenvya-premium-refinement`:
+- To undo `ZV-02` while keeping `ZV-01` (`4722673`) on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard c2006ac
+  git reset --hard 4722673
   ```
-- Or revert only `ZV-01`:
+- Or revert only `ZV-02`:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to the `ZV-00` baseline (`c2006ac`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard c2006ac
   ```
 - To return to base `main` (`0a85240`):
   ```powershell
@@ -78,3 +84,30 @@
   - Header search dialog: shows 6 default items; searching `"moisturizer"` filters to `The Moisturizer` (`Barrier Cream · ₹549` -> `/products/moisturizer`).
   - `/our-story`: `"We are beginning with hair serum, shampoo, hair oil, lip balm, ubtan, and moisturizer."`
   - `/products/moisturizer`: HTTP 200, renders `The Moisturizer` (`50 g`, `₹549`).
+
+---
+
+## ZV-02 — Header and Hero Redesign (`2026-12-30`)
+
+### 1. Summary of Changes
+- **Header (`components/zenvya/header.tsx`, `app/globals.css`)**:
+  - Updated desktop navigation to prioritize `Shop` (`/shop`) and `Our Story` (`/our-story`) alongside brand logo, `Search`, `Wishlist`, and `Shopping Bag`.
+  - Moved secondary desktop links (`The Rituals` `/#rituals`, `Botanicals` `/#botanicals`, `The Journal` `/journal`) into the mobile navigation drawer and `components/zenvya/footer.tsx` so all routes remain accessible without header crowding.
+  - Restyled `.site-header` in a cohesive translucent smoked-plum obsidian glass bar (`rgba(24, 13, 24, 0.86)`, scrolled `rgba(18, 9, 18, 0.96)`) matching `--background: #1a0f1a` and maintaining a fixed `64px` desktop / `56px` mobile height across scroll states.
+- **Hero (`components/zenvya/hero-motion.tsx`, `app/page.tsx`, `app/globals.css`)**:
+  - Refactored the hero into an unboxed split layout pairing left smoked-plum editorial copy (`SMALL-BATCH INDIAN APOTHECARY`, `Where Beauty Meets Balance.`, supporting sentence `Thoughtful skincare and haircare rituals rooted in Indian botanicals.`, and single primary `Explore Collection →` CTA linking to `/shop`) with a right framed `16:10` showcase holding `public/images/hero.webp` and `/media/hero-botanical-ritual.mp4?v=2`.
+  - Removed the translucent hero copy card panel, floating hero product card, `01–04` product selector pills, hero baseline trust dock, and secondary philosophy CTA from the hero.
+  - Added an accessible Pause/Play motion toggle button (`Pause motion` / `Play motion` / `Reduced motion` under `prefers-reduced-motion: reduce`), placed top-right over foliage on desktop/tablet and cleanly below `.hero-media-stage` on mobile (`<= 640px`) so product bottles, jars, and ZENVYA logos are never covered on any viewport or video frame.
+- **Regression tests (`tests/catalog.test.ts`)**:
+  - Removed the stale `hero-motion.tsx` expectation from the catalog consumer assertion and added a ZV-02 check verifying prioritized header links and removal of hero card/pill/philosophy clutter.
+
+### 2. Verification
+- **Lint**: `pnpm exec eslint components/zenvya/header.tsx components/zenvya/footer.tsx components/zenvya/hero-motion.tsx app/page.tsx tests/catalog.test.ts` -> `0 errors` (3 pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck**: `pnpm run typecheck` (`tsc --noEmit`) -> `0 errors`.
+- **Unit & regression tests**: `pnpm run test:catalog` (`node --experimental-strip-types --test tests/catalog.test.ts`) -> `9/9 passed` (`0 failed`, `0 skipped`, `288.1ms`).
+- **Production build**: `pnpm run build:next` (`next build`) -> compiled cleanly in `19.5s`, TypeScript in `8.6s`, `9/9` static pages built.
+- **Live browser verification (`http://localhost:4010/`)**:
+  - `1440x900` & `1280x800`: zero horizontal overflow, fixed `64.8px` header height before and after scroll, clean above-the-fold split framing with unobstructed product bottles/logos, interactive `Pause motion` / `Play motion` video control.
+  - `390x844` mobile: `0px` horizontal overflow, media stage stacked cleanly above copy, `PAUSE MOTION` (`44px`) positioned cleanly below `.hero-media-stage`, primary CTA `48px` tall, header controls `44x44px`, and all secondary links verified inside the mobile drawer.
+  - `prefers-reduced-motion: reduce`: `<video>` omitted, zero `.mp4` network requests, static `/images/hero.webp` active, disabled `REDUCED MOTION` state displayed.
+  - Verified screenshots: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv02-hero-1440x900.png` and `zv02-hero-390x844.png`.

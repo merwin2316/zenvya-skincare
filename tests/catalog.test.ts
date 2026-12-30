@@ -117,7 +117,6 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
       'components/zenvya/header.tsx',
       'components/zenvya/product-detail.tsx',
       'components/zenvya/product-card.tsx',
-      'components/zenvya/hero-motion.tsx',
       'app/our-story/page.tsx',
       'app/products/[slug]/page.tsx',
       'app/sitemap.ts',
@@ -135,5 +134,23 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
       ourStory.includes('formatCatalogProductList'),
       'app/our-story/page.tsx must format collection copy dynamically from formatCatalogProductList',
     );
+  });
+
+  test('ZV-02 header prioritizes Shop and Our Story and hero omits clutter', () => {
+    const header = readFileSync(join(repoRoot, 'components/zenvya/header.tsx'), 'utf8');
+    assert.ok(header.includes("['Shop', '/shop']"));
+    assert.ok(header.includes("['Our Story', '/our-story']"));
+
+    const hero = readFileSync(join(repoRoot, 'components/zenvya/hero-motion.tsx'), 'utf8');
+    assert.ok(hero.includes('Where Beauty'));
+    assert.ok(hero.includes('Balance.'));
+    assert.ok(hero.includes('Explore Collection'));
+    assert.ok(hero.includes('Pause motion'));
+    assert.ok(hero.includes('Play motion'));
+    assert.ok(hero.includes('useSafeReducedMotion'));
+    assert.ok(!hero.includes('hero-copy-card'));
+    assert.ok(!hero.includes('hero-caption-pill'));
+    assert.ok(!hero.includes('hero-product-rail'));
+    assert.ok(!hero.includes('Our Philosophy'));
   });
 });

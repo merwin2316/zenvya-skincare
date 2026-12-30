@@ -12,18 +12,16 @@ import {matchesProductQuery,withCatalogPreviews} from './product-slugs';
 import {money} from '@/lib/zenvya/catalog';
 
 const primaryNavLinks = [
-  ['Rituals', '/#rituals'],
-  ['Botanicals', '/#botanicals'],
+  ['Shop', '/shop'],
   ['Our Story', '/our-story'],
-  ['The Journal', '/journal'],
 ] as const;
 
 const mobileLinks = [
+  ['Shop All', '/shop'],
+  ['Our Story', '/our-story'],
   ['The Rituals', '/#rituals'],
   ['Botanicals', '/#botanicals'],
-  ['Shop All', '/shop'],
   ['Tinted Lip Balm', '/products/lip-balm'],
-  ['Our Story', '/our-story'],
   ['The Journal', '/journal'],
   ['Contact', '/contact'],
 ] as const;
