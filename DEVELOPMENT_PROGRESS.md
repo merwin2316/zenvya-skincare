@@ -11,15 +11,20 @@
 - **ZV-03 homepage and shop simplification checkpoint (`3a07d2d`)**: simplified homepage section flow, decluttered cards with keyboard/mobile image Quick View triggers, moved Lip Balm 4-benefit block to `/products/lip-balm`, and consolidated `/shop` filters to 3 collection tabs without price slider.
 - **Full-Bleed Edge-to-Edge Hero checkpoint (`8894949`)**: converted `.hero-media-stage` to full-bleed backdrop with soft smoked-plum scrim & 10% dissolve mask, wired `NEXT_PUBLIC_HERO_VIDEO_SRC` + `readyState`/abort handling so `"STATIC VIEW"` does not false-trigger.
 - **ZV-04 product detail and secondary pages checkpoint (`12b6f38`)**: refined PDP size hierarchy (plain text for single-size vs `RadioGroup` for multi-variant, `previewOnly` release flow, explicit unapproved-details disclosures) and streamlined `/our-story`, `/journal`, `/wishlist`, `/account`, `/contact`, and `/policies/[slug]`.
+- **ZV-05 mobile and accessibility checkpoint (`c45aa03`)**: fixed `320px` and `1024px` layout overflows, enforced `>=44px` close/action targets, prevented destructive Bag Drawer initial focus, and fixed WCAG 2.5.3 Label-in-Name hero control labels.
 
 ### Rollback Instructions
-- To undo `ZV-05` while keeping `ZV-04` (`12b6f38`) on `feat/zenvya-premium-refinement`:
+- To undo `ZV-06` while keeping `ZV-05` (`c45aa03`) on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard 12b6f38
+  git reset --hard c45aa03
   ```
-- Or revert only `ZV-05`:
+- Or revert only `ZV-06`:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to `ZV-04` (`12b6f38`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard 12b6f38
   ```
 - To undo back to `8894949` on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -247,3 +252,49 @@
   - Verified fixes live across `320x568` (`/shop`, `/products/hair-serum`, `BagDrawer`, `/cart`), `360x800` (`/` + Quick View modal `Escape` close & `44px` close button), `430x932` (`/`), `390x844` (`Search` modal auto-focus + `MobileMenu` `44px` close buttons), `768x1024` (`/`), `1024x768` (`/`), and initial `1440x900` `/` Tab check (before subagent stopped at step 314 on external API quota `429`; desktop `1440x900` `reduced-motion` was covered by prior `Full-Bleed Hero` run and `tests/catalog.test.ts`).
   - **Before captures**: `zv05-before-shop-320x568.png`, `zv05-before-pdp-320x568.png`, `zv05-before-cart-320x568.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
   - **After captures**: `zv05-after-shop-320x568.png`, `zv05-after-pdp-320x568.png`, `zv05-after-bagdrawer-320x568.png`, `zv05-after-cart-320x568.png`, `zv05-after-hero-1024x768.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
+---
+
+## ZV-06 — Performance, Code Cleanup, and Final Verification (`2026-12-30`)
+
+### 1. Measured Build, Media, Font, and Runtime Overhead
+- **Next.js 16.3.4 (Turbopack) Production Build (`pnpm run build:next`)**:
+  - Compiled cleanly in `36.0s`, TypeScript check in `29.0s`, `9/9` static optimization entries in `781ms`.
+  - Routes (`19` total): `2` Static (`/robots.txt`, `/sitemap.xml`) and `17` Dynamic (`/`, `/_not-found`, `/account`, `/admin`, `/api/admin/[...path]`, `/api/catalog`, `/cart`, `/checkout`, `/contact`, `/images/uploads/[fileName]`, `/journal`, `/journal/[slug]`, `/our-story`, `/policies/[slug]`, `/products/[slug]`, `/shop`, `/wishlist`) due to `export const dynamic = 'force-dynamic'` in `app/layout.tsx`.
+  - JS bundles (`.next/static/chunks/*.js`): `22` files totaling `998,473 B` (`975.07 KB` raw uncompressed).
+  - CSS bundles (`.next/static/`): `3` files totaling `197,256 B` (`192.63 KB`: `188,503 B` + `7,686 B` + `1,067 B`), down `-1,946 B` from `199,202 B` baseline.
+  - Bundled fonts (`.next/static/media/*.ttf`): `2` files totaling `338,516 B` (`330.58 KB`: `cormorant-s.p.01lfw5l_l512r.ttf` = `290,236 B`, `dm_sans-s.p.1ak_r0qwk4efr.ttf` = `48,280 B`).
+- **Image Assets (`public/images/`, approved files preserved untouched)**:
+  - `hero.webp`: `7,021,949 B` (`~6.70 MB`; untracked `heroold.webp` = `6,388,530 B` left untouched).
+  - Product imagery: `hair-oil.webp` (`5,147,615 B`), `lip-balm.webp` (`5,019,578 B`), `moisturizer.webp` (`4,885,884 B`), `hair-serum.webp` (`4,839,706 B`), `shampoo.webp` (`4,816,454 B`), `ubtan.webp` (`4,815,713 B`).
+  - Brand/Editorial: `zenvya-logo-transparent.webp` (`338,072 B`), `editorial.webp` (`164,428 B`), `zenvya-logo.jpg` (`88,548 B`).
+- **Video Assets (`public/media/*.mp4`, `ffprobe`, approved H.264 `yuv420p` muted clips preserved untouched)**:
+  - `hero-botanical-ritual.mp4`: `5,562,089 B` (`1920x1080`, `24fps`, `8.00s`)
+  - `shampoo-ritual.mp4`: `5,213,014 B` (`1920x1080`, `24fps`, `8.00s`)
+  - `ubtan-ritual.mp4`: `3,923,516 B` (`1280x720`, `24fps`, `10.03s`)
+  - `hair-oil-ritual.mp4`: `3,744,128 B` (`1920x1080`, `24fps`, `8.00s`)
+  - `lip-balm-ritual.mp4`: `3,687,214 B` (`1280x720`, `24fps`, `10.03s`)
+  - `hair-serum-ritual.mp4`: `2,639,740 B` (`1280x720`, `24fps`, `10.00s`)
+  - `moisturizer-ritual.mp4`: `1,056,942 B` (`1280x720`, `24fps`, `5.92s`)
+- **Font, Lazy-Loading & Animation Findings**:
+  - Live Chrome DevTools network capture initially caught duplicate font fetches (`4` `.ttf` requests per cold load: Next-bundled `/_next/static/media/*.ttf` plus fallback `/fonts/cormorant.ttf` and `/fonts/dm-sans.ttf` triggered by CSS `@font-face` `ZenvyaSerif`/`ZenvyaSans` in `app/globals.css`). Removing those redundant `@font-face` rules cut `.ttf` transfers strictly to the `2` preloaded `next/font/local` files (`-338,516 B` duplicate download removed).
+  - Product cards in `#rituals` use `loading="lazy"` on images and mount `<video>` lazily only on desktop hover or touch `IntersectionObserver` (`0` card `.mp4` network requests on initial homepage load). Hero image uses `fetchPriority="high"`, PDP gallery video uses `preload="metadata"` on demand, and `motion/react` usage is confined to `BotanicalScienceBand` after removing `Reveal`.
+
+### 2. Code & CSS Cleanup Summary
+- **Removed `components/zenvya/reveal.tsx`**: Verified `0` runtime imports across `app/`, `components/`, `lib/`, `tests/`, scripts, and configs (`Reveal` was retired from `app/page.tsx` in ZV-03).
+- **Cleaned `app/globals.css`**:
+  - Removed `7` dead pre-ZV-02/ZV-03/ZV-04 CSS classes: `.btn-frosted-pill`, `.trust-band`, `.trust-band-inner`, `.trust-sep`, `.gallery-head`, `.gallery-head-meta`, and `.buy-box-tag`.
+  - Removed `2` unused `:root` tokens (`--gold-deep`, `--studio`) and `2` redundant `@font-face` rules (`ZenvyaSerif`, `ZenvyaSans`), reducing `backdrop-filter` declarations from `21` to `20`.
+- **Preserved Safely**: Kept vendored `components/ui/*` primitives (`45` unused registry files including `components/ui/slider.tsx`, preserved verbatim per `eslint.config.mjs`), `components/connector-error.tsx` (baseline template), and `package.json` starter/backend/Vite deps (`drizzle-orm`, `vinext`, `vite`, `wrangler`, `@hookform/resolvers`, `date-fns`).
+- **`tests/catalog.test.ts`**: Added ZV-06 regression check verifying `reveal.tsx`, dead CSS classes, and redundant `@font-face` names stay absent (`13` tests total).
+
+### 3. Final Verification & Reduced-Motion Browser Proof
+- **Storefront ESLint** (`pnpm exec eslint` across modified/storefront `app/`, `components/zenvya/*` excluding protected `store-provider.tsx` and untouched `admin-catalog.tsx`, plus `tests/catalog.test.ts`): `0 errors` (`11` pre-existing `@next/next/no-img-element` warnings; note full-repo `pnpm run lint` reports `3` pre-existing React hook errors in untouched `admin-catalog.tsx` [1] and protected `store-provider.tsx` [2]).
+- **Typecheck**: `pnpm run typecheck` (`tsc --noEmit`) -> `0 errors`.
+- **Catalog & Regression Tests**: `pnpm run test:catalog` -> `13/13 passed` (`0 failed`, `0 skipped`, `618.55ms`).
+- **Clean Production Build**: `pnpm run build:next` -> succeeded cleanly (`tsconfig.tsbuildinfo` restored).
+- **Chrome DevTools (`http://localhost:4010/`, `1440x900` in fresh isolated contexts)**:
+  - Normal load: `2` `.ttf` fonts only (`/_next/static/media/*.ttf`, `0` `/fonts/*.ttf` duplicates), `1` hero `.mp4` (`hero-botanical-ritual.mp4?v=2`, `206`), `0` `#rituals` card `.mp4` requests upfront, `PAUSE MOTION` active, `0` console/HTTP errors.
+  - Reduced-motion (`prefers-reduced-motion: reduce`): `<video>` omitted from hero DOM, static `/images/hero.webp` displayed, `REDUCED MOTION` disabled button rendered, **`0` `.mp4` requests**, `2` `.ttf` fonts only, `0` console/HTTP errors.
+  - **Capture saved**: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv06-reduced-motion-1440.png`.
+

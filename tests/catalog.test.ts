@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {describe, test} from 'node:test';
 import {
@@ -260,5 +260,19 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
     assert.ok(css.includes('@media (max-width: 1080px)'));
     assert.ok(css.includes('@media (max-width: 375px)'));
     assert.ok(css.includes('[data-sonner-toaster]'));
+  });
+
+  test('ZV-06 removes dead Reveal component and pre-ZV-02/ZV-03/ZV-04 CSS rules', () => {
+    assert.equal(existsSync(join(repoRoot, 'components/zenvya/reveal.tsx')), false);
+
+    const css = readFileSync(join(repoRoot, 'app/globals.css'), 'utf8');
+    assert.ok(!css.includes('.btn-frosted-pill'));
+    assert.ok(!css.includes('.trust-band'));
+    assert.ok(!css.includes('.gallery-head'));
+    assert.ok(!css.includes('.buy-box-tag'));
+    assert.ok(!css.includes('--gold-deep'));
+    assert.ok(!css.includes('--studio:'));
+    assert.ok(!css.includes('ZenvyaSerif'));
+    assert.ok(!css.includes('ZenvyaSans'));
   });
 });

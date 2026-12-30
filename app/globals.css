@@ -1,20 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@font-face {
-  font-family: ZenvyaSerif;
-  src: url('/fonts/cormorant.ttf') format('truetype');
-  font-display: swap;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: ZenvyaSans;
-  src: url('/fonts/dm-sans.ttf') format('truetype');
-  font-display: swap;
-  font-weight: 400;
-}
-
 :root {
   --background: #1a0f1a;
   --foreground: #faf2f5;
@@ -37,14 +23,12 @@
   --ring: #e2b394;
   --radius: 20px;
   --gold: #e2b394;
-  --gold-deep: #d6a98a;
   --gold-light: #f4d2bc;
   --plum-ink: #1e101c;
   --hairline: rgba(235, 198, 210, 0.2);
   --hairline-gold: rgba(226, 179, 148, 0.34);
-  --studio: #f6ece9;
-  --serif: var(--font-zenvya-serif), ZenvyaSerif, Georgia, 'Times New Roman', serif;
-  --sans: var(--font-zenvya-sans), ZenvyaSans, 'Noto Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --serif: var(--font-zenvya-serif), Georgia, 'Times New Roman', serif;
+  --sans: var(--font-zenvya-sans), 'Noto Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
 }
 
 @theme inline {
@@ -280,7 +264,6 @@
 }
 
 .btn::after,
-.btn-frosted-pill::after,
 .add-button::after {
   content: "";
   position: absolute;
@@ -306,8 +289,6 @@
 
 .btn:not(:disabled):hover::after,
 .btn:not(:disabled):focus-visible::after,
-.btn-frosted-pill:not(:disabled):hover::after,
-.btn-frosted-pill:not(:disabled):focus-visible::after,
 .add-button:not(:disabled):hover::after,
 .add-button:not(:disabled):focus-visible::after {
   transform: scaleX(1);
@@ -328,42 +309,6 @@
   border-color: var(--gold);
   color: var(--foreground);
   filter: none;
-}
-
-.btn-frosted-pill {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 13px 26px;
-  border-radius: 999px;
-  background: rgba(255, 238, 246, 0.09);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(235, 198, 210, 0.32);
-  color: var(--foreground);
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  box-shadow: inset 0 1px 0 rgba(255, 242, 246, 0.24);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    color 0.28s ease;
-}
-
-.btn-frosted-pill:not(:disabled):hover,
-.btn-frosted-pill:not(:disabled):focus-visible {
-  transform: translateY(-1px);
-  background: rgba(255, 238, 246, 0.16);
-  border-color: var(--gold);
-  color: var(--gold-light);
 }
 
 .btn.light {
@@ -767,40 +712,6 @@
 
 .hero-motion-control:disabled {
   opacity: 0.88;
-}
-
-/* Frosted Hairline Ticker / Trust Strip */
-.trust-band {
-  border-top: 1px solid rgba(226, 179, 148, 0.24);
-  border-bottom: 1px solid rgba(226, 179, 148, 0.24);
-  background: linear-gradient(
-    90deg,
-    rgba(26, 15, 26, 0.35) 0%,
-    rgba(226, 179, 148, 0.11) 50%,
-    rgba(26, 15, 26, 0.35) 100%
-  );
-  padding: 6px 0;
-}
-
-.trust-band-inner {
-  min-height: 58px;
-  padding: 16px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
-.trust-sep {
-  color: var(--gold);
-  opacity: 0.85;
 }
 
 /* Section Headers */
@@ -3423,28 +3334,6 @@
     width: 100%;
   }
 
-  .trust-band-inner {
-    gap: 6px 14px;
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
-    padding: 12px 0;
-  }
-
-  .trust-sep {
-    display: none;
-  }
-
-  .gallery-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .gallery-head-meta {
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .rituals-grid,
   .product-grid,
   .catalog-grid,
@@ -3571,12 +3460,6 @@
     gap: 8px 10px;
   }
 
-  .buy-box-tag {
-    padding: 4px 10px;
-    font-size: 0.6rem;
-    letter-spacing: 0.11em;
-  }
-
   .purchase-row {
     flex-wrap: nowrap;
     gap: 8px;
@@ -3668,10 +3551,8 @@
   }
 
   .btn,
-  .btn-frosted-pill,
   .add-button,
   .btn::after,
-  .btn-frosted-pill::after,
   .add-button::after {
     transition: none;
   }
