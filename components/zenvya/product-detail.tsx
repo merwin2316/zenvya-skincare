@@ -185,7 +185,8 @@ function ProductDetailContent({
     getProductImage(p),
     p.id === 'oil' ? '/images/editorial.webp' : '/images/hero.webp',
   ];
-  const products = store.products;
+  const products = withCatalogPreviews(store.products);
+  const storeIds = new Set(store.products.map(x => x.id));
   const related = products.filter(x => x.family === p.family && x.id !== p.id);
   const lipBalm = isLipBalmProduct(p);
   const ritualVideo = getRitualVideo(p);
@@ -461,7 +462,11 @@ function ProductDetailContent({
           {(related.length ? related : products.filter(x => x.id !== p.id))
             .slice(0, 4)
             .map(x => (
-              <ProductCard key={x.id} product={x} />
+              <ProductCard
+                key={x.id}
+                product={x}
+                previewOnly={!storeIds.has(x.id)}
+              />
             ))}
         </div>
       </section>

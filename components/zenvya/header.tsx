@@ -8,6 +8,7 @@ import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@
 import {useStore} from './store-provider';
 import {BrandLogo} from './brand-logo';
 import {getProductImage,isEditorialPhoto} from './product-card';
+import {matchesProductQuery,withCatalogPreviews} from './product-slugs';
 import {money} from '@/lib/zenvya/catalog';
 
 const primaryNavLinks = [
@@ -43,8 +44,8 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const results = store.products.filter(p =>
-    (p.name + ' ' + p.category).toLowerCase().includes(query.toLowerCase()),
+  const results = withCatalogPreviews(store.products).filter(p =>
+    matchesProductQuery(p, query),
   );
 
   return (

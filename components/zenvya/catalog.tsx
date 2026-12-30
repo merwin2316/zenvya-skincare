@@ -7,6 +7,7 @@ import {Slider} from '@/components/ui/slider';
 import {ProductCard} from './product-card';
 import {EmptyState} from './chrome';
 import {useStore} from './store-provider';
+import {filterCatalogProducts,withCatalogPreviews} from './product-slugs';
 import {money} from '@/lib/zenvya/catalog';
 
 export function Catalog() {
@@ -16,11 +17,13 @@ export function Catalog() {
 
 function CatalogView() {
   const {products} = useStore();
-  const categories = [...new Set(products.map(p => p.category))];
+  const storeIds = new Set(products.map(p => p.id));
+  const catalog = useMemo(() => withCatalogPreviews(products), [products]);
+  const categories = [...new Set(catalog.map(p => p.category))];
   const priceCeiling = Math.max(
     1000,
     Math.ceil(
-      Math.max(0, ...products.map(p => p.variants[0].pricePaise)) / 10000,
+      Math.max(0, ...catalog.map(p => p.variants[0].pricePaise)) / 10000,
     ) * 100,
   );
   const params = useSearchParams();
@@ -33,24 +36,17 @@ function CatalogView() {
   const price =
     selectedPrice === null ? priceCeiling : Math.min(selectedPrice, priceCeiling);
 
-  const filtered = useMemo(() => {
-    const list = products.filter(
-      p =>
-        (category === 'All' || p.category === category) &&
-        (!family || p.family === family) &&
-        (p.name + ' ' + p.category).toLowerCase().includes(query.toLowerCase()) &&
-        p.variants[0].pricePaise <= price * 100,
-    );
-    return list.sort((a, b) =>
-      sort === 'price-up'
-        ? a.variants[0].pricePaise - b.variants[0].pricePaise
-        : sort === 'price-down'
-          ? b.variants[0].pricePaise - a.variants[0].pricePaise
-          : sort === 'name'
-            ? a.name.localeCompare(b.name)
-            : 0,
-    );
-  }, [products, category, family, query, sort, price]);
+  const filtered = useMemo(
+    () =>
+      filterCatalogProducts(catalog, {
+        category,
+        family,
+        query,
+        maxPriceRupees: price,
+        sort,
+      }),
+    [catalog, category, family, query, sort, price],
+  );
 
   return (
     <main className="wrap page-reveal">
@@ -143,7 +139,11 @@ function CatalogView() {
         <>
           <div className="product-grid catalog-grid">
             {filtered.slice(0, limit).map(p => (
-              <ProductCard product={p} key={p.id} />
+              <ProductCard
+                product={p}
+                key={p.id}
+                previewOnly={!storeIds.has(p.id)}
+              />
             ))}
           </div>
           {filtered.length > limit && (
@@ -182,7 +182,10 @@ function CatalogView() {
 
 export function Wishlist() {
   const store = useStore();
-  const list = store.products.filter(p => store.wishlist.includes(p.id));
+  const storeIds = new Set(store.products.map(p => p.id));
+  const list = withCatalogPreviews(store.products).filter(p =>
+    store.wishlist.includes(p.id),
+  );
 
   return (
     <main className="wrap page-reveal">
@@ -199,7 +202,11 @@ export function Wishlist() {
       {list.length ? (
         <div className="product-grid mb-24">
           {list.map(p => (
-            <ProductCard product={p} key={p.id} />
+            <ProductCard
+              product={p}
+              key={p.id}
+              previewOnly={!storeIds.has(p.id)}
+            />
           ))}
         </div>
       ) : (

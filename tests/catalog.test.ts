@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {describe, test} from 'node:test';
+import {
+  filterCatalogProducts,
+  findProductBySlug,
+  formatCatalogProductList,
+  matchesProductQuery,
+  MOISTURIZER_PREVIEW,
+  withCatalogPreviews,
+} from '../components/zenvya/product-slugs.ts';
+import {sampleProducts} from '../lib/zenvya/catalog.ts';
+
+const repoRoot = process.cwd();
+
+describe('ZV-01 catalog consistency across storefront surfaces', () => {
+  test('withCatalogPreviews yields all 6 formulations and avoids duplicates', () => {
+    const augmented = withCatalogPreviews(sampleProducts);
+    assert.equal(sampleProducts.length, 5);
+    assert.equal(augmented.length, 6);
+    assert.ok(augmented.some(p => p.id === 'moisturizer' && p.slug === 'moisturizer'));
+
+    const customMoisturizer = {
+      ...MOISTURIZER_PREVIEW,
+      name: 'The Moisturizer Custom',
+    };
+    const alreadySeeded = withCatalogPreviews([
+      ...sampleProducts,
+      customMoisturizer,
+    ]);
+    assert.equal(alreadySeeded.length, 6);
+    assert.equal(
+      alreadySeeded.filter(p => p.id === 'moisturizer').length,
+      1,
+    );
+  });
+
+  test('Shop displays all 6 formulations including The Moisturizer', () => {
+    const catalog = withCatalogPreviews(sampleProducts);
+    const shopAll = filterCatalogProducts(catalog, {maxPriceRupees: 1000});
+    assert.equal(shopAll.length, 6);
+    assert.deepEqual(
+      shopAll.map(p => p.slug),
+      ['hair-serum', 'shampoo', 'hair-oil', 'lip-balm', 'ubtan', 'moisturizer'],
+    );
+  });
+
+  test('Skincare collection filter includes Lip Balm, Ubtan, and Moisturizer', () => {
+    const catalog = withCatalogPreviews(sampleProducts);
+    const skincare = filterCatalogProducts(catalog, {
+      family: 'Skincare',
+      maxPriceRupees: 1000,
+    });
+    assert.equal(skincare.length, 3);
+    assert.deepEqual(
+      skincare.map(p => p.slug),
+      ['lip-balm', 'ubtan', 'moisturizer'],
+    );
+  });
+
+  test('Shop search and category filter find The Moisturizer', () => {
+    const catalog = withCatalogPreviews(sampleProducts);
+
+    const byName = filterCatalogProducts(catalog, {
+      query: '  moisturizer ',
+      maxPriceRupees: 1000,
+    });
+    assert.deepEqual(byName.map(p => p.id), ['moisturizer']);
+
+    const byCategoryQuery = filterCatalogProducts(catalog, {
+      query: 'barrier',
+      maxPriceRupees: 1000,
+    });
+    assert.deepEqual(byCategoryQuery.map(p => p.id), ['moisturizer']);
+
+    const byCategoryTab = filterCatalogProducts(catalog, {
+      category: 'Barrier Cream',
+      maxPriceRupees: 1000,
+    });
+    assert.deepEqual(byCategoryTab.map(p => p.id), ['moisturizer']);
+  });
+
+  test('Global search returns all 6 items cleanly and matches Moisturizer', () => {
+    const catalog = withCatalogPreviews(sampleProducts);
+    assert.equal(catalog.filter(p => matchesProductQuery(p, '')).length, 6);
+    assert.deepEqual(
+      catalog.filter(p => matchesProductQuery(p, 'moisturizer')).map(p => p.slug),
+      ['moisturizer'],
+    );
+    assert.deepEqual(
+      catalog.filter(p => matchesProductQuery(p, 'barrier')).map(p => p.slug),
+      ['moisturizer'],
+    );
+  });
+
+  test('Our Story summary reflects all 6 formulations including moisturizer', () => {
+    const catalog = withCatalogPreviews(sampleProducts);
+    const summary = formatCatalogProductList(catalog);
+    assert.equal(
+      summary,
+      'hair serum, shampoo, hair oil, lip balm, ubtan, and moisturizer',
+    );
+  });
+
+  test('Slug resolution finds Moisturizer and Hair Serum across alias variants', () => {
+    const catalog = withCatalogPreviews(sampleProducts);
+    assert.equal(findProductBySlug(catalog, 'moisturizer')?.id, 'moisturizer');
+    assert.equal(findProductBySlug(catalog, 'the-moisturizer')?.id, 'moisturizer');
+    assert.equal(findProductBySlug(catalog, 'hair-serum')?.id, 'serum');
+    assert.equal(findProductBySlug(catalog, 'the-hair-serum')?.id, 'serum');
+  });
+
+  test('Storefront views consistently consume withCatalogPreviews helper', () => {
+    const files = [
+      'components/zenvya/catalog.tsx',
+      'components/zenvya/header.tsx',
+      'components/zenvya/product-detail.tsx',
+      'components/zenvya/product-card.tsx',
+      'components/zenvya/hero-motion.tsx',
+      'app/our-story/page.tsx',
+      'app/products/[slug]/page.tsx',
+      'app/sitemap.ts',
+    ];
+    for (const rel of files) {
+      const content = readFileSync(join(repoRoot, rel), 'utf8');
+      assert.ok(
+        content.includes('withCatalogPreviews'),
+        `${rel} must consume withCatalogPreviews from product-slugs.ts`,
+      );
+    }
+
+    const ourStory = readFileSync(join(repoRoot, 'app/our-story/page.tsx'), 'utf8');
+    assert.ok(
+      ourStory.includes('formatCatalogProductList'),
+      'app/our-story/page.tsx must format collection copy dynamically from formatCatalogProductList',
+    );
+  });
+});
