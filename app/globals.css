@@ -194,7 +194,6 @@
   );
   background-color: rgba(140, 84, 118, 0.14);
   backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
   border: 1px solid rgba(238, 202, 206, 0.34);
   border-top-color: rgba(248, 222, 212, 0.48);
   box-shadow:
@@ -207,7 +206,6 @@
   background: linear-gradient(155deg, rgba(46, 24, 43, 0.72) 0%, rgba(34, 18, 32, 0.62) 100%);
   background-color: rgba(34, 18, 32, 0.62);
   backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
   border: 1px solid rgba(226, 179, 148, 0.3);
   box-shadow:
     0 24px 64px rgba(8, 3, 10, 0.56),
@@ -297,7 +295,6 @@
 .btn.outline {
   background: rgba(255, 238, 246, 0.08);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   color: var(--foreground);
   border: 1px solid rgba(235, 198, 210, 0.34);
   box-shadow: inset 0 1px 0 rgba(255, 242, 246, 0.22);
@@ -398,10 +395,9 @@
   right: 0;
   z-index: 40;
   width: 100%;
-  background: rgba(24, 13, 24, 0.86);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(226, 179, 148, 0.16);
+  background: rgba(26, 15, 26, 0.72);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226, 179, 148, 0.18);
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -409,9 +405,9 @@
 }
 
 .site-header.is-scrolled {
-  background: rgba(18, 9, 18, 0.96);
+  background: rgba(26, 15, 26, 0.88);
   border-bottom-color: rgba(226, 179, 148, 0.28);
-  box-shadow: 0 12px 32px rgba(6, 2, 8, 0.45);
+  box-shadow: 0 12px 32px rgba(6, 2, 8, 0.42);
 }
 
 .header-bar-inner {
@@ -605,9 +601,9 @@
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(26, 15, 26, 0.92) 0%,
-    rgba(26, 15, 26, 0.68) 34%,
-    transparent 62%
+    rgba(26, 15, 26, 0.58) 0%,
+    rgba(26, 15, 26, 0.30) 36%,
+    rgba(26, 15, 26, 0) 66%
   );
 }
 
@@ -652,6 +648,7 @@
   line-height: 0.98;
   letter-spacing: -0.025em;
   color: var(--foreground);
+  text-shadow: 0 2px 18px rgba(14, 7, 15, 0.62);
   margin-bottom: 18px;
 }
 
@@ -664,7 +661,8 @@
   max-width: 34ch;
   font-size: clamp(0.92rem, 1.05vw, 1.02rem);
   line-height: 1.65;
-  color: rgba(250, 242, 245, 0.84);
+  color: rgba(250, 242, 245, 0.88);
+  text-shadow: 0 1px 14px rgba(14, 7, 15, 0.65);
   margin-bottom: 28px;
 }
 
@@ -687,7 +685,6 @@
   border: 1px solid rgba(226, 179, 148, 0.48);
   background: rgba(18, 9, 18, 0.84);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   color: #faf2f5;
   font-family: var(--sans);
   font-size: 0.64rem;
@@ -924,7 +921,6 @@
   border-radius: 999px;
   background: rgba(20, 11, 20, 0.72);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(235, 198, 210, 0.34);
   color: var(--foreground);
 }
@@ -1052,7 +1048,6 @@
   border: 1px solid rgba(226, 179, 148, 0.45);
   background: rgba(226, 179, 148, 0.11);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   color: #e2b394;
   font-size: 0.68rem;
   font-weight: 600;
@@ -1339,7 +1334,6 @@
 .site-footer {
   background: linear-gradient(180deg, rgba(20, 11, 20, 0.9) 0%, #140b14 100%);
   backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
   border-top: 1px solid rgba(226, 179, 148, 0.24);
   color: var(--foreground);
   padding: 58px 0 28px;
@@ -1730,7 +1724,6 @@
   overflow-y: auto;
   background: linear-gradient(155deg, rgba(44, 23, 42, 0.92) 0%, rgba(28, 15, 27, 0.94) 100%) !important;
   backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
   border: 1px solid rgba(235, 198, 210, 0.28) !important;
   color: var(--foreground) !important;
   box-shadow: 0 28px 72px rgba(8, 3, 10, 0.68) !important;
@@ -1842,7 +1835,6 @@
   padding: 0 !important;
   background: linear-gradient(160deg, rgba(42, 22, 40, 0.92) 0%, rgba(24, 13, 24, 0.95) 100%) !important;
   backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
   border-left: 1px solid rgba(235, 198, 210, 0.26) !important;
   color: var(--foreground) !important;
 }
@@ -2081,7 +2073,6 @@
   width: min(340px, 88vw) !important;
   background: linear-gradient(160deg, rgba(42, 22, 40, 0.94) 0%, rgba(24, 13, 24, 0.96) 100%) !important;
   backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
   border-right: 1px solid rgba(235, 198, 210, 0.26) !important;
   color: var(--foreground) !important;
 }
@@ -2356,7 +2347,6 @@
   border-radius: 999px;
   background: rgba(26, 15, 26, 0.72);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(226, 179, 148, 0.35);
   color: var(--gold-light);
   font-size: 0.62rem;
@@ -2397,7 +2387,6 @@
   border: 1px solid rgba(226, 179, 148, 0.45);
   background: rgba(26, 15, 26, 0.78);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   color: var(--gold-light);
   font-size: 0.66rem;
   font-weight: 600;

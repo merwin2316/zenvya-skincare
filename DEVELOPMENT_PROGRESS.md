@@ -12,15 +12,20 @@
 - **Full-Bleed Edge-to-Edge Hero checkpoint (`8894949`)**: converted `.hero-media-stage` to full-bleed backdrop with soft smoked-plum scrim & 10% dissolve mask, wired `NEXT_PUBLIC_HERO_VIDEO_SRC` + `readyState`/abort handling so `"STATIC VIEW"` does not false-trigger.
 - **ZV-04 product detail and secondary pages checkpoint (`12b6f38`)**: refined PDP size hierarchy (plain text for single-size vs `RadioGroup` for multi-variant, `previewOnly` release flow, explicit unapproved-details disclosures) and streamlined `/our-story`, `/journal`, `/wishlist`, `/account`, `/contact`, and `/policies/[slug]`.
 - **ZV-05 mobile and accessibility checkpoint (`c45aa03`)**: fixed `320px` and `1024px` layout overflows, enforced `>=44px` close/action targets, prevented destructive Bag Drawer initial focus, and fixed WCAG 2.5.3 Label-in-Name hero control labels.
+- **ZV-06 performance & cleanup checkpoint (`645b959`)**: removed dead `Reveal` component, cleaned 7 dead CSS rules & 2 `:root` tokens, deduplicated `@font-face` (`4 -> 2` `.ttf` transfers), added ZV-06 regression test (`13/13`), and verified `prefers-reduced-motion`.
 
 ### Rollback Instructions
+- To undo the transparent hero left-scrim & `backdrop-filter` follow-up polish while keeping `ZV-06` (`645b959`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard 645b959
+  ```
+- Or revert only the follow-up commit:
+  ```powershell
+  git revert HEAD
+  ```
 - To undo `ZV-06` while keeping `ZV-05` (`c45aa03`) on `feat/zenvya-premium-refinement`:
   ```powershell
   git reset --hard c45aa03
-  ```
-- Or revert only `ZV-06`:
-  ```powershell
-  git revert HEAD
   ```
 - To undo back to `ZV-04` (`12b6f38`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -297,4 +302,26 @@
   - Normal load: `2` `.ttf` fonts only (`/_next/static/media/*.ttf`, `0` `/fonts/*.ttf` duplicates), `1` hero `.mp4` (`hero-botanical-ritual.mp4?v=2`, `206`), `0` `#rituals` card `.mp4` requests upfront, `PAUSE MOTION` active, `0` console/HTTP errors.
   - Reduced-motion (`prefers-reduced-motion: reduce`): `<video>` omitted from hero DOM, static `/images/hero.webp` displayed, `REDUCED MOTION` disabled button rendered, **`0` `.mp4` requests**, `2` `.ttf` fonts only, `0` console/HTTP errors.
   - **Capture saved**: `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\zv06-reduced-motion-1440.png`.
+
+---
+
+## Transparent Hero Left-Scrim & Backdrop-Filter Polish (`2026-12-30`, after `645b959`)
+
+### 1. Changes in `app/globals.css`
+- **`.hero-left-scrim`**: Updated directional fade to `linear-gradient(90deg, rgba(26, 15, 26, 0.58) 0%, rgba(26, 15, 26, 0.30) 36%, rgba(26, 15, 26, 0) 66%)` so botanical florals and `The Ubtan` / `Hair Serum` edge glow stay clearly visible.
+- **Hero copy readability**: Added `text-shadow: 0 2px 18px rgba(14, 7, 15, 0.62)` on `.hero-editorial h1` and boosted `.hero-editorial p` to `rgba(250, 242, 245, 0.88)` with `text-shadow: 0 1px 14px rgba(14, 7, 15, 0.65)`.
+- **`.site-header`**: Styled in translucent smoked-plum (`rgba(26, 15, 26, 0.72)` at top, `0.88` on scroll) with `backdrop-filter: blur(10px)` while keeping `PAUSE MOTION` / `PLAY MOTION` anchored upper-right over foliage (`top: 20px; right: clamp(20px, 3vw, 36px)`).
+- **Lightning CSS `backdrop-filter` fix**: Removed `13` redundant manual `-webkit-backdrop-filter:` declarations in `app/globals.css` after live inspection revealed Lightning CSS stripped unprefixed `backdrop-filter:` when manual `-webkit-backdrop-filter:` followed it. Rebuilding restored both `-webkit-backdrop-filter` and standard `backdrop-filter` across all `23` rules (including `.site-header` `blur(10px)` and `.hero-motion-control` `blur(12px)`).
+
+### 2. Verification & Browser Audit
+- **Storefront ESLint**: `0` errors (`11` pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck (`pnpm run typecheck`)**: `0` errors.
+- **Catalog Tests (`pnpm run test:catalog`)**: `13/13` passed (`399.96ms`).
+- **Next Build (`pnpm run build:next`)**: Compiled cleanly in `34.0s`, TypeScript `9.8s`, `9/9` static items `728ms` (`tsconfig.tsbuildinfo` restored).
+- **Chrome DevTools (`http://localhost:4010/`, fresh isolated contexts)**:
+  - `1440x900` Normal: `header.site-header` computed `backdrop-filter: blur(10px)`, `button.hero-motion-control` computed `backdrop-filter: blur(12px)`, `0` horizontal overflow, `2` `.ttf` fonts (`/_next/static/media/*.ttf`, `0` `/fonts/*.ttf` duplicates), `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
+  - `1440x900` `prefers-reduced-motion: reduce`: `<video>` omitted, static `/images/hero.webp`, disabled `REDUCED MOTION` button, `0` `.mp4` requests, `2` `.ttf` fonts, `0` horizontal overflow, `0` console/HTTP errors.
+  - `390x844` Mobile: `0` horizontal overflow (`390px` fit), stacked media + pill above editorial copy, `2` `.ttf` fonts, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
+  - **Captures saved**: `zv-hero-scrim-1440x900.png`, `zv-hero-scrim-rm-1440x900.png`, and `zv-hero-scrim-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
 
