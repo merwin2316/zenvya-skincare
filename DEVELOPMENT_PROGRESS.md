@@ -15,15 +15,20 @@
 - **ZV-06 performance & cleanup checkpoint (`645b959`)**: removed dead `Reveal` component, cleaned 7 dead CSS rules & 2 `:root` tokens, deduplicated `@font-face` (`4 -> 2` `.ttf` transfers), added ZV-06 regression test (`13/13`), and verified `prefers-reduced-motion`.
 - **Transparent left-scrim & backdrop-filter fix (`2b30390`)**: lightened `.hero-left-scrim`, added hero copy text-shadows, and removed `13` redundant manual `-webkit-backdrop-filter:` declarations stripped by Lightning CSS.
 - **Edge-to-edge botanical hero checkpoint (`540439a`)**: removed right-offset & fade mask so hero fills 100% edge-to-edge behind `.site-header` with zero dark side/bottom strips.
+- **Glossy smoked-plum glass finish (`4caf7d8`)**: restored `.site-header` (`blur(14px)` sheen), `.glass-plum` / `.glass-plum-strong` rose-quartz/champagne catchlights, and ambient refraction pools.
 
 ### Rollback Instructions
-- To undo the glossy smoked-plum, rose-quartz, and champagne glass finish while keeping edge-to-edge hero `540439a` on `feat/zenvya-premium-refinement`:
+- To undo the header typography/eyebrow removal & six-product Story photo update while keeping `4caf7d8` on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard 540439a
+  git reset --hard 4caf7d8
   ```
-- Or revert only the glass finish commit:
+- Or revert only this commit:
   ```powershell
   git revert HEAD
+  ```
+- To undo back to `540439a`:
+  ```powershell
+  git reset --hard 540439a
   ```
 - To undo `540439a` back to `2b30390`:
   ```powershell
@@ -373,6 +378,30 @@
   - `1440x900` `prefers-reduced-motion: reduce`: `<video>` omitted from DOM, static `/images/hero.webp`, disabled `REDUCED MOTION` button, `0` `.mp4` requests, `2` `.ttf` fonts only, `0` horizontal overflow, `0` console/HTTP errors.
   - `390x844` Mobile: `0` horizontal overflow (`390px` across header, hero, main, footer), single-row `56.8px` header, `2` `.ttf` fonts only, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
   - **Captures saved**: `zv-glass-hero-1440x900.png`, `zv-glass-rituals-1440x900.png`, `zv-glass-rm-1440x900.png`, and `zv-glass-mobile-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
+---
+
+## Header Logo/Nav Polish, Eyebrow Removal & Six-Product Story Photography (`2026-12-31`, after `4caf7d8`)
+
+### 1. Changes Implemented
+- **`components/zenvya/hero-motion.tsx` & `app/globals.css`**: Removed the `"SMALL-BATCH INDIAN APOTHECARY"` eyebrow line (`.hero-eyebrow`, `.hero-eyebrow-rule`, `.hero-stagger-4`), bumped remaining stagger classes (`1`–`3`), and adjusted `.hero-content-layer` top offset (`calc(64px + clamp(42px, 9.5svh, 118px))`) so hero typography sits cleanly in the open left canopy.
+- **Header (`app/globals.css`)**:
+  - Enlarged `.header-brand-logo` to `max-height: 48px; max-width: 176px;` desktop (`40px × 140px` `<= 640px` mobile, `36px × 112px` `<= 375px`) inside the fixed `64px` / `56px` single-row bar without clipping or wrapping.
+  - Upgraded `.desktop-nav` (`SHOP`, `OUR STORY`) to `0.88rem`, `letter-spacing: 0.16em`, `gap: 44px`, and warm champagne gold `#e6c596` with crisp shadow (`#f9e3be` + `brightness(1.06)` on hover/active), while keeping `0` manual `-webkit-backdrop-filter:` declarations (`23/23` matched in built CSS).
+- **Story Photography (`app/page.tsx` & `app/our-story/page.tsx`)**: Replaced `/images/editorial.webp` (`1122x1402`) with `/images/editorial-six-products.webp` (`1728x2304`, stepped six-product arrangement on travertine with jasmine blossoms and warm glass reflections) and updated `alt` descriptions inside existing `.story-media` (`glass-plum`) / `.story-section` framing.
+- **Regression Tests (`tests/catalog.test.ts`)**: Added assertions verifying `"SMALL-BATCH INDIAN APOTHECARY"` / `.hero-eyebrow` removal, zero manual `-webkit-backdrop-filter:`, and `/images/editorial-six-products.webp` usage across Story sections.
+
+### 2. Verification & Browser Audit
+- **Storefront ESLint**: `0` errors (`11` pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck (`pnpm run typecheck`)**: `0` errors.
+- **Catalog Tests (`pnpm run test:catalog`)**: `13/13` passed (`267.86ms`).
+- **Next Build (`pnpm run build:next`)**: Compiled cleanly in `13.7s`, TypeScript `6.2s`, `9/9` static items `366ms` (`tsconfig.tsbuildinfo` restored).
+- **Chrome DevTools (`http://localhost:4010/`, fresh isolated contexts)**:
+  - `1440x900` Normal: Eyebrow removed cleanly; `header.site-header` `64.8px` tall (`backdrop-filter: blur(14px) saturate(1.45)`); `img.header-brand-logo` `63.51px × 47.99px` (no clipping/wrapping); `.desktop-nav` `SHOP`/`OUR STORY` at `14.08px` `#e6c596` (`#f9e3be` on hover); `/images/editorial-six-products.webp` `[200]` crisp inside `.story-media`; `0` horizontal overflow (`1424.8px`); `2` `.ttf` fonts only; `1` hero `.mp4`; `0` card `.mp4`s on initial load; `0` console/HTTP errors.
+  - `1440x900` `prefers-reduced-motion: reduce`: Eyebrow removed; `<video>` omitted; static `hero.webp`; disabled `REDUCED MOTION` button; `0` `.mp4` requests; `2` `.ttf` fonts only; `0` horizontal overflow; `0` console/HTTP errors.
+  - `390x844` Mobile: `56.8px` single-row header; `img.header-brand-logo` `52.93px × 39.99px` with `0` clipping/wrapping; `0` horizontal overflow (`390px`); `2` `.ttf` fonts only; `1` hero `.mp4`; `0` card `.mp4`s; `0` console/HTTP errors.
+  - **Captures saved**: `zv-final-hero-1440x900.png`, `zv-final-story-1440x900.png`, `zv-final-rm-1440x900.png`, and `zv-final-mobile-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
 
 
 

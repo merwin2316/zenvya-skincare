@@ -22,10 +22,10 @@ export default function Home() {
         <div className="story-grid">
           <div className="story-media glass-plum">
             <img
-              src="/images/editorial.webp"
-              alt="ZENVYA emerald apothecary vessel on sunlit travertine stone"
-              width={1122}
-              height={1402}
+              src="/images/editorial-six-products.webp"
+              alt="Stepped six-product ZENVYA botanical skincare and haircare collection on sunlit travertine stone with jasmine blossoms and warm glass reflections"
+              width={1728}
+              height={2304}
             />
           </div>
           <div className="story-content">

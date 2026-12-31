@@ -458,10 +458,10 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: 156px;
-  max-height: 36px;
+  max-width: 176px;
+  max-height: 48px;
   object-fit: contain;
-  filter: drop-shadow(0 1px 4px rgba(6, 2, 8, 0.42));
+  filter: drop-shadow(0 1px 6px rgba(6, 2, 8, 0.48));
   transition: transform 0.25s ease;
 }
 
@@ -471,7 +471,7 @@
 
 .brand-wordmark-fallback {
   font-family: var(--serif);
-  font-size: 1.52rem;
+  font-size: 1.62rem;
   font-weight: 400;
   letter-spacing: 0.28em;
   text-indent: 0.28em;
@@ -482,43 +482,48 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 36px;
+  gap: 44px;
   min-width: 0;
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(250, 242, 245, 0.92);
-  text-shadow: 0 1px 10px rgba(14, 7, 15, 0.48);
+  color: #e6c596;
+  text-shadow:
+    0 1px 12px rgba(14, 7, 15, 0.72),
+    0 1px 3px rgba(14, 7, 15, 0.6);
 }
 
 .desktop-nav a {
-  padding: 10px 0;
+  padding: 10px 4px;
   position: relative;
   white-space: nowrap;
-  transition: color 0.22s ease;
+  transition: color 0.22s ease, filter 0.22s ease;
 }
 
 .desktop-nav a::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 4px;
+  right: 4px;
   bottom: 5px;
   height: 1.5px;
-  background: var(--gold);
+  background: #e6c596;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .desktop-nav a:hover,
+.desktop-nav a:focus-visible,
 .desktop-nav a[aria-current="page"] {
-  color: var(--foreground);
+  color: #f9e3be;
+  filter: brightness(1.06);
 }
 
 .desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after,
 .desktop-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
@@ -634,7 +639,7 @@
   position: relative;
   z-index: 2;
   align-self: start;
-  padding-top: calc(64px + clamp(28px, 7.5svh, 96px));
+  padding-top: calc(64px + clamp(42px, 9.5svh, 118px));
   padding-bottom: clamp(32px, 5vh, 56px);
   pointer-events: none;
 }
@@ -643,26 +648,6 @@
   pointer-events: auto;
   min-width: 0;
   max-width: min(390px, 27.5vw);
-}
-
-.hero-eyebrow {
-  display: block;
-  font-family: var(--sans);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  text-shadow: 0 1px 12px rgba(20, 10, 18, 0.6);
-  margin-bottom: 12px;
-}
-
-.hero-eyebrow-rule {
-  display: block;
-  width: 36px;
-  height: 1px;
-  background: rgba(226, 179, 148, 0.58);
-  margin-bottom: 18px;
 }
 
 .hero-editorial h1 {
@@ -3056,10 +3041,6 @@
   animation-delay: 150ms;
 }
 
-.hero-stagger-4 {
-  animation-delay: 225ms;
-}
-
 @keyframes reveal {
   from {
     opacity: 0;
@@ -3085,7 +3066,7 @@
 /* Responsive Breakpoints */
 @media (max-width: 1440px) {
   .desktop-nav {
-    gap: 28px;
+    gap: 34px;
   }
 }
 
@@ -3095,7 +3076,8 @@
   }
 
   .desktop-nav {
-    gap: 20px;
+    gap: 26px;
+    font-size: 0.84rem;
   }
 
   .story-grid {
@@ -3277,8 +3259,8 @@
   }
 
   .header-brand-logo {
-    max-height: 28px;
-    max-width: 112px;
+    max-height: 40px;
+    max-width: 140px;
   }
 
   .brand-wordmark-fallback {
@@ -3562,8 +3544,8 @@
 
 @media (max-width: 375px) {
   .header-brand-logo {
-    max-width: 92px;
-    max-height: 26px;
+    max-width: 112px;
+    max-height: 36px;
   }
 
   .purchase-row:not(.is-preview-only) {

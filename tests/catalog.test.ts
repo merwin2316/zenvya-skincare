@@ -274,5 +274,17 @@ describe('ZV-01 catalog consistency across storefront surfaces', () => {
     assert.ok(!css.includes('--studio:'));
     assert.ok(!css.includes('ZenvyaSerif'));
     assert.ok(!css.includes('ZenvyaSans'));
+    assert.ok(!css.includes('.hero-eyebrow'));
+    assert.ok(!css.includes('-webkit-backdrop-filter'));
+
+    const hero = readFileSync(join(repoRoot, 'components/zenvya/hero-motion.tsx'), 'utf8');
+    assert.ok(!hero.includes('SMALL-BATCH INDIAN APOTHECARY'));
+    assert.ok(!hero.includes('hero-eyebrow'));
+
+    const home = readFileSync(join(repoRoot, 'app/page.tsx'), 'utf8');
+    assert.ok(home.includes('/images/editorial-six-products.webp'));
+
+    const story = readFileSync(join(repoRoot, 'app/our-story/page.tsx'), 'utf8');
+    assert.ok(story.includes('/images/editorial-six-products.webp'));
   });
 });

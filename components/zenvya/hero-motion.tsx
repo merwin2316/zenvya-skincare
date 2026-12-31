@@ -165,22 +165,15 @@ export function HeroShowcase({videoSrc}: {videoSrc?: string}) {
       />
       <div className="hero-content-layer wrap">
         <div className="hero-editorial">
-          <span className="hero-eyebrow hero-stagger hero-stagger-1">
-            SMALL-BATCH INDIAN APOTHECARY
-          </span>
-          <span
-            className="hero-eyebrow-rule hero-stagger hero-stagger-1"
-            aria-hidden="true"
-          />
-          <h1 className="hero-stagger hero-stagger-2">
+          <h1 className="hero-stagger hero-stagger-1">
             Where Beauty
             <br />
             Meets <em>Balance.</em>
           </h1>
-          <p className="hero-stagger hero-stagger-3">
+          <p className="hero-stagger hero-stagger-2">
             Thoughtful skincare and haircare rituals rooted in Indian botanicals.
           </p>
-          <div className="hero-actions hero-stagger hero-stagger-4">
+          <div className="hero-actions hero-stagger hero-stagger-3">
             <Link className="btn hero-primary-cta" href="/shop">
               Explore Collection <span aria-hidden="true">→</span>
             </Link>
