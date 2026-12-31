@@ -13,15 +13,20 @@
 - **ZV-04 product detail and secondary pages checkpoint (`12b6f38`)**: refined PDP size hierarchy (plain text for single-size vs `RadioGroup` for multi-variant, `previewOnly` release flow, explicit unapproved-details disclosures) and streamlined `/our-story`, `/journal`, `/wishlist`, `/account`, `/contact`, and `/policies/[slug]`.
 - **ZV-05 mobile and accessibility checkpoint (`c45aa03`)**: fixed `320px` and `1024px` layout overflows, enforced `>=44px` close/action targets, prevented destructive Bag Drawer initial focus, and fixed WCAG 2.5.3 Label-in-Name hero control labels.
 - **ZV-06 performance & cleanup checkpoint (`645b959`)**: removed dead `Reveal` component, cleaned 7 dead CSS rules & 2 `:root` tokens, deduplicated `@font-face` (`4 -> 2` `.ttf` transfers), added ZV-06 regression test (`13/13`), and verified `prefers-reduced-motion`.
+- **Transparent left-scrim & backdrop-filter fix (`2b30390`)**: lightened `.hero-left-scrim`, added hero copy text-shadows, and removed `13` redundant manual `-webkit-backdrop-filter:` declarations stripped by Lightning CSS.
 
 ### Rollback Instructions
-- To undo the transparent hero left-scrim & `backdrop-filter` follow-up polish while keeping `ZV-06` (`645b959`) on `feat/zenvya-premium-refinement`:
+- To undo the full-bleed edge-to-edge hero & translucent header polish while keeping `2b30390`:
   ```powershell
-  git reset --hard 645b959
+  git reset --hard 2b30390
   ```
-- Or revert only the follow-up commit:
+- Or revert only the edge-to-edge hero polish commit:
   ```powershell
   git revert HEAD
+  ```
+- To undo `2b30390` back to `ZV-06` (`645b959`) on `feat/zenvya-premium-refinement`:
+  ```powershell
+  git reset --hard 645b959
   ```
 - To undo `ZV-06` while keeping `ZV-05` (`c45aa03`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -323,5 +328,26 @@
   - `1440x900` `prefers-reduced-motion: reduce`: `<video>` omitted, static `/images/hero.webp`, disabled `REDUCED MOTION` button, `0` `.mp4` requests, `2` `.ttf` fonts, `0` horizontal overflow, `0` console/HTTP errors.
   - `390x844` Mobile: `0` horizontal overflow (`390px` fit), stacked media + pill above editorial copy, `2` `.ttf` fonts, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
   - **Captures saved**: `zv-hero-scrim-1440x900.png`, `zv-hero-scrim-rm-1440x900.png`, and `zv-hero-scrim-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
+---
+
+## Full Edge-to-Edge Botanical Hero & Smoked-Glass Header (`2026-12-30`, after `2b30390`)
+
+### 1. Root Cause & Changes in `app/globals.css`
+- **Removed desktop right-offset & mask block**: Removed `left: clamp(200px, 22.5vw, 330px)`, `width: calc(...)`, and `-webkit-mask-image`/`mask-image` on `.hero-photo, .hero-video` so `.hero-media-wrap`, `.hero-media-stage`, `.hero-photo`, and `.hero-video` fill `position: absolute; inset: 0; width: 100%; height: 100%;` edge-to-edge without any solid `#1a0f1a` block on the left.
+- **Removed top header block & bottom dark strip**: Set desktop `.hero` to `min-height: clamp(640px, 100svh, 960px); padding-top: 0; background: transparent; overflow: hidden;` so the sunlit botanical backdrop runs cleanly under the fixed header (`padding-top: calc(64px + clamp(28px, 7.5svh, 96px))` on `.hero-content-layer`, aligning hero copy/CTA cleanly above `The Ubtan` over open upper-left foliage, with `top: 84px` keeping `.hero-motion-control` below the header in upper-right foliage). Preserved stacked `flex-direction: column` mobile/tablet framing under `@media (max-width: 1080px)`.
+- **Feathered scrim & translucent header**: Updated `.hero-left-scrim` to `linear-gradient(90deg, rgba(20, 13, 18, 0.52) 0%, rgba(20, 13, 18, 0.28) 38%, rgba(20, 13, 18, 0) 68%)` with subtle text shadows (`0 2px 20px rgba(14, 7, 15, 0.68)` on `h1`, `0 1px 14px rgba(14, 7, 15, 0.72)` on `p`), and styled `.site-header` in `rgba(36, 26, 24, 0.34)` with `backdrop-filter: blur(10px)` (`rgba(24, 14, 22, 0.84)` on `.is-scrolled`).
+
+### 2. Verification & Browser Audit
+- **Storefront ESLint**: `0` errors (`11` pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck (`pnpm run typecheck`)**: `0` errors.
+- **Catalog Tests (`pnpm run test:catalog`)**: `13/13` passed (`359.11ms`).
+- **Next Build (`pnpm run build:next`)**: Compiled cleanly in `15.4s`, TypeScript `10.7s`, `9/9` static items `584ms` (`tsconfig.tsbuildinfo` restored).
+- **Chrome DevTools (`http://localhost:4010/`, fresh isolated contexts)**:
+  - `1440x900` Normal: `header.site-header` computed `background-color: rgba(36, 26, 24, 0.34)` and `backdrop-filter: blur(10px)`, `section.hero` measured `900px` high (`padding-top: 0px`), `button.hero-motion-control` computed `top: 84px; right: 36px; height: 44px; backdrop-filter: blur(12px)`, `0` horizontal overflow (`1424.8px`), `2` `.ttf` fonts only, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
+  - `1440x900` `prefers-reduced-motion: reduce`: `<video>` omitted from DOM, static `/images/hero.webp` edge-to-edge, disabled `REDUCED MOTION` button, `0` `.mp4` requests, `2` `.ttf` fonts only, `0` horizontal overflow, `0` console/HTTP errors.
+  - `390x844` Mobile: `0` horizontal overflow (`390px` across header, hero, main, footer), crisp stacked framing, `2` `.ttf` fonts only, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
+  - **Captures saved**: `zv-edge-hero-1440x900.png`, `zv-edge-hero-rm-1440x900.png`, and `zv-edge-hero-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
 
 
