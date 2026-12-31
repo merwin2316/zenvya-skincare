@@ -14,15 +14,20 @@
 - **ZV-05 mobile and accessibility checkpoint (`c45aa03`)**: fixed `320px` and `1024px` layout overflows, enforced `>=44px` close/action targets, prevented destructive Bag Drawer initial focus, and fixed WCAG 2.5.3 Label-in-Name hero control labels.
 - **ZV-06 performance & cleanup checkpoint (`645b959`)**: removed dead `Reveal` component, cleaned 7 dead CSS rules & 2 `:root` tokens, deduplicated `@font-face` (`4 -> 2` `.ttf` transfers), added ZV-06 regression test (`13/13`), and verified `prefers-reduced-motion`.
 - **Transparent left-scrim & backdrop-filter fix (`2b30390`)**: lightened `.hero-left-scrim`, added hero copy text-shadows, and removed `13` redundant manual `-webkit-backdrop-filter:` declarations stripped by Lightning CSS.
+- **Edge-to-edge botanical hero checkpoint (`540439a`)**: removed right-offset & fade mask so hero fills 100% edge-to-edge behind `.site-header` with zero dark side/bottom strips.
 
 ### Rollback Instructions
-- To undo the full-bleed edge-to-edge hero & translucent header polish while keeping `2b30390`:
+- To undo the glossy smoked-plum, rose-quartz, and champagne glass finish while keeping edge-to-edge hero `540439a` on `feat/zenvya-premium-refinement`:
   ```powershell
-  git reset --hard 2b30390
+  git reset --hard 540439a
   ```
-- Or revert only the edge-to-edge hero polish commit:
+- Or revert only the glass finish commit:
   ```powershell
   git revert HEAD
+  ```
+- To undo `540439a` back to `2b30390`:
+  ```powershell
+  git reset --hard 2b30390
   ```
 - To undo `2b30390` back to `ZV-06` (`645b959`) on `feat/zenvya-premium-refinement`:
   ```powershell
@@ -348,6 +353,27 @@
   - `1440x900` `prefers-reduced-motion: reduce`: `<video>` omitted from DOM, static `/images/hero.webp` edge-to-edge, disabled `REDUCED MOTION` button, `0` `.mp4` requests, `2` `.ttf` fonts only, `0` horizontal overflow, `0` console/HTTP errors.
   - `390x844` Mobile: `0` horizontal overflow (`390px` across header, hero, main, footer), crisp stacked framing, `2` `.ttf` fonts only, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
   - **Captures saved**: `zv-edge-hero-1440x900.png`, `zv-edge-hero-rm-1440x900.png`, and `zv-edge-hero-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
+---
+
+## Glossy Smoked-Plum, Rose-Quartz & Champagne Glass Finish (`2026-12-31`, after `540439a`)
+
+### 1. Changes in `app/globals.css`
+- **Header (`.site-header` & `.site-header.is-scrolled`)**: Restored frosted translucent rose-champagne & smoked-plum sheen (`backdrop-filter: blur(14px) saturate(145%)`, top/bottom inset specular highlights, and champagne bottom hairline) while preserving `64px` desktop / `56px` mobile single-row geometry.
+- **Hero Scrim & Warm Text Depth**: Preserved edge-to-edge hero positioning from `540439a`, refined `.hero-left-scrim` (`rgba(28, 15, 27, 0.46) 0% -> rgba(38, 20, 34, 0.22) 38% -> rgba(28, 15, 27, 0) 66%`) with subtle warm text-shadows across eyebrow/headline/subcopy, and gave `.hero-motion-control` (`top: 84px` desktop, below media on `<= 640px` mobile) a rose-champagne specular rim + `backdrop-filter: blur(14px) saturate(145%)`.
+- **Glass Cards & Section Surfaces**: Enriched `body::before` ambient rose-quartz/champagne refraction pools, upgraded `.glass-plum` (`backdrop-filter: blur(24px) saturate(150%)`, rose/champagne `1px` top/left catchlights, inner top sheen) and `.glass-plum-strong` (`backdrop-filter: blur(28px) saturate(155%)`), refined `.product-card::before` / `.product-visual`, `.science-showcase`, `.story-media`, `.site-footer`, `.formulation-card`, `.cart-layout .bag-line`, `.cart-summary`, `.checkout-panel`, and `.journal-card` without adding back promo chips, decorative numbers, or manual `-webkit-backdrop-filter:` declarations (`0` in CSS source; `23/23` matched `-webkit-backdrop-filter` + `backdrop-filter` in compiled CSS).
+
+### 2. Verification & Browser Audit
+- **Storefront ESLint**: `0` errors (`11` pre-existing `@next/next/no-img-element` warnings).
+- **Typecheck (`pnpm run typecheck`)**: `0` errors.
+- **Catalog Tests (`pnpm run test:catalog`)**: `13/13` passed (`255.29ms` during pre-commit build; re-verified post-commit).
+- **Next Build (`pnpm run build:next`)**: Compiled cleanly in `16.2s`, TypeScript `6.6s`, `9/9` static items `1323ms` (`tsconfig.tsbuildinfo` restored).
+- **Chrome DevTools (`http://localhost:4010/`, fresh isolated contexts)**:
+  - `1440x900` Normal: `header.site-header` computed `backdrop-filter: blur(14px) saturate(1.45)`, `button.hero-motion-control` computed `backdrop-filter: blur(14px) saturate(1.45)` at `top: 84px; right: 36px`, `section.hero` `900px` high, `footer.site-footer` `backdrop-filter: blur(24px) saturate(1.4)`, `0` horizontal overflow (`1424.8px`), `2` `.ttf` fonts only (`/_next/static/media/*.ttf`, `0` `/fonts/*.ttf`), `1` hero `.mp4`, `0` card `.mp4`s on initial load, `0` console/HTTP errors.
+  - `1440x900` `prefers-reduced-motion: reduce`: `<video>` omitted from DOM, static `/images/hero.webp`, disabled `REDUCED MOTION` button, `0` `.mp4` requests, `2` `.ttf` fonts only, `0` horizontal overflow, `0` console/HTTP errors.
+  - `390x844` Mobile: `0` horizontal overflow (`390px` across header, hero, main, footer), single-row `56.8px` header, `2` `.ttf` fonts only, `1` hero `.mp4`, `0` card `.mp4`s, `0` console/HTTP errors.
+  - **Captures saved**: `zv-glass-hero-1440x900.png`, `zv-glass-rituals-1440x900.png`, `zv-glass-rm-1440x900.png`, and `zv-glass-mobile-390x844.png` in `C:\Users\merwi\.gemini\antigravity\brain\21aec754-9160-447e-8a49-409d92848dde\scratch\`.
+
 
 
 

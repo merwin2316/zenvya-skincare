@@ -91,10 +91,10 @@
     pointer-events: none;
     background-color: #1a0f1a;
     background-image:
-      radial-gradient(62% 52% at 88% 8%, rgba(168, 92, 134, 0.22) 0%, transparent 66%),
-      radial-gradient(56% 48% at 24% 34%, rgba(214, 169, 138, 0.14) 0%, transparent 68%),
-      radial-gradient(74% 62% at 62% 76%, rgba(74, 34, 64, 0.35) 0%, transparent 72%),
-      radial-gradient(48% 42% at 12% 88%, rgba(168, 92, 134, 0.16) 0%, transparent 66%);
+      radial-gradient(62% 52% at 88% 8%, rgba(196, 112, 158, 0.24) 0%, transparent 66%),
+      radial-gradient(56% 48% at 22% 36%, rgba(226, 179, 148, 0.17) 0%, transparent 68%),
+      radial-gradient(74% 62% at 62% 74%, rgba(86, 36, 74, 0.38) 0%, transparent 72%),
+      radial-gradient(48% 42% at 14% 88%, rgba(202, 128, 166, 0.19) 0%, transparent 66%);
   }
 
   button,
@@ -187,29 +187,35 @@
 /* Reusable Smoked Plum Frosted Glass Surfaces */
 .glass-plum {
   background: linear-gradient(
-    158deg,
-    rgba(246, 214, 224, 0.18) 0%,
-    rgba(176, 112, 146, 0.12) 48%,
-    rgba(72, 36, 66, 0.22) 100%
+    154deg,
+    rgba(250, 222, 232, 0.22) 0%,
+    rgba(196, 126, 160, 0.14) 44%,
+    rgba(68, 30, 62, 0.24) 100%
   );
-  background-color: rgba(140, 84, 118, 0.14);
-  backdrop-filter: blur(24px) saturate(145%);
-  border: 1px solid rgba(238, 202, 206, 0.34);
-  border-top-color: rgba(248, 222, 212, 0.48);
+  background-color: rgba(138, 82, 116, 0.15);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(238, 202, 206, 0.36);
+  border-top-color: rgba(250, 228, 218, 0.56);
+  border-left-color: rgba(244, 214, 206, 0.44);
   box-shadow:
-    0 22px 54px rgba(12, 5, 14, 0.36),
-    inset 0 1px 0 rgba(255, 238, 234, 0.32),
-    inset 0 18px 36px -22px rgba(246, 214, 220, 0.2);
+    0 24px 56px rgba(10, 4, 14, 0.4),
+    inset 0 1px 0 rgba(255, 244, 240, 0.42),
+    inset 0 -1px 0 rgba(226, 179, 148, 0.14),
+    inset 0 20px 38px -22px rgba(248, 214, 224, 0.28);
 }
 
 .glass-plum-strong {
-  background: linear-gradient(155deg, rgba(46, 24, 43, 0.72) 0%, rgba(34, 18, 32, 0.62) 100%);
-  background-color: rgba(34, 18, 32, 0.62);
-  backdrop-filter: blur(28px) saturate(150%);
-  border: 1px solid rgba(226, 179, 148, 0.3);
+  background:
+    radial-gradient(68% 80% at 14% 12%, rgba(226, 179, 148, 0.12) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(56, 28, 50, 0.74) 0%, rgba(30, 15, 28, 0.66) 100%);
+  background-color: rgba(34, 18, 32, 0.66);
+  backdrop-filter: blur(28px) saturate(155%);
+  border: 1px solid rgba(226, 179, 148, 0.32);
+  border-top-color: rgba(250, 226, 212, 0.5);
   box-shadow:
-    0 24px 64px rgba(8, 3, 10, 0.56),
-    inset 0 1px 0 rgba(244, 214, 198, 0.26);
+    0 26px 64px rgba(8, 3, 10, 0.56),
+    inset 0 1px 0 rgba(255, 242, 236, 0.32),
+    inset 0 -1px 0 rgba(226, 179, 148, 0.14);
 }
 
 .wrap {
@@ -387,7 +393,7 @@
   top: 16px;
 }
 
-/* Smoked Plum Obsidian Header Bar */
+/* Smoked Plum Rose-Champagne Glass Header Bar */
 .site-header {
   position: fixed;
   top: 0;
@@ -395,9 +401,19 @@
   right: 0;
   z-index: 40;
   width: 100%;
-  background: rgba(36, 26, 24, 0.34);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(226, 179, 148, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(248, 218, 226, 0.16) 0%,
+    rgba(46, 26, 38, 0.42) 52%,
+    rgba(28, 15, 27, 0.48) 100%
+  );
+  background-color: rgba(38, 24, 32, 0.36);
+  backdrop-filter: blur(14px) saturate(145%);
+  border-bottom: 1px solid rgba(226, 179, 148, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 236, 0.34),
+    inset 0 -1px 0 rgba(244, 210, 188, 0.18),
+    0 10px 28px rgba(10, 4, 12, 0.24);
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -405,9 +421,17 @@
 }
 
 .site-header.is-scrolled {
-  background: rgba(24, 14, 22, 0.84);
-  border-bottom-color: rgba(226, 179, 148, 0.28);
-  box-shadow: 0 12px 32px rgba(6, 2, 8, 0.42);
+  background: linear-gradient(
+    180deg,
+    rgba(60, 32, 54, 0.84) 0%,
+    rgba(26, 14, 24, 0.88) 100%
+  );
+  background-color: rgba(28, 15, 26, 0.86);
+  border-bottom-color: rgba(226, 179, 148, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 236, 0.26),
+    inset 0 -1px 0 rgba(226, 179, 148, 0.18),
+    0 14px 36px rgba(6, 2, 8, 0.46);
 }
 
 .header-bar-inner {
@@ -599,9 +623,9 @@
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(20, 13, 18, 0.52) 0%,
-    rgba(20, 13, 18, 0.28) 38%,
-    rgba(20, 13, 18, 0) 68%
+    rgba(28, 15, 27, 0.46) 0%,
+    rgba(38, 20, 34, 0.22) 38%,
+    rgba(28, 15, 27, 0) 66%
   );
 }
 
@@ -629,7 +653,7 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
-  text-shadow: 0 1px 10px rgba(14, 7, 15, 0.55);
+  text-shadow: 0 1px 12px rgba(20, 10, 18, 0.6);
   margin-bottom: 12px;
 }
 
@@ -648,7 +672,9 @@
   line-height: 0.98;
   letter-spacing: -0.025em;
   color: var(--foreground);
-  text-shadow: 0 2px 20px rgba(14, 7, 15, 0.68);
+  text-shadow:
+    0 2px 20px rgba(20, 10, 18, 0.72),
+    0 1px 6px rgba(34, 16, 28, 0.54);
   margin-bottom: 18px;
 }
 
@@ -661,8 +687,10 @@
   max-width: 34ch;
   font-size: clamp(0.92rem, 1.05vw, 1.02rem);
   line-height: 1.65;
-  color: rgba(250, 242, 245, 0.92);
-  text-shadow: 0 1px 14px rgba(14, 7, 15, 0.72);
+  color: rgba(250, 242, 245, 0.93);
+  text-shadow:
+    0 1px 16px rgba(20, 10, 18, 0.76),
+    0 1px 4px rgba(34, 16, 28, 0.52);
   margin-bottom: 28px;
 }
 
@@ -683,15 +711,18 @@
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid rgba(226, 179, 148, 0.48);
-  background: rgba(18, 9, 18, 0.84);
-  backdrop-filter: blur(12px);
+  border-top-color: rgba(248, 224, 210, 0.64);
+  background: rgba(24, 13, 24, 0.78);
+  backdrop-filter: blur(14px) saturate(145%);
   color: #faf2f5;
   font-family: var(--sans);
   font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 8px 22px rgba(6, 2, 8, 0.4);
+  box-shadow:
+    0 10px 26px rgba(6, 2, 8, 0.4),
+    inset 0 1px 0 rgba(255, 242, 236, 0.28);
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -790,9 +821,9 @@
   top: 0;
   height: 1.5px;
   z-index: 3;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.55;
-  transform: scaleX(0.35);
+  background: linear-gradient(90deg, transparent, rgba(244, 210, 188, 0.92), transparent);
+  opacity: 0.68;
+  transform: scaleX(0.45);
   transition:
     opacity 0.32s ease,
     transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
@@ -803,11 +834,12 @@
 .product-card:focus-within,
 .product-card.is-active-ritual {
   transform: translateY(-3px);
-  border-color: rgba(236, 198, 178, 0.56);
+  border-color: rgba(240, 202, 182, 0.62);
+  border-top-color: rgba(255, 236, 224, 0.72);
   box-shadow:
-    0 28px 62px rgba(14, 6, 16, 0.44),
-    inset 0 1px 0 rgba(255, 240, 236, 0.44),
-    inset 0 20px 38px -22px rgba(246, 214, 220, 0.26);
+    0 28px 64px rgba(12, 5, 14, 0.46),
+    inset 0 1px 0 rgba(255, 244, 240, 0.54),
+    inset 0 22px 40px -22px rgba(248, 214, 224, 0.32);
 }
 
 .product-card:hover::before,
@@ -822,12 +854,14 @@
   position: relative;
   margin: 10px 10px 0;
   border-radius: 16px;
+  border: 1px solid rgba(244, 214, 206, 0.24);
   background: radial-gradient(
     circle at 50% 44%,
     rgba(250, 236, 238, 0.88) 0%,
     rgba(206, 166, 172, 0.52) 48%,
     rgba(40, 21, 38, 0.72) 100%
   );
+  box-shadow: inset 0 1px 0 rgba(255, 244, 240, 0.3);
   overflow: hidden;
   aspect-ratio: 4 / 4.2;
 }
@@ -888,15 +922,16 @@
 
 .product-visual.is-editorial {
   background: #3a2135;
+  border-color: rgba(244, 214, 204, 0.28);
 }
 
 .product-visual.is-editorial::after {
   background: linear-gradient(
     180deg,
-    rgba(255, 240, 236, 0.04) 0%,
-    transparent 26%,
-    transparent 82%,
-    rgba(36, 18, 34, 0.14) 100%
+    rgba(255, 240, 236, 0.08) 0%,
+    transparent 28%,
+    transparent 80%,
+    rgba(36, 18, 34, 0.16) 100%
   );
 }
 
@@ -1101,7 +1136,12 @@
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
   border-radius: 24px;
-  border: 1px solid rgba(226, 179, 148, 0.22);
+  background:
+    radial-gradient(72% 85% at 14% 12%, rgba(226, 179, 148, 0.14) 0%, transparent 56%),
+    radial-gradient(64% 72% at 88% 84%, rgba(186, 110, 152, 0.16) 0%, transparent 62%),
+    linear-gradient(155deg, rgba(52, 26, 48, 0.74) 0%, rgba(30, 15, 28, 0.66) 100%);
+  border: 1px solid rgba(226, 179, 148, 0.3);
+  border-top-color: rgba(250, 226, 212, 0.48);
   padding: clamp(28px, 4vw, 48px);
 }
 
@@ -1224,7 +1264,11 @@
 .story-media {
   position: relative;
   border-radius: 24px;
-  border: 1px solid rgba(226, 179, 148, 0.24);
+  border: 1px solid rgba(238, 202, 206, 0.34);
+  border-top-color: rgba(250, 228, 218, 0.54);
+  box-shadow:
+    0 26px 60px rgba(10, 4, 14, 0.44),
+    inset 0 1px 0 rgba(255, 242, 238, 0.38);
   overflow: hidden;
   aspect-ratio: 4 / 4.75;
 }
@@ -1332,9 +1376,12 @@
 
 /* Deep Plum-Obsidian Glass Footer */
 .site-footer {
-  background: linear-gradient(180deg, rgba(20, 11, 20, 0.9) 0%, #140b14 100%);
-  backdrop-filter: blur(24px);
-  border-top: 1px solid rgba(226, 179, 148, 0.24);
+  background:
+    radial-gradient(54% 80% at 84% 10%, rgba(202, 128, 166, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(28, 15, 27, 0.88) 0%, #140b14 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border-top: 1px solid rgba(226, 179, 148, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 236, 0.22);
   color: var(--foreground);
   padding: 58px 0 28px;
 }
@@ -2655,9 +2702,13 @@
 .formulation-card {
   padding: 36px 32px;
   border-radius: 24px;
-  border: 1px solid var(--hairline);
-  background: rgba(255, 238, 246, 0.06);
-  backdrop-filter: blur(20px);
+  border: 1px solid rgba(238, 202, 206, 0.3);
+  border-top-color: rgba(250, 228, 218, 0.48);
+  background: linear-gradient(156deg, rgba(248, 218, 228, 0.14) 0%, rgba(62, 28, 56, 0.26) 100%);
+  backdrop-filter: blur(22px) saturate(145%);
+  box-shadow:
+    0 20px 48px rgba(10, 4, 14, 0.36),
+    inset 0 1px 0 rgba(255, 242, 238, 0.34);
 }
 
 /* Cart & Checkout */
@@ -2678,9 +2729,11 @@
   padding: 20px;
   margin-bottom: 14px;
   border-radius: 20px;
-  border: 1px solid var(--hairline);
-  background: rgba(255, 238, 246, 0.06);
-  backdrop-filter: blur(18px);
+  border: 1px solid rgba(238, 202, 206, 0.28);
+  border-top-color: rgba(250, 228, 218, 0.44);
+  background: linear-gradient(156deg, rgba(248, 218, 228, 0.14) 0%, rgba(56, 26, 52, 0.24) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 238, 0.28);
 }
 
 .cart-layout .bag-line img {
@@ -2694,9 +2747,13 @@
   position: sticky;
   top: 104px;
   border-radius: 24px;
-  border: 1px solid var(--hairline-gold);
-  background: rgba(34, 18, 32, 0.62);
-  backdrop-filter: blur(24px);
+  border: 1px solid rgba(226, 179, 148, 0.34);
+  border-top-color: rgba(250, 226, 212, 0.5);
+  background: linear-gradient(155deg, rgba(56, 28, 50, 0.72) 0%, rgba(30, 15, 28, 0.66) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    0 24px 56px rgba(8, 3, 10, 0.46),
+    inset 0 1px 0 rgba(255, 242, 236, 0.32);
 }
 
 .cart-summary h2 {
@@ -2759,9 +2816,11 @@
   padding: 32px;
   margin-top: 24px;
   border-radius: 24px;
-  border: 1px solid var(--hairline);
-  background: rgba(255, 238, 246, 0.06);
-  backdrop-filter: blur(20px);
+  border: 1px solid rgba(238, 202, 206, 0.28);
+  border-top-color: rgba(250, 228, 218, 0.44);
+  background: linear-gradient(156deg, rgba(248, 218, 228, 0.14) 0%, rgba(56, 26, 52, 0.24) 100%);
+  backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 242, 238, 0.28);
 }
 
 .checkout-panel h2 {
@@ -2797,9 +2856,13 @@
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-  border: 1px solid var(--hairline);
-  background: rgba(255, 238, 246, 0.06);
-  backdrop-filter: blur(20px);
+  border: 1px solid rgba(238, 202, 206, 0.3);
+  border-top-color: rgba(250, 228, 218, 0.46);
+  background: linear-gradient(156deg, rgba(248, 218, 228, 0.14) 0%, rgba(56, 26, 52, 0.24) 100%);
+  backdrop-filter: blur(22px) saturate(145%);
+  box-shadow:
+    0 20px 46px rgba(10, 4, 14, 0.32),
+    inset 0 1px 0 rgba(255, 242, 238, 0.32);
   padding: 28px;
 }
 
